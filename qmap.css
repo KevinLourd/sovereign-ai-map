@@ -150,3 +150,12 @@
 .qm-legend .qm-open a { color: var(--A); }
 @media (max-width: 760px) { .qm-fixed .qm-mast { padding-top: 62px; } }
 .qm-edition { margin: 10px 0 0; font: 500 15px var(--data); color: var(--ink-2); letter-spacing: .02em; }
+.qm-small { font-size: 16px; line-height: 1.2; }
+.qm-model { margin: 14px 0 0; font-size: 15px; }
+.qm-sources { margin-top: 16px; border-top: 1px solid #ddd6c7; padding-top: 10px; font-size: 14px; }
+.qm-sources summary { cursor: pointer; font: 600 13px var(--data); color: #5b6a74; letter-spacing: .04em; text-transform: uppercase; list-style: none; }
+.qm-sources summary::-webkit-details-marker { display: none; }
+.qm-sources summary::after { content: " +"; }
+.qm-sources[open] summary::after { content: " \2212"; }
+.qm-sources .qm-src-rows li { margin: 7px 0; }
+.qm-tag.qm-off { background: #e6e2da; color: #5b6a74; }
