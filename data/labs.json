@@ -62,7 +62,7 @@
    },
    "labsPublished": 12,
    "labsEstimated": 9,
-   "orName": "November 2026 spend on OpenRouter",
+   "orName": "all November 2026 spend on OpenRouter",
    "orSource": "OpenRouter, State of AI 2026, chart II.6",
    "orUrl": "https://openrouter.ai/state-of-ai-2026.json"
   },
@@ -277,7 +277,7 @@
      "url": "https://news.bgov.com/financial-accounting/anthropic-revenue-run-rate-surpasses-65-billion-ahead-of-ipo"
     }
    ],
-   "orShare": 40.63207,
+   "orShare": 23.0934,
    "valuation": {
     "status": "listed",
     "basis": "market cap",
@@ -393,7 +393,7 @@
      "url": "https://the-decoder.com/openai-tripled-revenue-to-5-7-billion-in-q1-but-burned-through-3-7-billion-to-get-there/"
     }
    ],
-   "orShare": 7.25991,
+   "orShare": 4.1262,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -449,7 +449,7 @@
    },
    "share": 2.88792,
    "revenues": [],
-   "orShare": 16.45049,
+   "orShare": 9.3497,
    "valuation": {
     "status": "division",
     "parent": "Alphabet Inc.",
@@ -503,7 +503,7 @@
    },
    "share": 0.79067,
    "revenues": [],
-   "orShare": 0.94941,
+   "orShare": 0.5396,
    "valuation": {
     "status": "division",
     "parent": "Meta Platforms, Inc.",
@@ -629,7 +629,7 @@
      "url": "https://techcrunch.com/2026/05/20/xai-burned-6-4b-last-year-spacexs-ipo-filing-shows-why-the-spending-is-far-from-over/"
     }
    ],
-   "orShare": 2.04151,
+   "orShare": 1.1603,
    "valuation": {
     "status": "division",
     "date": "2026-02-02",
@@ -749,7 +749,7 @@
      "url": "https://www.arr.club/signal/thinking-machines-100m-run-rate-tinker-oct-2026"
     }
    ],
-   "orShare": 0.22732,
+   "orShare": 0.1292,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -805,7 +805,7 @@
    },
    "share": 0.49974,
    "revenues": [],
-   "orShare": 0.34574,
+   "orShare": 0.1965,
    "valuation": {
     "status": "division",
     "parent": "NVIDIA Corporation",
@@ -1136,7 +1136,7 @@
      "url": "https://aiweekly.co/alerts/moonshot-ai-tells-investors-arr-topped-1b-in-august-targets-2b-by-end-of-2026"
     }
    ],
-   "orShare": 9.61232,
+   "orShare": 5.4632,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -1217,7 +1217,7 @@
      "url": "https://www.minimax.io/news/minimax-announces-first-half-2026-financial-results-1787744160"
     }
    ],
-   "orShare": 0.36702,
+   "orShare": 0.2086,
    "valuation": {
     "status": "listed",
     "basis": "market cap",
@@ -1298,7 +1298,7 @@
      "url": "https://www.alibabagroup.com/document-2027233133950140416"
     }
    ],
-   "orShare": 1.08647,
+   "orShare": 0.6175,
    "valuation": {
     "status": "division",
     "parent": "Alibaba Group Holding Ltd.",
@@ -1388,7 +1388,7 @@
      "url": "https://kr-asia.com/chinas-z-ai-reaches-usd-1-billion-in-arr-after-15-fold-growth-in-six-months"
     }
    ],
-   "orShare": 9.68287,
+   "orShare": 5.5033,
    "valuation": {
     "status": "listed",
     "basis": "market cap",
@@ -1438,7 +1438,7 @@
    },
    "share": 0.18256,
    "revenues": [],
-   "orShare": 0.03765,
+   "orShare": 0.0214,
    "valuation": {
     "status": "private"
    }
@@ -1482,7 +1482,7 @@
    },
    "share": 0.62558,
    "revenues": [],
-   "orShare": 0.5669,
+   "orShare": 0.3222,
    "valuation": {
     "status": "division",
     "parent": "Tencent Holdings Ltd.",
@@ -1528,7 +1528,7 @@
    },
    "share": 0.10247,
    "revenues": [],
-   "orShare": 0.01056,
+   "orShare": 0.006,
    "valuation": {
     "status": "division",
     "parent": "Ant Group (private; Alibaba affiliate)",
@@ -1596,7 +1596,7 @@
      "url": "https://thenextweb.com/news/deepseek-revenue-run-rate-1bn"
     }
    ],
-   "orShare": 9.85935,
+   "orShare": 5.6036,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -1729,7 +1729,7 @@
    },
    "share": 0.68195,
    "revenues": [],
-   "orShare": 0.68549,
+   "orShare": 0.3896,
    "valuation": {
     "status": "division",
     "parent": "Xiaomi Corporation",
@@ -2065,7 +2065,7 @@
      "url": "https://www.pymnts.com/artificial-intelligence-2/2026/mistral-pushes-eu-ai-freedom-as-revenues-top-400-million/"
     }
    ],
-   "orShare": 0.15853,
+   "orShare": 0.0901,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -2127,7 +2127,7 @@
      "url": "https://www.techcrunch.com/2026/02/13/coheres-240m-year-sets-stage-for-ipo/"
     }
    ],
-   "orShare": 0.00018,
+   "orShare": 0.0001,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -2189,7 +2189,7 @@
      "url": "https://v.daum.net/v/20260418060408707"
     }
    ],
-   "orShare": 0.02622,
+   "orShare": 0.0149,
    "valuation": {
     "status": "private",
     "basis": "post-money",

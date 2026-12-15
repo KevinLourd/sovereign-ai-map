@@ -15,6 +15,7 @@
   const GRADES = ["A", "B", "C", "D"];
   const VIEWS = [{ id: "intelligence", name: "Intelligence" }, { id: "labs", name: "Labs" }, { id: "share", name: "Market share" }, { id: "valuation", name: "Valuation" }];
   const money = (x) => x >= 1e12 ? "$" + (x / 1e12).toFixed(x >= 1e13 ? 0 : 1).replace(/\.0$/, "") + "T" : x >= 1e9 ? "$" + (x / 1e9).toFixed(x >= 1e11 ? 0 : 1).replace(/\.0$/, "") + "B" : "$" + Math.round(x / 1e6) + "M";
+  const orPct = (x) => (x >= 0.1 ? x.toFixed(1) : x >= 0.01 ? x.toFixed(2) : "<0.01") + "%";
   const pctTxt = (x) => x > 0 && x < 0.5 ? "<1%" : Math.round(x) + "%";
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "source"; } };
@@ -310,10 +311,10 @@
       if (l.share != null) rows.push(["Market share", `${l.share < 0.01 ? "<0.01" : l.share.toFixed(2)}% of the annualised revenue of all labs with a figure`]);
       if (l.revenue && l.revenue.basis === "estimated") {
         const F = M.share.fit;
-        rows.push(["Revenue <span class=\"qm-tag\">estimated</span>", `<b>${money(l.revenue.usd)}</b> a year, estimated from its OpenRouter spend share (${l.revenue.fromOrShare}%)${l.revenue.outsideRange ? dim("outside the range the fit covers") : ""}.${dim(`Fit on the ${F.n} labs with both a published revenue and an OpenRouter share; typical error a factor of ${F.factor}.`)}`]);
+        rows.push(["Revenue <span class=\"qm-tag\">estimated</span>", `<b>${money(l.revenue.usd)}</b> a year, estimated from its OpenRouter spend share (${orPct(l.revenue.fromOrShare)}, below)${l.revenue.outsideRange ? dim("outside the range the fit covers") : ""}.${dim(`Fit on the ${F.n} labs with both a published revenue and an OpenRouter share; typical error a factor of ${F.factor}.`)}`]);
       }
       if ((l.revenues || []).length) rows.push(["Revenue", `<ul class="qm-src-rows">${l.revenues.map((r) => `<li><b>${money(r.usd)}</b> a year${dim(esc(r.basis) + ", " + esc(r.period))}${r.used ? dim("used") : r.counted ? "" : dim("wider than the lab, not counted")}<br>${dim(esc(r.scope))} ${link(r.url, host(r.url) + ", " + r.date)}</li>`).join("")}</ul>`]);
-      if (l.orShare != null) rows.push(["OpenRouter spend", `${l.orShare < 0.01 ? "<0.01" : l.orShare.toFixed(2)}% of ${esc(M.share.orName)} ${link(M.share.orUrl, "OpenRouter")}`]);
+      if (l.orShare != null) rows.push(["OpenRouter spend", `${orPct(l.orShare)} of ${esc(M.share.orName)} ${link(M.share.orUrl, "OpenRouter")}`]);
       if (v.usd) rows.push(["Valuation", `${money(v.usd)}, ${v.basis === "market cap" ? `market cap${v.ticker ? ` (${esc(v.exchange || "")} ${esc(v.ticker)})` : ""}` : v.basis === "talks" ? "reported in funding talks, no closed round" : "last priced round, post-money"}${v.date ? ` <span class="qm-dim">${esc(v.date)}</span>` : ""}${v.url ? ` (${link(v.url, host(v.url))})` : ""}`]);
       else if (v.status === "division") rows.push(["Valuation", `Part of ${esc(v.parent || "a bigger company")}, not valued alone${v.url ? ` (${link(v.url, host(v.url))})` : ""}`]);
       else if (v.status === "public") rows.push(["Valuation", "Public or academic lab, no valuation"]);
