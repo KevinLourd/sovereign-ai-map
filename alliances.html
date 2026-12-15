@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Alliances: Sovereign AI map (draft)</title>
+<meta name="description" content="Which countries build frontier AI at home, own the chips to run it, and have the power to grow it. Today and in 2031.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="v2.css">
+</head>
+<body class="sub">
+<div class="draft" role="note">Draft under review. Grades and cards are not final.</div>
+<main>
+<section class="block alliances" id="alliances">
+  <h1 class="ptitle">Lab and industry alliances</h1>
+  <p>Frontier labs already sign deals that hand their models to big companies. Some are a press release. Some put the lab's intelligence at the heart of the business. We grade each deal on how deep it goes, from public evidence only.</p>
+  <dl class="depthdefs" id="depthdefs"></dl>
+  <ul class="allylist" id="allylist"></ul>
+</section>
+</main>
+<footer class="foot">
+  <p>Made by Kevin Lourd. Data last checked <span id="updated"></span>.</p>
+</footer>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="countries.js"></script>
+<script>SC.load().then((d) => SC.chrome(d, SC.readState(d), "alliances.html"));</script>
+</body>
+</html>

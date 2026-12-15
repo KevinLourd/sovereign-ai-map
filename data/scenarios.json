@@ -1,0 +1,991 @@
+{
+ "updated": "15 December 2026",
+ "midStageNote": "Middle stages use one table: the share of today's value a sector keeps, by the bloc's grade. Lower grade, faster fall, as the owner set it. These four numbers are our proposal; change them here.",
+ "midStage": {
+  "A": 0.6,
+  "B": 0.4,
+  "C": 0.25,
+  "D": 0.1
+ },
+ "industries": [
+  {
+   "id": "services",
+   "name": "Services",
+   "by": "owner",
+   "thesis": "No moat: value down to $0. Weak intelligence is open to all so it has no value; critical intelligence stays with the happy few in the frontier labs.",
+   "touches": "GDP: trade, hotels, transport, communication, finance, business and public services. Indexes: financials, software and devices, media.",
+   "stages": [
+    {
+     "label": "Today",
+     "desc": "Value as of today.",
+     "keep": 1
+    },
+    {
+     "label": "AI does the routine work",
+     "desc": "Weak AI spreads. Service firms lose value, faster where the bloc's best AI is weaker.",
+     "keep": {
+      "A": 0.6,
+      "B": 0.4,
+      "C": 0.25,
+      "D": 0.1
+     }
+    },
+    {
+     "label": "No moat left",
+     "desc": "All intelligence comes from the frontier labs. Service firms are worth $0.",
+     "keep": 0
+    }
+   ],
+   "defaultStage": 2
+  },
+  {
+   "id": "social",
+   "name": "Social media",
+   "by": "owner",
+   "thesis": "Some have a moat, like Instagram, WhatsApp or Telegram: network effect. Those keep the value of their moat. The rest goes to $0.",
+   "touches": "Indexes: social networks with a network effect (Meta's Instagram and WhatsApp count under frontier labs, since Meta also runs one). Not split out in GDP: our GDP source does not isolate it.",
+   "stages": [
+    {
+     "label": "Today",
+     "desc": "Value as of today.",
+     "keep": 1
+    },
+    {
+     "label": "Copycat apps everywhere",
+     "desc": "AI clones every app. Networks people cannot leave keep their value; the rest fall.",
+     "keep": {
+      "moat": 1,
+      "default": {
+       "A": 0.6,
+       "B": 0.4,
+       "C": 0.25,
+       "D": 0.1
+      }
+     }
+    },
+    {
+     "label": "Only network effects",
+     "desc": "Only platforms with a network effect keep value. Everything else is worth $0.",
+     "keep": {
+      "moat": 1,
+      "default": 0
+     }
+    }
+   ],
+   "defaultStage": 2
+  },
+  {
+   "id": "labs",
+   "name": "Frontier AI labs",
+   "by": "owner",
+   "thesis": "Infinite value. We cannot add infinity to a sum, so we show the labs taking the value every other sector loses inside their bloc.",
+   "touches": "Indexes: listed companies that own a frontier lab (Alphabet, Meta). GDP: not split out.",
+   "stages": [
+    {
+     "label": "Today",
+     "desc": "Lab owners count at today's value.",
+     "keep": 1
+    },
+    {
+     "label": "Labs take the value",
+     "desc": "Lab owners keep today's value, and the value other sectors lose in their bloc moves to them. We show that amount, we never add it.",
+     "keep": 1
+    }
+   ],
+   "defaultStage": 1
+  },
+  {
+   "id": "hardware",
+   "name": "Hardware",
+   "by": "owner",
+   "thesis": "No moat. AI will make robots, robots will make factories. Value down to $0. Before that, each bloc keeps the hardware that feeds its labs.",
+   "touches": "GDP: manufacturing. Indexes: industrials, plus chip makers named in each index's top 10.",
+   "stages": [
+    {
+     "label": "Today",
+     "desc": "Value as of today.",
+     "keep": 1
+    },
+    {
+     "label": "Each bloc keeps its own",
+     "desc": "Political stage: every bloc holds its factories and chip makers for itself, so they keep their value inside the bloc.",
+     "keep": 1
+    },
+    {
+     "label": "Robots build factories",
+     "desc": "Robots spread. Factories lose value, faster in weaker blocs. Chip makers that feed the labs still hold.",
+     "keep": {
+      "labfeed": 1,
+      "default": {
+       "A": 0.6,
+       "B": 0.4,
+       "C": 0.25,
+       "D": 0.1
+      }
+     }
+    },
+    {
+     "label": "Hardware is a commodity",
+     "desc": "Robots make anything. All hardware, chips included, is worth $0.",
+     "keep": 0
+    }
+   ],
+   "defaultStage": 3
+  },
+  {
+   "id": "raw",
+   "name": "Raw materials",
+   "by": "owner",
+   "thesis": "If intelligence can make any material synthetically, value down to $0. Before that, each bloc keeps its strategic raw materials.",
+   "touches": "GDP: mining (and oil and gas). Indexes: energy and materials.",
+   "stages": [
+    {
+     "label": "Today",
+     "desc": "Value as of today.",
+     "keep": 1
+    },
+    {
+     "label": "Each bloc keeps its strategic materials",
+     "desc": "Political stage: blocs hold their mines and fields, so raw materials keep their value inside the bloc.",
+     "keep": 1
+    },
+    {
+     "label": "AI makes new materials",
+     "desc": "Synthetic materials arrive. Mines and fields lose value, faster in weaker blocs.",
+     "keep": {
+      "A": 0.6,
+      "B": 0.4,
+      "C": 0.25,
+      "D": 0.1
+     }
+    },
+    {
+     "label": "Anything can be synthesized",
+     "desc": "Any material can be made. Raw materials are worth $0.",
+     "keep": 0
+    }
+   ],
+   "defaultStage": 3
+  },
+  {
+   "id": "crypto",
+   "name": "Crypto",
+   "by": "owner",
+   "thesis": "There will always be security holes, so value down to $0. Crypto sits outside GDP and stock indexes: we show it as its own line.",
+   "touches": "Its own line: total crypto market value. Not in any bloc.",
+   "stages": [
+    {
+     "label": "Today",
+     "desc": "Value as of today.",
+     "keep": 1
+    },
+    {
+     "label": "Big hacks",
+     "desc": "AI finds holes in chains and wallets. Half the value is gone.",
+     "keep": 0.5
+    },
+    {
+     "label": "No chain is safe",
+     "desc": "Every chain can be broken. Crypto is worth $0.",
+     "keep": 0
+    }
+   ],
+   "defaultStage": 2
+  },
+  {
+   "id": "realestate",
+   "name": "Real estate",
+   "by": "owner",
+   "thesis": "Physical limits (space, location) are a moat. Real estate keeps its value. War, nuclear or political shocks are left out for now.",
+   "touches": "GDP: real estate activities. Indexes: real estate.",
+   "stages": [
+    {
+     "label": "Today",
+     "desc": "Value as of today.",
+     "keep": 1
+    },
+    {
+     "label": "Land and location hold",
+     "desc": "Space and location cannot be copied. Real estate keeps its value.",
+     "keep": 1
+    }
+   ],
+   "defaultStage": 1
+  },
+  {
+   "id": "agriculture",
+   "name": "Agriculture",
+   "by": "owner",
+   "thesis": "Farms keep the value of their land. The hardware around it goes to $0.",
+   "touches": "GDP: agriculture, forestry and fishing, split between land and the rest.",
+   "stages": [
+    {
+     "label": "Today",
+     "desc": "Value as of today.",
+     "keep": 1
+    },
+    {
+     "label": "Robot farms",
+     "desc": "Machines and inputs lose value, faster in weaker blocs. Land keeps its value.",
+     "keep": {
+      "land": 1,
+      "default": {
+       "A": 0.6,
+       "B": 0.4,
+       "C": 0.25,
+       "D": 0.1
+      }
+     }
+    },
+    {
+     "label": "Only the land is worth something",
+     "desc": "Land keeps its value. Everything else on the farm is worth $0.",
+     "keep": {
+      "land": 1,
+      "default": 0
+     }
+    }
+   ],
+   "defaultStage": 2
+  },
+  {
+   "id": "energy",
+   "name": "Electricity and utilities",
+   "by": "proposed",
+   "thesis": "Proposed in the owner's logic: power plants are hardware, so no moat once robots build them. Before that, each bloc keeps the power that feeds its labs.",
+   "touches": "GDP: electricity, gas and water. Indexes: utilities.",
+   "stages": [
+    {
+     "label": "Today",
+     "desc": "Value as of today.",
+     "keep": 1
+    },
+    {
+     "label": "Each bloc keeps its power",
+     "desc": "Political stage: blocs hold their grids and plants for their labs. Value holds.",
+     "keep": 1
+    },
+    {
+     "label": "Robots build power plants",
+     "desc": "Plants get cheap to build. Utilities lose value, faster in weaker blocs.",
+     "keep": {
+      "A": 0.6,
+      "B": 0.4,
+      "C": 0.25,
+      "D": 0.1
+     }
+    },
+    {
+     "label": "Power is a commodity",
+     "desc": "Energy is cheap to make anywhere. Utilities are worth $0.",
+     "keep": 0
+    }
+   ],
+   "defaultStage": 3
+  },
+  {
+   "id": "construction",
+   "name": "Construction",
+   "by": "proposed",
+   "thesis": "Proposed in the owner's logic: building is physical work robots can do, so no moat. The land under the building stays in real estate.",
+   "touches": "GDP: construction.",
+   "stages": [
+    {
+     "label": "Today",
+     "desc": "Value as of today.",
+     "keep": 1
+    },
+    {
+     "label": "Robots on building sites",
+     "desc": "Robots build. Construction firms lose value, faster in weaker blocs.",
+     "keep": {
+      "A": 0.6,
+      "B": 0.4,
+      "C": 0.25,
+      "D": 0.1
+     }
+    },
+    {
+     "label": "Building is a commodity",
+     "desc": "Robots build anything. Construction is worth $0.",
+     "keep": 0
+    }
+   ],
+   "defaultStage": 2
+  },
+  {
+   "id": "health",
+   "name": "Health and pharma",
+   "by": "proposed",
+   "thesis": "Proposed in the owner's logic: drug discovery and care are intelligence plus hardware, so no moat once AI designs drugs and robots deliver care.",
+   "touches": "Indexes: health care. GDP: inside services.",
+   "stages": [
+    {
+     "label": "Today",
+     "desc": "Value as of today.",
+     "keep": 1
+    },
+    {
+     "label": "AI designs drugs",
+     "desc": "AI finds drugs and runs trials. Pharma and care firms lose value, faster in weaker blocs.",
+     "keep": {
+      "A": 0.6,
+      "B": 0.4,
+      "C": 0.25,
+      "D": 0.1
+     }
+    },
+    {
+     "label": "No moat left",
+     "desc": "Any drug can be designed and made. Health firms are worth $0.",
+     "keep": 0
+    }
+   ],
+   "defaultStage": 2
+  },
+  {
+   "id": "consumer",
+   "name": "Consumer goods and retail",
+   "by": "proposed",
+   "thesis": "Proposed in the owner's logic: goods are hardware made by robots and shops are services, so no moat.",
+   "touches": "Indexes: consumer discretionary and consumer staples. GDP: inside manufacturing and trade.",
+   "stages": [
+    {
+     "label": "Today",
+     "desc": "Value as of today.",
+     "keep": 1
+    },
+    {
+     "label": "Robot-made goods",
+     "desc": "Goods get cheap to make and sell. Consumer firms lose value, faster in weaker blocs.",
+     "keep": {
+      "A": 0.6,
+      "B": 0.4,
+      "C": 0.25,
+      "D": 0.1
+     }
+    },
+    {
+     "label": "Goods are a commodity",
+     "desc": "Anything can be made and delivered. Consumer firms are worth $0.",
+     "keep": 0
+    }
+   ],
+   "defaultStage": 2
+  }
+ ],
+ "gicsMap": {
+  "Information Technology": [
+   "services",
+   "default"
+  ],
+  "Health Care": [
+   "health",
+   "default"
+  ],
+  "Financials": [
+   "services",
+   "default"
+  ],
+  "Consumer Discretionary": [
+   "consumer",
+   "default"
+  ],
+  "Communication Services": [
+   "services",
+   "default"
+  ],
+  "Industrials": [
+   "hardware",
+   "default"
+  ],
+  "Consumer Staples": [
+   "consumer",
+   "default"
+  ],
+  "Energy": [
+   "raw",
+   "default"
+  ],
+  "Utilities": [
+   "energy",
+   "default"
+  ],
+  "Real Estate": [
+   "realestate",
+   "default"
+  ],
+  "Materials": [
+   "raw",
+   "default"
+  ]
+ },
+ "blocs": [
+  {
+   "id": "us",
+   "name": "USA and vassals",
+   "color": "#6ea8fe",
+   "mapIds": [
+    "840",
+    "630",
+    "316",
+    "850",
+    "016",
+    "580",
+    "583",
+    "584",
+    "585",
+    "862"
+   ],
+   "grade": {
+    "y2026": "A",
+    "y2031": "A"
+   },
+   "gradeWhy": "US labs hold the top spots on the Artificial Analysis Intelligence Index.",
+   "gradeUrl": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5",
+   "hasLabs": true,
+   "index": "sp500",
+   "membersText": "The United States and the places it controls. The owner sees no allies in this world: only the USA and its vassals, such as Venezuela. Guam, the US Virgin Islands, American Samoa and the Northern Marianas have no UN output figures, so they are on the map but not in the GDP sums.",
+   "vassals": [
+    {
+     "name": "Puerto Rico",
+     "why": "US unincorporated territory listed separately in UN M49 (PRI, 630).",
+     "url": "https://unstats.un.org/unsd/methodology/m49/"
+    },
+    {
+     "name": "Guam",
+     "why": "US unincorporated territory listed separately in UN M49 (GUM, 316).",
+     "url": "https://unstats.un.org/unsd/methodology/m49/"
+    },
+    {
+     "name": "United States Virgin Islands",
+     "why": "US unincorporated territory listed separately in UN M49 (VIR, 850).",
+     "url": "https://unstats.un.org/unsd/methodology/m49/"
+    },
+    {
+     "name": "American Samoa",
+     "why": "US unincorporated territory listed separately in UN M49 (ASM, 016).",
+     "url": "https://unstats.un.org/unsd/methodology/m49/"
+    },
+    {
+     "name": "Northern Mariana Islands",
+     "why": "US commonwealth listed separately in UN M49 (MNP, 580).",
+     "url": "https://unstats.un.org/unsd/methodology/m49/"
+    },
+    {
+     "name": "Federated States of Micronesia",
+     "why": "Under the Compact of Free Association (sec. 311(a)) the US 'has full authority and responsibility for security and defense matters'; defense terms continued unchanged in the 2024 renewal.",
+     "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title48/html/USCODE-2023-title48-chap18.htm"
+    },
+    {
+     "name": "Marshall Islands",
+     "why": "Same Compact sec. 311(a) US defense authority; the US uses Kwajalein Atoll for missile testing and space tracking.",
+     "url": "https://www.gao.gov/products/gao-02-119"
+    },
+    {
+     "name": "Palau",
+     "why": "Separate Compact of Free Association; CRS (Dec 3, 2025) says defense and security provisions continued unchanged after the 2024 renewal, and the US military is building a radar in Palau.",
+     "url": "https://www.everycrsreport.com/files/2025-12-03_IF12194_241295cc14372c19b0088641478ee2cf68329fa0.html"
+    },
+    {
+     "name": "Venezuela",
+     "why": "US forces captured Maduro on Jan 3, 2026; the US recognizes interim president Delcy Rodriguez, has controlled Venezuela's oil exports since January (US received 43 percent of exports by April), and on Aug 29, 2026 Trump claimed 'majority US control of more than 65 BILLION BARRELS' of reserves; Rubio warned opposition leaders on Dec 9, 2026 not to interfere with US oil deals. Government is formally Venezuelan, so this is economic and political dependency, not annexation.",
+     "url": "https://www.cfr.org/global-conflict-tracker/conflict/instability-venezuela"
+    }
+   ],
+   "short": "USA + vassals",
+   "gdp": {
+    "year": 2024,
+    "url": "https://unstats.un.org/unsd/amaapi/api/file/4",
+    "sectors": {
+     "agriculture": 277.2,
+     "miningUtilities": 909.06,
+     "manufacturing": 2960.62,
+     "construction": 1310.42,
+     "trade": 4564.42,
+     "transport": 3194.68,
+     "other": 16263.53
+    },
+    "splits": {
+     "realEstatePct": {
+      "value": 12.58,
+      "url": "https://fred.stlouisfed.org/data/USREALNGSP"
+     },
+     "farmlandPct": {
+      "value": 83,
+      "url": "https://www.ers.usda.gov/data-products/chart-gallery/82245"
+     },
+     "miningPctOfMU": {
+      "value": 50,
+      "url": "https://fred.stlouisfed.org/data/VAPGDPM"
+     },
+     "labfeedPctOfManufacturing": {
+      "value": 10.3,
+      "url": "https://fred.stlouisfed.org/data/USCPUELCPMANNGSP"
+     }
+    },
+    "splitNotes": [
+     {
+      "text": "Real estate: 12.58% of US GDP in 2025, rent of owner-occupied homes included (BEA via FRED).",
+      "url": "https://fred.stlouisfed.org/data/USREALNGSP"
+     },
+     {
+      "text": "Farmland: farm real estate is 83% of US farm assets (USDA, 2026 forecast, land and buildings).",
+      "url": "https://www.ers.usda.gov/data-products/chart-gallery/82245"
+     },
+     {
+      "text": "Mining and utilities: 1.6% of US GDP each in Q2 2026 (BEA via FRED).",
+      "url": "https://fred.stlouisfed.org/data/VAPGDPM"
+     },
+     {
+      "text": "Chip making: computer and electronic products, 1.02% of US GDP in 2025 (BEA via FRED). Broader than chips alone.",
+      "url": "https://fred.stlouisfed.org/data/USCPUELCPMANNGSP"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cn",
+   "name": "China",
+   "color": "#ff7a6b",
+   "mapIds": [
+    "156",
+    "344",
+    "446"
+   ],
+   "grade": {
+    "y2026": "A",
+    "y2031": "A"
+   },
+   "gradeWhy": "Stanford's AI Index puts the best Chinese model 2.7% behind the best US model.",
+   "gradeUrl": "https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report",
+   "hasLabs": true,
+   "index": "csi300",
+   "membersText": "Mainland China, Hong Kong and Macao.",
+   "gdp": {
+    "year": 2024,
+    "url": "https://unstats.un.org/unsd/amaapi/api/file/4",
+    "sectors": {
+     "agriculture": 1342.45,
+     "miningUtilities": 952.63,
+     "manufacturing": 4689.43,
+     "construction": 1268.9,
+     "trade": 2343.42,
+     "transport": 1745.23,
+     "other": 6833.97
+    },
+    "splits": {
+     "realEstatePct": {
+      "value": 5.92,
+      "url": "https://www.stats.gov.cn/english/PressRelease/202601/t20260121_1962363.html"
+     },
+     "farmlandPct": {
+      "value": 83,
+      "url": "https://www.ers.usda.gov/data-products/chart-gallery/82245"
+     },
+     "miningPctOfMU": {
+      "value": 34.2,
+      "url": "https://api.worldbank.org/v2/country/US;CN;RU;WLD/indicator/NY.GDP.TOTL.RT.ZS?format=json&date=2021:2024&per_page=50"
+     },
+     "labfeedPctOfManufacturing": {
+      "value": 14.3,
+      "url": "https://www.stats.gov.cn/english/PressRelease/202512/t20251231_1962222.html"
+     }
+    },
+    "splitNotes": [
+     {
+      "text": "Real estate: 5.92% of China's GDP in 2025, preliminary (NBS).",
+      "url": "https://www.stats.gov.cn/english/PressRelease/202601/t20260121_1962363.html"
+     },
+     {
+      "text": "Farmland: no figure found for this bloc, so we use the US one: farm real estate is 83% of US farm assets (USDA, 2026 forecast, land and buildings).",
+      "url": "https://www.ers.usda.gov/data-products/chart-gallery/82245"
+     },
+     {
+      "text": "Mining: China publishes mining and utilities together (5.0% of GDP, NBS 2025). We split them with World Bank resource rents (1.71% of GDP, 2021), a rough stand-in.",
+      "url": "https://api.worldbank.org/v2/country/US;CN;RU;WLD/indicator/NY.GDP.TOTL.RT.ZS?format=json&date=2021:2024&per_page=50"
+     },
+     {
+      "text": "Chip making: digital product manufacturing, 3.57% of GDP in 2024 (NBS). Broader than chips alone.",
+      "url": "https://www.stats.gov.cn/english/PressRelease/202512/t20251231_1962222.html"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ru",
+   "name": "Russia",
+   "color": "#c39bf2",
+   "mapIds": [
+    "643"
+   ],
+   "grade": {
+    "y2026": "C",
+    "y2031": "C"
+   },
+   "gradeWhy": "Sber and Yandex train their own models from scratch, far behind the leaders, and sanctions starve them of chips.",
+   "gradeUrl": "https://officechai.com/ai/russias-sber-releases-gigachat-4-matches-deepseek-v4-flash-glm-5-3-on-some-benchmarks/",
+   "hasLabs": true,
+   "index": "imoex",
+   "membersText": "The Russian Federation.",
+   "gdp": {
+    "year": 2024,
+    "url": "https://unstats.un.org/unsd/amaapi/api/file/4",
+    "sectors": {
+     "agriculture": 59.63,
+     "miningUtilities": 241.09,
+     "manufacturing": 288.05,
+     "construction": 138.52,
+     "trade": 344.01,
+     "transport": 173.06,
+     "other": 733.18
+    },
+    "splits": {
+     "realEstatePct": {
+      "value": 10.97,
+      "url": "https://data.un.org/Data.aspx?d=SNA&f=group_code%3a204%3bcountry_code%3a643"
+     },
+     "farmlandPct": {
+      "value": 83,
+      "url": "https://www.ers.usda.gov/data-products/chart-gallery/82245"
+     },
+     "miningPctOfMU": {
+      "value": 73.6,
+      "url": "https://data.un.org/Data.aspx?d=SNA&f=group_code%3a204%3bcountry_code%3a643"
+     }
+    },
+    "splitNotes": [
+     {
+      "text": "Real estate: 10.97% of Russia's value added in 2013, the latest year we could open (UN). Newer Rosstat data was blocked.",
+      "url": "https://data.un.org/Data.aspx?d=SNA&f=group_code%3a204%3bcountry_code%3a643"
+     },
+     {
+      "text": "Farmland: no figure found for this bloc, so we use the US one: farm real estate is 83% of US farm assets (USDA, 2026 forecast, land and buildings).",
+      "url": "https://www.ers.usda.gov/data-products/chart-gallery/82245"
+     },
+     {
+      "text": "Mining 9.28% and utilities 3.33% of Russia's value added in 2013 (UN).",
+      "url": "https://data.un.org/Data.aspx?d=SNA&f=group_code%3a204%3bcountry_code%3a643"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kp",
+   "name": "North Korea",
+   "color": "#f4c95d",
+   "mapIds": [
+    "408"
+   ],
+   "grade": {
+    "y2026": "D",
+    "y2031": "D"
+   },
+   "gradeWhy": "North Korea has an AI research institute and applied AI work, but sanctions limit its chips and no frontier lab or large home model is reported.",
+   "gradeUrl": "https://english.aawsat.com/technology/4809001-north-koreas-ai-development-raises-sanctions-concerns-report-says",
+   "hasLabs": false,
+   "index": null,
+   "membersText": "North Korea. No stock market.",
+   "gdp": {
+    "year": 2024,
+    "url": "https://unstats.un.org/unsd/amaapi/api/file/4",
+    "sectors": {
+     "agriculture": 3.6,
+     "miningUtilities": 2.96,
+     "manufacturing": 3.52,
+     "construction": 2.0,
+     "trade": 0.04,
+     "transport": 0.2,
+     "other": 4.89
+    },
+    "splits": {
+     "realEstatePct": {
+      "value": 11.03,
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?geo=EU27_2020&unit=CP_MEUR&na_item=B1G&nace_r2=L&nace_r2=TOTAL&nace_r2=J&nace_r2=A&time=2024"
+     },
+     "farmlandPct": {
+      "value": 83,
+      "url": "https://www.ers.usda.gov/data-products/chart-gallery/82245"
+     },
+     "miningPctOfMU": {
+      "value": 58.4,
+      "url": "https://api.worldbank.org/v2/country/US;CN;RU;WLD/indicator/NY.GDP.TOTL.RT.ZS?format=json&date=2021:2024&per_page=50"
+     }
+    },
+    "splitNotes": [
+     {
+      "text": "Real estate: no North Korea figure, so we use the EU's: 11.03% of value added in 2024 (Eurostat).",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?geo=EU27_2020&unit=CP_MEUR&na_item=B1G&nace_r2=L&nace_r2=TOTAL&nace_r2=J&nace_r2=A&time=2024"
+     },
+     {
+      "text": "Farmland: no figure found for this bloc, so we use the US one: farm real estate is 83% of US farm assets (USDA, 2026 forecast, land and buildings).",
+      "url": "https://www.ers.usda.gov/data-products/chart-gallery/82245"
+     },
+     {
+      "text": "Mining: no North Korea figure, so we use the world split: resource rents of 3.06% of world GDP (World Bank, 2021) against UN mining and utilities, about 58.4% mining.",
+      "url": "https://api.worldbank.org/v2/country/US;CN;RU;WLD/indicator/NY.GDP.TOTL.RT.ZS?format=json&date=2021:2024&per_page=50"
+     }
+    ]
+   }
+  },
+  {
+   "id": "row",
+   "name": "Rest of the world",
+   "color": "#54707f",
+   "mapIds": [],
+   "isRest": true,
+   "grade": {
+    "y2026": "B",
+    "y2031": "B"
+   },
+   "gradeWhy": "Its best member, South Korea, ships the highest-scoring models outside the US and China.",
+   "gradeUrl": "https://en.edaily.co.kr/news/eda202608265488/",
+   "hasLabs": true,
+   "index": "row",
+   "membersText": "Every other country, as one bloc: Europe, Japan, South Korea, Taiwan, India, the Gulf, Africa, Latin America and the rest. GDP = the world minus the four other blocs (UN).",
+   "short": "Rest of world",
+   "gdp": {
+    "year": 2024,
+    "url": "https://unstats.un.org/unsd/amaapi/api/file/4",
+    "sectors": {
+     "agriculture": 2856.56,
+     "miningUtilities": 3741.01,
+     "manufacturing": 8758.45,
+     "construction": 3432.52,
+     "trade": 8161.87,
+     "transport": 5310.15,
+     "other": 23554.21
+    },
+    "splits": {
+     "realEstatePct": {
+      "value": 11.03,
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?geo=EU27_2020&unit=CP_MEUR&na_item=B1G&nace_r2=L&nace_r2=TOTAL&nace_r2=J&nace_r2=A&time=2024"
+     },
+     "farmlandPct": {
+      "value": 83,
+      "url": "https://www.ers.usda.gov/data-products/chart-gallery/82245"
+     },
+     "miningPctOfMU": {
+      "value": 58.4,
+      "url": "https://api.worldbank.org/v2/country/US;CN;RU;WLD/indicator/NY.GDP.TOTL.RT.ZS?format=json&date=2021:2024&per_page=50"
+     }
+    },
+    "splitNotes": [
+     {
+      "text": "Real estate: no world figure found, so we use the EU's: 11.03% of value added in 2024 (Eurostat).",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_a10?geo=EU27_2020&unit=CP_MEUR&na_item=B1G&nace_r2=L&nace_r2=TOTAL&nace_r2=J&nace_r2=A&time=2024"
+     },
+     {
+      "text": "Farmland: no figure found for this bloc, so we use the US one: farm real estate is 83% of US farm assets (USDA, 2026 forecast, land and buildings).",
+      "url": "https://www.ers.usda.gov/data-products/chart-gallery/82245"
+     },
+     {
+      "text": "Mining: resource rents of 3.06% of world GDP (World Bank, 2021) against UN mining and utilities, about 58.4% mining. A rough stand-in.",
+      "url": "https://api.worldbank.org/v2/country/US;CN;RU;WLD/indicator/NY.GDP.TOTL.RT.ZS?format=json&date=2021:2024&per_page=50"
+     }
+    ]
+   }
+  }
+ ],
+ "indexes": [
+  {
+   "id": "sp500",
+   "name": "S&P 500",
+   "short": "S&P 500",
+   "asOf": "2026-12-11",
+   "url": "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy",
+   "note": "Sector weights from State Street's SPY page (S&P blocks automated reads). Top companies from SPY holdings.",
+   "sectors": {
+    "Information Technology": 34.59,
+    "Health Care": 10.63,
+    "Financials": 12.54,
+    "Consumer Discretionary": 9.74,
+    "Communication Services": 9.34,
+    "Industrials": 8.51,
+    "Consumer Staples": 5.32,
+    "Energy": 3.49,
+    "Utilities": 2.12,
+    "Real Estate": 1.94,
+    "Materials": 1.77
+   },
+   "carve": [
+    {
+     "name": "NVIDIA",
+     "weight": 5.05,
+     "from": "Information Technology",
+     "industry": "hardware",
+     "role": "labfeed"
+    },
+    {
+     "name": "Broadcom",
+     "weight": 2.73,
+     "from": "Information Technology",
+     "industry": "hardware",
+     "role": "labfeed"
+    },
+    {
+     "name": "Alphabet",
+     "weight": 4.64,
+     "from": "Communication Services",
+     "industry": "labs",
+     "role": "default"
+    },
+    {
+     "name": "Meta",
+     "weight": 2.48,
+     "from": "Communication Services",
+     "industry": "social",
+     "role": "moat"
+    }
+   ]
+  },
+  {
+   "id": "csi300",
+   "name": "CSI 300",
+   "short": "CSI 300",
+   "asOf": "2026-12-15",
+   "url": "https://www.csindex.com.cn/csindex-home/index/weight/industry-weight/000300",
+   "note": "Sector weights from China Securities Index. Tencent and Alibaba trade in Hong Kong, so they are not in it.",
+   "sectors": {
+    "Information Technology": 21.51,
+    "Health Care": 4.54,
+    "Financials": 22.12,
+    "Consumer Discretionary": 5.99,
+    "Communication Services": 6.61,
+    "Industrials": 15.34,
+    "Consumer Staples": 8.07,
+    "Energy": 2.83,
+    "Utilities": 3.74,
+    "Real Estate": 0.29,
+    "Materials": 8.96
+   },
+   "carve": [
+    {
+     "name": "Cambricon",
+     "weight": 1.54,
+     "from": "Information Technology",
+     "industry": "hardware",
+     "role": "labfeed"
+    }
+   ]
+  },
+  {
+   "id": "imoex",
+   "name": "MOEX Russia Index",
+   "short": "MOEX",
+   "asOf": "2026-12-14",
+   "url": "https://iss.moex.com/iss/statistics/engines/stock/markets/index/analytics/IMOEX.json?limit=100",
+   "note": "MOEX publishes no sector weights. We put each of its 44 stocks in a sector and added them up. Yandex counts as a lab owner (YandexGPT), though not a frontier one.",
+   "sectors": {
+    "Information Technology": 0.44,
+    "Health Care": 0.4,
+    "Financials": 26.99,
+    "Consumer Discretionary": 3.37,
+    "Communication Services": 8.49,
+    "Industrials": 1.86,
+    "Consumer Staples": 3.06,
+    "Energy": 44.17,
+    "Utilities": 1.01,
+    "Real Estate": 0.0,
+    "Materials": 10.18
+   },
+   "carve": [
+    {
+     "name": "Yandex",
+     "weight": 6.12,
+     "from": "Communication Services",
+     "industry": "labs",
+     "role": "default"
+    }
+   ]
+  },
+  {
+   "id": "row",
+   "name": "Rest-of-world stocks (MSCI World ex USA and MSCI EM ex China, mixed by market value)",
+   "short": "Rest-of-world stocks",
+   "asOf": "2026-11-30",
+   "url": "https://www.msci.com/documents/10199/255599/msci-world-ex-usa-index.pdf",
+   "urls": [
+    "https://www.msci.com/documents/10199/255599/msci-world-ex-usa-index.pdf",
+    "https://www.msci.com/documents/10199/255599/msci-emerging-markets-ex-china-index-usd-net.pdf"
+   ],
+   "note": "Two MSCI indexes mixed by market value ($23.6 trillion and $8.8 trillion).",
+   "sectors": {
+    "Information Technology": 19.25,
+    "Health Care": 8.01,
+    "Financials": 25.81,
+    "Consumer Discretionary": 6.92,
+    "Communication Services": 3.45,
+    "Industrials": 14.32,
+    "Consumer Staples": 5.78,
+    "Energy": 5.1,
+    "Utilities": 3.45,
+    "Real Estate": 1.27,
+    "Materials": 6.65
+   },
+   "carve": [
+    {
+     "name": "ASML",
+     "weight": 1.6,
+     "from": "Information Technology",
+     "industry": "hardware",
+     "role": "labfeed"
+    },
+    {
+     "name": "TSMC",
+     "weight": 5.28,
+     "from": "Information Technology",
+     "industry": "hardware",
+     "role": "labfeed"
+    },
+    {
+     "name": "Samsung Electronics",
+     "weight": 2.39,
+     "from": "Information Technology",
+     "industry": "hardware",
+     "role": "labfeed"
+    },
+    {
+     "name": "SK Hynix",
+     "weight": 1.6,
+     "from": "Information Technology",
+     "industry": "hardware",
+     "role": "labfeed"
+    },
+    {
+     "name": "MediaTek",
+     "weight": 0.54,
+     "from": "Information Technology",
+     "industry": "hardware",
+     "role": "labfeed"
+    }
+   ]
+  }
+ ],
+ "crypto": {
+  "marketCapUsd": 1668030885457,
+  "asOf": "2026-12-15",
+  "url": "https://api.coingecko.com/api/v3/global"
+ },
+ "sources": [],
+ "method": {
+  "intro": "Each figure starts from today's real numbers: the share of each sector in a bloc's GDP and in its main stock index. Each hypothesis you switch on says how much of a sector's value is left. We multiply and add. Nothing here is a forecast.",
+  "thesis": [
+   "Each bloc stays sovereign: USA and its vassals, China, Russia, North Korea, and the rest of the world as one bloc. There are no allies.",
+   "Each bloc keeps its level of AI for itself.",
+   "All intelligence will come from the frontier labs. Weak intelligence is open to all, so it has no moat and no value. Critical intelligence is too strong to hand out, so only the happy few get it.",
+   "A sector without access to grade A intelligence fades. It fades faster in a bloc graded D than in a bloc graded B.",
+   "Pushed to the limit: every sector without a moat goes to $0. A physical moat (land, location) or a network moat (Instagram, WhatsApp, Telegram) keeps its value."
+  ],
+  "labs": "The owner gives frontier labs infinite value. A sum cannot hold infinity, so labs stay at 100% of today's value in every figure, and the value the other sectors lose is shown beside it as moving to the bloc's own labs. We never add it to the total. North Korea has no frontier lab, so its lost value goes nowhere inside the bloc.",
+  "gdpVsIndex": "GDP is what a bloc produces in a year. A stock index is what its listed companies are worth. They split into sectors differently: services are about two thirds of GDP, while chip makers and software weigh far more in the S&P 500 than in the US economy. So the same hypothesis moves the two figures by different amounts.",
+  "limits": [
+   "Middle-stage numbers are our proposal, set by bloc grade. They have no date.",
+   "GDP sectors use the UN's broad groups. Health, finance and public services sit together in one group, so health and consumer goods only move the index figures.",
+   "Index carve-outs only cover the ten biggest companies of each index. Smaller chip makers or lab owners stay in their sector.",
+   "The rest-of-the-world index mixes two MSCI indexes by market value. Hong Kong stocks sit in it, though Hong Kong belongs to the China bloc.",
+   "Bloc grades come from the countries page. The rest of the world takes the grade of its best member, South Korea.",
+   "Prices and output stay in today's dollars. No inflation, no new sectors, no war."
+  ]
+ }
+}

@@ -166,7 +166,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .scen .basis { font-size: 13.5px; color: var(--ink-2); }
 
 .reportlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.reportlist li { border-top: 2px solid var(--A); padding-top: 12px; }
+.reportlist li { border-top: 1px solid var(--line); padding-top: 12px; }
 .reportlist h3 { margin: 0; font: 700 20px/1.2 var(--body); }
 .reportlist p { margin: 6px 0 8px; font-size: 15.5px; }
 .soon { font: 500 13px var(--data); color: var(--ink-2); }

@@ -27,33 +27,32 @@
 
   Promise.all([
     fetch("data/countries.json").then((r) => { if (!r.ok) throw new Error("data " + r.status); return r.json(); }),
-    fetch("vendor/countries-50m.json").then((r) => { if (!r.ok) throw new Error("map " + r.status); return r.json(); })
+    document.getElementById("map") ? fetch("vendor/countries-50m.json").then((r) => { if (!r.ok) throw new Error("map " + r.status); return r.json(); }) : null
   ]).then(([data, world]) => {
     state.data = data;
     data.countries.forEach((c) => { state.byIso[c.iso2] = c; });
     renderStatic(data);
-    drawMap(world);
-    bindToggle();
-    bindSignup();
+    if (document.getElementById("map")) { drawMap(world); bindToggle(); }
+    if (document.getElementById("signup")) bindSignup();
     const fromHash = () => { const h = location.hash.replace("#", "").toUpperCase(); if (state.byIso[h]) openCard(h); };
     window.addEventListener("hashchange", fromHash);
     fromHash();
   }).catch((e) => {
-    document.getElementById("yearnote").textContent = "The map failed to load (" + e.message + "). Reload the page.";
+    (document.getElementById("yearnote") || document.body).insertAdjacentText("afterbegin", "The page failed to load (" + e.message + "). Reload the page.");
     throw e;
   });
 
   function renderStatic(data) {
-    document.getElementById("updated").textContent = data.updated;
-    document.getElementById("gradedefs").innerHTML = GRADES.map((g) =>
+    const $ = (id) => document.getElementById(id);
+    if ($("updated")) $("updated").textContent = data.updated;
+    if ($("gradedefs")) $("gradedefs").innerHTML = GRADES.map((g) =>
       `<div><dt><span class="chip g${g}">${g}</span></dt><dd><b>${esc(data.grades[g].name)}</b><span>${esc(data.grades[g].def)}</span></dd></div>`
     ).join("") + `<div><dt><span class="chip gnone">&nbsp;</span></dt><dd><b>Not graded</b><span>No frontier lab, or not researched in this version.</span></dd></div>`;
-    document.getElementById("refs").innerHTML = data.indexes.map((x) =>
+    if ($("refs")) $("refs").innerHTML = data.indexes.map((x) =>
       `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>, ${esc(x.publisher)}${x.date ? ", " + esc(x.date) : ""}. ${esc(x.fact)}</li>`
     ).join("");
-    renderScenarios(data);
-    renderAlliances(data);
-    renderLegend();
+    if ($("allylist")) renderAlliances(data);
+    if ($("legend")) renderLegend();
   }
 
   function renderLegend() {
@@ -64,13 +63,6 @@
     ).join("") + `<li><span class="chip gnone">&nbsp;</span><span>Not graded</span><span class="n"></span></li>`;
   }
 
-  function renderScenarios(data) {
-    const s = data.scenarios;
-    const row = (sc) => GRADES.map((g) => `<tr><td>Grade ${g} in 2031</td><td>${fmtPct(sc.byGrade[g])}</td></tr>`).join("");
-    document.getElementById("scen").innerHTML = ["hypothesis", "tiered"].map((k) =>
-      `<article><h3>${esc(s[k].name)}</h3><p>${esc(s[k].rule)}${src(s[k].url)}</p><table>${row(s[k])}</table></article>`
-    ).join("") + `<p class="basis" style="grid-column:1/-1">Change in GDP over 5 years versus a world where AI does not exist. Basis: ${esc(s.baseline.fact)}${src(s.baseline.url)}. ${esc(s.baseline.how)}</p>`;
-  }
   function fmtPct(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%"; }
 
   function renderAlliances(data) {
@@ -198,14 +190,16 @@
   }
 
   const card = document.getElementById("card");
-  document.getElementById("close").addEventListener("click", closeCard);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !card.hidden) closeCard(); });
+  if (card) {
+    document.getElementById("close").addEventListener("click", closeCard);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !card.hidden) closeCard(); });
+  }
   function openCard(iso) {
     state.selected = iso; paint(); renderCard(iso); card.hidden = false;
     history.replaceState(null, "", "#" + iso);
     document.getElementById("close").focus({ preventScroll: true });
   }
-  function closeCard() { card.hidden = true; state.selected = null; paint(); history.replaceState(null, "", location.pathname); }
+  function closeCard() { card.hidden = true; state.selected = null; paint(); history.replaceState(null, "", location.pathname + location.search); }
 
   const facts = (arr) => (arr && arr.length) ? `<ul>${arr.map((x) => `<li>${x.name ? "<b>" + esc(x.name) + "</b>: " : ""}${esc(x.fact)}${src(x.url)}</li>`).join("")}</ul>` : `<p class="note">Unknown. We found no public source.</p>`;
 
@@ -216,8 +210,6 @@
     const other = y === "y2026" ? fut : now;
     const g = gradeOf(c, y);
     const og = gradeOf(c, y === "y2026" ? "y2031" : "y2026");
-    const s = state.data.scenarios;
-    const g31 = gradeOf(c, "y2031");
     let h = `<p class="yr">${y === "y2026" ? "Today, December 2026" : '2031 <span class="proj">Projection from announced plans</span>'}</p>`;
     h += `<h2>${esc(c.name)}</h2>`;
     h += `<div class="gradeline"><span class="chip g${g || "none"}">${g || "?"}</span><p>${esc(cur.gradeWhy || "")}</p></div>`;
@@ -232,11 +224,6 @@
       h += `<h3>Electricity</h3><p><span class="role ${esc(fut.power.role)}">${esc(roleName(fut.power.role))}</span>${esc(fut.power.summary)}</p>`;
     }
     h += `<h3>Access to chips and models</h3><p>${esc(c.access)}</p>` + (c.accessFacts && c.accessFacts.length ? facts(c.accessFacts) : "");
-    if (g31) {
-      h += `<h3>GDP over 5 years, two scenarios</h3><p class="note">Scenarios from stated rules, based on the 2031 grade. Not a forecast.</p>
-        <div class="scen2"><div><b>${fmtPct(s.hypothesis.byGrade[g31])}</b><small>${esc(s.hypothesis.name)}</small></div>
-        <div><b>${fmtPct(s.tiered.byGrade[g31])}</b><small>${esc(s.tiered.name)}</small></div></div>`;
-    }
     const mine = (state.data.alliances || []).filter((a) => a.labCountry === iso || a.companyCountry === iso);
     if (mine.length) {
       h += `<h3>Lab and industry alliances</h3>` + mine.map((a) =>

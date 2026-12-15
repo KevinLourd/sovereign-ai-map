@@ -22,34 +22,6 @@
    "def": "Home models are built on foreign open models such as Llama, Gemma or Qwen, or there are none. The country runs on AI made elsewhere."
   }
  },
- "scenarios": {
-  "baseline": {
-   "fact": "the IMF said in January 2026 that AI may add 0.1 to 0.8 points of global growth a year in the medium term",
-   "url": "https://www.rte.ie/news/business/2026/0119/1553855-imf-economic-outlook/",
-   "how": "We take the top of that range, 0.8 points a year, for a country with full access to frontier AI: about +4% over 5 years. Each grade then gets a share of that gain, or a loss, by the rule of each scenario."
-  },
-  "hypothesis": {
-   "name": "No sovereign AI, no gain",
-   "rule": "Frontier AI stays inside the countries that build it. Countries with their own frontier labs take the full gain. Countries without lose the AI-driven work to them and shrink.",
-   "byGrade": {
-    "A": 4.0,
-    "B": 2.0,
-    "C": -2.0,
-    "D": -4.0
-   }
-  },
-  "tiered": {
-   "name": "Tiered access",
-   "rule": "Allies can buy frontier AI under conditions. Everyone gains, but less the further a country sits from the frontier. The IMF expects rich countries to gain more than twice what poor ones gain.",
-   "byGrade": {
-    "A": 4.0,
-    "B": 3.2,
-    "C": 2.4,
-    "D": 1.6
-   },
-   "url": "https://www.imf.org/en/publications/wp/issues/2025/04/11/the-global-impact-of-ai-mind-the-gap-566129"
-  }
- },
  "indexes": [
   {
    "title": "Sovereign AI Index",

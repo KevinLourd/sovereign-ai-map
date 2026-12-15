@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Countries: Sovereign AI map (draft)</title>
+<meta name="description" content="Which countries build frontier AI at home, own the chips to run it, and have the power to grow it. Today and in 2031.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="v2.css">
+</head>
+<body class="countries">
+<div class="draft" role="note">Draft under review. Grades and cards are not final.</div>
+<main>
+<section class="stage" aria-label="World map">
+  <header class="mast">
+  <h1>Countries: who builds frontier AI?</h1>
+  <p class="lede">Countries that build top AI at home, own the chips to run it, and have the power to grow it. Click a country to see why.</p>
+</header>
+  <div class="toggle" role="radiogroup" aria-label="Year">
+    <button role="radio" aria-checked="true" data-year="y2026">Today <span>2026</span></button>
+    <button role="radio" aria-checked="false" data-year="y2031">In 5 years <span>2031</span></button>
+  </div>
+  <button class="layer" id="layer" aria-pressed="false"><i></i>Show lab and industry alliances</button>
+  <p class="yearnote" id="yearnote">Snapshot from public sources, December 2026.</p>
+  <svg id="map" role="img" aria-label="World map coloured by sovereign AI grade"></svg>
+  <ol class="legend" id="legend" aria-label="Grades"></ol>
+  <div class="tip" id="tip" hidden></div>
+</section>
+<aside class="card" id="card" hidden aria-live="polite">
+  <button class="close" id="close" aria-label="Close country card">Close</button>
+  <div id="cardbody"></div>
+</aside>
+<section class="block method" id="method">
+  <h2>How we grade</h2>
+  <p>Each researched country gets one grade per year. The grade answers one question: can this country build AI near the global top with its own labs and its own machines?</p>
+  <dl class="grades" id="gradedefs"></dl>
+  <p>The 2031 grade moves only on plans a government or company has announced in public. If nothing announced changes the picture, the 2031 grade stays the same. These are projections from stated plans.</p>
+  <p>Grey countries were not graded in this first version. Most have no frontier lab. We would rather leave a country grey than guess.</p>
+  <p>Electricity shows on a card only when it helps or blocks AI growth there. When it does not matter, the card says so.</p>
+  <p>Every fact links to the page we read. We checked these indexes first and cite them where they apply:</p>
+  <ul class="refs" id="refs"></ul>
+</section>
+</main>
+<footer class="foot">
+  <p>Made by Kevin Lourd. Data last checked <span id="updated"></span>.</p>
+</footer>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="countries.js"></script>
+<script>SC.load().then((d) => SC.chrome(d, SC.readState(d), "countries.html"));</script>
+</body>
+</html>

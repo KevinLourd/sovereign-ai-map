@@ -4,89 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Sovereign Frontier AI Map (draft)</title>
-<meta name="description" content="Which countries build frontier AI at home, own the chips to run it, and have the power to grow it. Today and in 2031.">
+<title>Where is the world going? Sovereign AI map (draft)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="v2.css">
 </head>
-<body>
-<div class="draft" role="note">Draft under review. Grades and cards are not final.</div>
-
-<header class="mast">
-  <h1>Who will own frontier AI?</h1>
-  <p class="lede">Countries that build top AI at home, own the chips to run it, and have the power to grow it. Click a country to see why.</p>
-</header>
-
-<main>
-<section class="stage" aria-label="World map">
-  <div class="toggle" role="radiogroup" aria-label="Year">
-    <button role="radio" aria-checked="true" data-year="y2026">Today <span>2026</span></button>
-    <button role="radio" aria-checked="false" data-year="y2031">In 5 years <span>2031</span></button>
+<body class="home">
+<div class="draft" role="note">Draft under review. Scenarios, not forecasts.</div>
+<main class="home-stage">
+  <header class="home-title">
+    <h1>Where is the world going?</h1>
+    <p>If each bloc keeps its AI to itself.</p>
+  </header>
+  <div class="home-year" role="radiogroup" aria-label="Bloc grades">
+    <button role="radio" data-year="y2026">Today</button>
+    <button role="radio" data-year="y2031">2031</button>
   </div>
-  <button class="layer" id="layer" aria-pressed="false"><i></i>Show lab and industry alliances</button>
-  <p class="yearnote" id="yearnote">Snapshot from public sources, December 2026.</p>
-  <svg id="map" role="img" aria-label="World map coloured by sovereign AI grade"></svg>
-  <ol class="legend" id="legend" aria-label="Grades"></ol>
+  <svg id="map" role="img" aria-label="World map of the five blocs"></svg>
+  <section class="tiles" id="tiles" aria-label="Results per bloc"></section>
+  <section class="layers" id="layers" aria-label="Hypotheses">
+    <h2>Hypotheses</h2>
+    <div id="layerlist"></div>
+    <p class="layers-foot"><a id="reset" href="#">Owner's thesis</a> <a id="clear" href="#">Today's world</a></p>
+  </section>
   <div class="tip" id="tip" hidden></div>
-</section>
-
-<aside class="card" id="card" hidden aria-live="polite">
-  <button class="close" id="close" aria-label="Close country card">Close</button>
-  <div id="cardbody"></div>
-</aside>
-
-<section class="block alliances" id="alliances">
-  <h2>Lab and industry alliances</h2>
-  <p>Frontier labs already sign deals that hand their models to big companies. Some are a press release. Some put the lab's intelligence at the heart of the business. We grade each deal on how deep it goes, from public evidence only.</p>
-  <dl class="depthdefs" id="depthdefs"></dl>
-  <ul class="allylist" id="allylist"></ul>
-</section>
-
-<section class="block method" id="method">
-  <h2>How we grade</h2>
-  <p>Each researched country gets one grade per year. The grade answers one question: can this country build AI near the global top with its own labs and its own machines?</p>
-  <dl class="grades" id="gradedefs"></dl>
-  <p>The 2031 grade moves only on plans a government or company has announced in public. If nothing announced changes the picture, the 2031 grade stays the same. These are projections from stated plans.</p>
-  <p>Grey countries were not graded in this first version. Most have no frontier lab. We would rather leave a country grey than guess.</p>
-  <p>Electricity shows on a card only when it helps or blocks AI growth there. When it does not matter, the card says so.</p>
-  <p>Every fact links to the page we read. We checked these indexes first and cite them where they apply:</p>
-  <ul class="refs" id="refs"></ul>
-</section>
-
-<section class="block gdp" id="gdp">
-  <h2>What is at stake: two scenarios</h2>
-  <p class="warn">These are scenarios built from simple stated rules. They are not forecasts and not research findings.</p>
-  <div class="scen" id="scen"></div>
-</section>
-
-<section class="block reports" id="reports">
-  <h2>Research coming next</h2>
-  <ul class="reportlist">
-    <li><h3>The chip gate</h3><p>Who can buy top AI chips in 2027, country by country.</p><span class="soon">Coming</span></li>
-    <li><h3>Power for compute</h3><p>Which grids can feed a gigawatt data centre by 2030.</p><span class="soon">Coming</span></li>
-    <li><h3>Second-tier labs</h3><p>The labs one step behind the leaders, and how fast they close the gap.</p><span class="soon">Coming</span></li>
-    <li><h3>Access by treaty</h3><p>How allies get frontier models today, and what they give in return.</p><span class="soon">Coming</span></li>
-  </ul>
-  <form class="signup" id="signup" novalidate>
-    <label for="email">Get each report the day it comes out</label>
-    <div class="row">
-      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
-      <button type="submit">Notify me</button>
-    </div>
-    <p class="msg" id="msg" role="status"></p>
-  </form>
-</section>
 </main>
-
-<footer class="foot">
-  <p>Made by Kevin Lourd. Data last checked <span id="updated"></span>.</p>
-</footer>
-
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="common.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
