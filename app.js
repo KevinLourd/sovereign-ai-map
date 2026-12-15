@@ -82,7 +82,7 @@
     document.getElementById("allylist").innerHTML = sorted.map((a) =>
       `<li><span class="depth d${depthOf(a) || ""}">${depthOf(a) || "?"}</span><div>
         <h3>${esc(a.lab)} and ${esc(a.company)}</h3>
-        <p class="meta">${esc(a.sector)}, ${esc(cname(a.companyCountry))}. Lab from ${esc(cname(a.labCountry))}. Signed ${esc(a.date)}.</p>
+        <p class="meta">${esc(a.sector)}, ${esc(cname(a.companyCountry))}. Lab from ${esc(cname(a.labCountry))}. ${a.date && a.date !== "unknown" ? "Signed " + esc(a.date) + "." : "Date unknown."}</p>
         <p>${esc(a.what)}</p>
         <p>${esc(a.depthWhy)} ${(a.facts || []).map((f) => src(f.url)).join(" ")}</p>
       </div></li>`).join("");
@@ -135,7 +135,13 @@
     arcs = g.append("g").attr("class", "arcs").style("display", "none")
       .selectAll("path").data(Object.values(pairs)).join("path").attr("class", "arc")
       .attr("stroke-width", (p) => 1 + Math.min(p.n, 4) * 0.6)
-      .attr("d", (p) => path({ type: "LineString", coordinates: [p.from, p.to] }));
+      .attr("d", (p) => {
+        const [x1, y1] = projection(p.from), [x2, y2] = projection(p.to);
+        const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+        const lift = Math.min(160, len * 0.25);
+        const mx = (x1 + x2) / 2 + (dy / len) * lift, my = (y1 + y2) / 2 - lift;
+        return `M${x1},${y1} Q${mx},${my} ${x2},${y2}`;
+      });
     const layerBtn = document.getElementById("layer");
     layerBtn.addEventListener("click", () => {
       const on = layerBtn.getAttribute("aria-pressed") !== "true";
@@ -215,7 +221,7 @@
     let h = `<p class="yr">${y === "y2026" ? "Today, December 2026" : '2031 <span class="proj">Projection from announced plans</span>'}</p>`;
     h += `<h2>${esc(c.name)}</h2>`;
     h += `<div class="gradeline"><span class="chip g${g || "none"}">${g || "?"}</span><p>${esc(cur.gradeWhy || "")}</p></div>`;
-    h += `<p class="compare">${y === "y2026" ? "2031" : "Today"}: grade ${og || "unknown"}</p>`;
+    h += `<p class="compare">${y === "y2026" ? "2031" : "Today"}: grade ${og || "unknown"}. <button class="cardyear" data-to="${y === "y2026" ? "y2031" : "y2026"}">See ${y === "y2026" ? "2031" : "today"}</button></p>`;
     if (y === "y2026") {
       h += `<h3>Frontier labs</h3>` + facts(now.labs);
       h += `<h3>Sovereign hardware</h3><p>${esc(now.hardware.summary)}</p>` + facts(now.hardware.facts);
@@ -238,6 +244,8 @@
     }
     if (c.uncertain) h += `<h3>Not sourced yet</h3><p class="note">${esc(c.uncertain)}</p>`;
     document.getElementById("cardbody").innerHTML = h;
+    const cy = document.querySelector("#cardbody .cardyear");
+    cy.addEventListener("click", () => document.querySelector(`.toggle button[data-year="${cy.dataset.to}"]`).click());
     void other;
   }
   function roleName(r) { return { blocker: "Blocker", enabler: "Enabler", noise: "Not a factor" }[r] || "Unknown"; }

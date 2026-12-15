@@ -52,32 +52,32 @@
  },
  "indexes": [
   {
-   "title": "Sovereign AI Index: Tracking the Global Push for AI Self-Reliance",
-   "publisher": "Center for a New American Security (CNAS), Technology and National Security Program; authors Pablo Chavez, Vivek Chilukuri, Ruby Scanlon",
-   "date": "2026-04-20 (updated 2026-08-18, data as of June 2026)",
+   "title": "Sovereign AI Index",
+   "publisher": "CNAS",
+   "date": "April 2026, updated August 2026",
    "url": "https://interactives.cnas.org/reports/sovereign-ai-index/",
-   "fact": "Tracks government-backed AI projects outside the US and China that get material public money for compute, models or data: 184 projects, 59% infrastructure, 32% models, 9% data. The UAE and Japan alone hold nearly two-thirds of disclosed sovereign AI investment, the top 10 spenders about 90%, and only 21 model projects were trained from scratch (all sub-frontier) as of June 2026; over three-fifths of projects disclose a foreign partner, about four-fifths of those a US company."
+   "fact": "Tracks 184 government-backed AI projects outside the US and China. The UAE and Japan hold nearly two-thirds of the disclosed money."
   },
   {
-   "title": "Middle East Leads Sovereign AI LLM Race in H1 2026 as UAE's Falcon H1 Tops Counterpoint's Sovereign AI Index",
-   "publisher": "Counterpoint Research (AI 360 practice)",
-   "date": "2026-07-30",
+   "title": "Sovereign AI LLM Index",
+   "publisher": "Counterpoint Research",
+   "date": "July 2026",
    "url": "https://counterpointresearch.com/en/insights/middle-east-leads-sovereign-ai-llm-race-in-h1-2026",
-   "fact": "Scores 170+ national LLMs from 55+ active countries (80+ screened, US and China excluded) on ownership, foundational build, native-language depth and real-world use. The Middle East leads: the UAE's Falcon H1 (TII) ranks first on all four dimensions, with ALLaM, Jais 2 and K2 Think V2 also at the leading edge; South Korea has the highest share of foundational (from scratch) LLMs at 17%, Japan 11%. A companion Counterpoint note says NVIDIA chips sit behind 92% of these models (https://counterpointresearch.com/en/insights/invidia-dominates-with-92-percent-share-in-counterpoint-researchs-sovereign-ai-llm-index, not opened, search snippet only)."
+   "fact": "Scores more than 170 national models from 55 countries, leaving out the US and China. The UAE's Falcon H1 ranks first."
   },
   {
-   "title": "The 2026 AI Index Report (Research and Development chapter)",
-   "publisher": "Stanford Institute for Human-Centered AI (HAI)",
-   "date": "2026-04-13",
-   "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/research-and-development",
-   "fact": "Counts notable AI models by country of origin: the US produced 59 notable models in 2025 to China's 35. HAI's takeaways page (https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report) says China has nearly erased the US performance lead (top US model ahead by 2.7% as of March 2026) while US private AI investment was $285.9 billion in 2025 vs $12.4 billion for China. A dedicated sovereignty chapter could NOT be confirmed on HAI's own pages; only a Fudan University summary mentions a sovereignty framework."
+   "title": "AI Index Report 2026",
+   "publisher": "Stanford HAI",
+   "date": "April 2026",
+   "url": "https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report",
+   "fact": "The US produced 59 notable models in 2025 and China 35. The best US model led the best Chinese one by 2.7% in March 2026."
   },
   {
-   "title": "Is AI sovereignty possible? Balancing autonomy and interdependence",
-   "publisher": "Brookings Institution (Center for Technology Innovation) with CEPS; authors Brooke Tanner, Cameron F. Kerry, Andrew W. Wyckoff, Nicoleta Kyosovska, Andrea Renda, Elham Tabassi",
-   "date": "2026-02-17",
+   "title": "Is AI sovereignty possible?",
+   "publisher": "Brookings and CEPS",
+   "date": "February 2026",
    "url": "https://www.brookings.edu/articles/is-ai-sovereignty-possible-balancing-autonomy-and-interdependence",
-   "fact": "A policy report, not a ranking: it defines AI sovereignty as a spectrum of strategies to make independent decisions about critical AI infrastructure, layer by layer of the AI stack. Headline finding: full-stack AI sovereignty is structurally infeasible for almost any country, so it recommends managed interdependence (alliances, diversified suppliers, interoperability). Full PDF: https://www.brookings.edu/wp-content/uploads/2026/02/20260217_AI_sovereignty_final.pdf (not opened)."
+   "fact": "Full AI sovereignty across the whole stack is out of reach for almost every country. The report argues for managed interdependence."
   }
  ],
  "countries": [
@@ -2575,5 +2575,511 @@
    "def": "The lab's intelligence runs a core part of the business, with public results that rivals without such a deal do not have."
   }
  },
- "alliances": []
+ "alliances": [
+  {
+   "lab": "OpenAI",
+   "labCountry": "US",
+   "company": "SoftBank Group / SoftBank Corp.",
+   "companyCountry": "JP",
+   "sector": "Telecom and investment",
+   "date": "2025-02",
+   "what": "OpenAI and SoftBank formed SB OpenAI Japan, a 50/50 joint venture that will sell a custom enterprise AI product, Cristal intelligence, exclusively to major Japanese companies, and SoftBank Group pays $3 billion a year to roll out OpenAI tools across its group companies.",
+   "depth": 3,
+   "depthWhy": "A 50/50 joint venture with exclusive sales rights in Japan and a $3 billion yearly spend commitment; no public results yet.",
+   "facts": [
+    {
+     "fact": "SB OpenAI Japan is owned 50/50 by OpenAI and a SoftBank company; SoftBank Group will pay $3 billion a year to deploy OpenAI solutions; the JV sells Cristal intelligence exclusively to major Japanese companies (press release, 3 Feb 2025).",
+     "url": "https://www.softbank.jp/en/corp/news/press/sbkk/2025/20250203_01/"
+    }
+   ]
+  },
+  {
+   "lab": "OpenAI",
+   "labCountry": "US",
+   "company": "Morgan Stanley",
+   "companyCountry": "US",
+   "sector": "Banking",
+   "date": "unknown",
+   "what": "Morgan Stanley builds internal advisor tools on OpenAI models (GPT-4, Whisper), including the AI @ Morgan Stanley Assistant and the Debrief meeting notes tool.",
+   "depth": 3,
+   "depthWhy": "Over 98% of advisor teams use the assistant and document access rose from 20% to 80%, with retrieval methods tuned together with OpenAI and custom evals per use case.",
+   "facts": [
+    {
+     "fact": "Over 98% of advisor teams actively use the AI @ Morgan Stanley Assistant; access to documents rose from 20% to 80%; Morgan Stanley worked with OpenAI to tune retrieval and ran advisor-graded evals.",
+     "url": "https://openai.com/index/morgan-stanley/"
+    }
+   ]
+  },
+  {
+   "lab": "OpenAI",
+   "labCountry": "US",
+   "company": "Moderna",
+   "companyCountry": "US",
+   "sector": "Pharma",
+   "date": "2023",
+   "what": "Moderna has worked with OpenAI since early 2023 and runs ChatGPT Enterprise company-wide, including a Dose ID GPT that helps the clinical team analyse trial data for dose selection.",
+   "depth": 2,
+   "depthWhy": "Enterprise-wide rollout with 750 GPTs built in two months and 100% adoption in legal; Dose ID touches clinical work but no outcome figures are public.",
+   "facts": [
+    {
+     "fact": "750 GPTs created within two months of ChatGPT Enterprise adoption; 40% of weekly active users built GPTs; Dose ID GPT supports dose selection in clinical trials.",
+     "url": "https://openai.com/index/moderna/"
+    }
+   ]
+  },
+  {
+   "lab": "OpenAI",
+   "labCountry": "US",
+   "company": "BBVA",
+   "companyCountry": "ES",
+   "sector": "Banking",
+   "date": "2024",
+   "what": "BBVA started with 3,000 ChatGPT Enterprise seats in 2024 and by end 2025 turned it into a strategic alliance built around its AI roadmap, with about 100,000 employees on ChatGPT Enterprise.",
+   "depth": 3,
+   "depthWhy": "Strategic alliance tied to the bank's AI roadmap, about 100,000 users and 20,000 GPTs, with reported results such as query handling in Peru cut from 7.5 to 1 minute.",
+   "facts": [
+    {
+     "fact": "About 100,000 BBVA employees use ChatGPT Enterprise, more than 20,000 GPTs built, about 3 hours saved per employee per week, query handling in Peru down from about 7.5 to about 1 minute (OpenAI, June 2026).",
+     "url": "https://openai.com/index/bbva/"
+    }
+   ]
+  },
+  {
+   "lab": "OpenAI",
+   "labCountry": "US",
+   "company": "Walmart",
+   "companyCountry": "US",
+   "sector": "Retail",
+   "date": "2025-10",
+   "what": "Walmart and OpenAI agreed that shoppers can buy Walmart and Sam's Club products directly inside ChatGPT through Instant Checkout, and Walmart is rolling out ChatGPT Enterprise to teams.",
+   "depth": 1,
+   "depthWhy": "Announced as coming soon, with no public usage or seat figures at announcement.",
+   "facts": [
+    {
+     "fact": "Walmart customers will soon be able to buy in ChatGPT via Instant Checkout; Walmart is rolling out ChatGPT Enterprise and adopting OpenAI Certifications (14 Oct 2025).",
+     "url": "https://corporate.walmart.com/news/2025/10/14/walmart-partners-with-openai-to-create-ai-first-shopping-experiences"
+    }
+   ]
+  },
+  {
+   "lab": "OpenAI",
+   "labCountry": "US",
+   "company": "Millennium",
+   "companyCountry": "US",
+   "sector": "Asset management",
+   "date": "2026-12",
+   "what": "Millennium signed a multiyear agreement to expand its access to ChatGPT, Codex and OpenAI expertise, with OpenAI applied AI engineers working alongside its teams.",
+   "depth": 3,
+   "depthWhy": "OpenAI applied AI engineers work with Millennium's technology and business leaders, but no usage or result figures are public.",
+   "facts": [
+    {
+     "fact": "Multiyear agreement for ChatGPT, Codex and OpenAI expertise; OpenAI applied AI engineers will keep working with Millennium leaders (8 Dec 2026).",
+     "url": "https://openai.com/index/millennium-expands-openai-access/"
+    }
+   ]
+  },
+  {
+   "lab": "OpenAI",
+   "labCountry": "US",
+   "company": "LVMH (Media Division)",
+   "companyCountry": "FR",
+   "sector": "Luxury and media",
+   "date": "2026-11",
+   "what": "LVMH's Media Division deploys ChatGPT Enterprise and OpenAI tools to its 17 media brands and gets its content surfaced in ChatGPT with attribution.",
+   "depth": 1,
+   "depthWhy": "Announcement only, with no seat counts, usage or results given.",
+   "facts": [
+    {
+     "fact": "Strategic agreement to deploy ChatGPT Enterprise across LVMH Media Division teams (1,800 employees, 17 brands) and show its content in ChatGPT (16 Nov 2026).",
+     "url": "https://openai.com/index/lvmh-media-division-partnership/"
+    }
+   ]
+  },
+  {
+   "lab": "OpenAI",
+   "labCountry": "US",
+   "company": "Anduril Industries",
+   "companyCountry": "US",
+   "sector": "Defence",
+   "date": "2024-12",
+   "what": "OpenAI partnered with Anduril to develop and deploy AI for national security missions, starting with drone defence systems for the US and allies.",
+   "depth": 1,
+   "depthWhy": "Public record shows the partnership announcement only, no deployment evidence.",
+   "facts": [
+    {
+     "fact": "In December 2024 OpenAI partnered with Anduril to develop and deploy AI for national security missions, including drone defence technologies.",
+     "url": "https://en.wikipedia.org/wiki/OpenAI"
+    }
+   ]
+  },
+  {
+   "lab": "Anthropic",
+   "labCountry": "US",
+   "company": "Deloitte",
+   "companyCountry": "US",
+   "sector": "Consulting",
+   "date": "2025-10",
+   "what": "Deloitte makes Claude available to more than 470,000 staff, sets up a Claude Center of Excellence, certifies 15,000 professionals and plans joint industry solutions for regulated sectors.",
+   "depth": 2,
+   "depthWhy": "Enterprise-wide licence to over 470,000 people; the co-built industry solutions are still described as planned.",
+   "facts": [
+    {
+     "fact": "Claude available to more than 470,000 Deloitte people; Claude Center of Excellence and 15,000 certifications; joint industry solutions planned (6 Oct 2025).",
+     "url": "https://www.anthropic.com/news/deloitte-anthropic-partnership"
+    }
+   ]
+  },
+  {
+   "lab": "Anthropic",
+   "labCountry": "US",
+   "company": "Bristol Myers Squibb",
+   "companyCountry": "US",
+   "sector": "Pharma",
+   "date": "2026-10",
+   "what": "BMS is one of six deep research partners of Anthropic in drug development and uses Claude to assess early-stage clinical trial plans and estimate their chance of success.",
+   "depth": 3,
+   "depthWhy": "A named deep research partnership on a core R&D task, with expansion planned for 2027, but no figures published.",
+   "facts": [
+    {
+     "fact": "BMS uses Claude to assess early-stage clinical trial plans and estimate likelihood of success, with plans to expand in 2027; no figures reported (27 Oct 2026).",
+     "url": "https://www.anthropic.com/research/early-progress-drug-development"
+    }
+   ]
+  },
+  {
+   "lab": "Anthropic",
+   "labCountry": "US",
+   "company": "Enveda",
+   "companyCountry": "US",
+   "sector": "Pharma",
+   "date": "2026-10",
+   "what": "Enveda, a drug developer, is a deep research partner of Anthropic and uses Claude to review manufacturing documentation and draft regulatory documents.",
+   "depth": 4,
+   "depthWhy": "Claude caught all 11 issues human reviewers found on 1,061 pages plus 7 more, review time fell 89% and a regulatory draft took 4 hours instead of about 3 months.",
+   "facts": [
+    {
+     "fact": "On 1,061 pages Claude caught all 11 issues found by humans and flagged 7 more; review time down 89%, from over 25 hours to under 3; a regulatory draft took 4 hours instead of about 3 months.",
+     "url": "https://www.anthropic.com/research/early-progress-drug-development"
+    }
+   ]
+  },
+  {
+   "lab": "Anthropic",
+   "labCountry": "US",
+   "company": "Novo Nordisk",
+   "companyCountry": "DK",
+   "sector": "Pharma",
+   "date": "2026-10",
+   "what": "Novo Nordisk is in the first cohorts of Anthropic's Claude Frontier Academy, where its engineers train with Anthropic engineers and then lead a real Claude use case in a 12-week residency.",
+   "depth": 1,
+   "depthWhy": "Only the training cohort is public in what we read; no deployment figures found.",
+   "facts": [
+    {
+     "fact": "Claude Frontier Academy ($100 million) names Accenture, Bain, Capgemini, Commonwealth Bank of Australia, Deloitte, McKinsey, Morgan Stanley and Novo Nordisk in its first cohorts (2 Oct 2026).",
+     "url": "https://www.anthropic.com/news/claude-frontier-academy"
+    }
+   ]
+  },
+  {
+   "lab": "Google DeepMind",
+   "labCountry": "US",
+   "company": "Commonwealth Fusion Systems",
+   "companyCountry": "US",
+   "sector": "Energy",
+   "date": "2025-10",
+   "what": "Google DeepMind works with CFS to speed up fusion energy, using its TORAX plasma simulator and reinforcement learning to plan and control operations of the SPARC tokamak; Google is also an investor.",
+   "depth": 3,
+   "depthWhy": "Joint research on operating scenarios and plasma control, and CFS says TORAX is central to its daily workflows; no measured SPARC results yet.",
+   "facts": [
+    {
+     "fact": "Partnership announced 16 Oct 2025; CFS uses TORAX for virtual experiments and calls it central to daily workflows; RL and AlphaEvolve search operating scenarios; Google has invested in CFS.",
+     "url": "https://deepmind.google/discover/blog/bringing-ai-to-the-next-generation-of-fusion-energy/"
+    }
+   ]
+  },
+  {
+   "lab": "Google DeepMind",
+   "labCountry": "US",
+   "company": "Reliance Jio",
+   "companyCountry": "IN",
+   "sector": "Telecom",
+   "date": "2025-10",
+   "what": "Reliance and Google bundle 18 months of free Google AI Pro, with Gemini 2.5 Pro, into Jio 5G plans, starting with users aged 18 to 25 and then all Jio subscribers.",
+   "depth": 2,
+   "depthWhy": "Gemini is shipped inside a consumer telecom offer at national scale, but no usage figures are public.",
+   "facts": [
+    {
+     "fact": "Announced 30 Oct 2025: free 18-month Google AI Pro (Gemini 2.5 Pro, Veo 3.1, 2 TB) bundled with Jio 5G plans, valued at about $396 per user.",
+     "url": "https://techcrunch.com/2025/10/30/google-partners-with-ambanis-reliance-to-offer-free-ai-pro-access-to-millions-of-jio-users-in-india/"
+    },
+    {
+     "fact": "Wikipedia cites a joint Reliance and Google press release on the Jio Gemini offer.",
+     "url": "https://en.wikipedia.org/wiki/Reliance_Jio"
+    }
+   ]
+  },
+  {
+   "lab": "Google DeepMind",
+   "labCountry": "US",
+   "company": "Mercedes-Benz",
+   "companyCountry": "DE",
+   "sector": "Auto",
+   "date": "2025-03",
+   "what": "The third generation Mercedes-Benz CLA ships with an MBUX Virtual Assistant built on Google Gemini, alongside ChatGPT-4o and Microsoft Bing.",
+   "depth": 2,
+   "depthWhy": "Gemini runs inside a shipped car product line, but no usage or business results are public; OpenAI is also in the same assistant.",
+   "facts": [
+    {
+     "fact": "The MBUX Virtual Assistant in the 2025 CLA (unveiled 13 Mar 2025) is based on ChatGPT-4o, Google Gemini and Microsoft Bing.",
+     "url": "https://en.wikipedia.org/wiki/Mercedes-Benz_CLA"
+    }
+   ]
+  },
+  {
+   "lab": "xAI",
+   "labCountry": "US",
+   "company": "Tesla",
+   "companyCountry": "US",
+   "sector": "Auto",
+   "date": "2025-07",
+   "what": "Grok is built into Tesla vehicles delivered in the US from 12 July 2025, as an in-car chatbot with no control of vehicle functions; both companies are led by Elon Musk.",
+   "depth": 2,
+   "depthWhy": "Shipped in every new US Tesla, but limited to chat with no car control and no public results.",
+   "facts": [
+    {
+     "fact": "All Tesla vehicles delivered on or after 12 July 2025 include Grok (US only); it cannot set navigation, volume or cabin temperature.",
+     "url": "https://www.engadget.com/ai/great-grok-is-in-cars-now-too-202153874.html"
+    }
+   ]
+  },
+  {
+   "lab": "Meta",
+   "labCountry": "US",
+   "company": "EssilorLuxottica",
+   "companyCountry": "FR",
+   "sector": "Eyewear manufacturing",
+   "date": "2024-09",
+   "what": "Meta and EssilorLuxottica extended their smart glasses partnership into the next decade to build multi-generation Ray-Ban Meta glasses with a built-in multimodal Meta AI assistant.",
+   "depth": 3,
+   "depthWhy": "Two generations of co-built glasses with Meta AI already shipped, a decade-long extension, and reported talks on a Meta equity stake; no sales figures in our sources.",
+   "facts": [
+    {
+     "fact": "Partnership extended into the next decade on 17 Sep 2024 after two generations of Ray-Ban Meta glasses with multimodal Meta AI.",
+     "url": "https://www.engadget.com/wearables/meta-and-ray-bans-owner-extend-smart-glasses-partnership-140052046.html"
+    },
+    {
+     "fact": "Meta was reported in talks to buy a 5% stake in EssilorLuxottica (2024); completion not stated.",
+     "url": "https://en.wikipedia.org/wiki/EssilorLuxottica"
+    }
+   ]
+  },
+  {
+   "lab": "Mistral",
+   "labCountry": "FR",
+   "company": "CMA CGM",
+   "companyCountry": "FR",
+   "sector": "Shipping and logistics",
+   "date": "2025-04",
+   "what": "CMA CGM signed a 100 million euro AI partnership with Mistral, reported to target customer service.",
+   "depth": 1,
+   "depthWhy": "A large spend commitment is public, but we read no evidence of deployment scale or results.",
+   "facts": [
+    {
+     "fact": "April 2025: a 100 million euro AI partnership between CMA CGM and Mistral, reported by Reuters to target customer service.",
+     "url": "https://en.wikipedia.org/wiki/Mistral_AI"
+    }
+   ]
+  },
+  {
+   "lab": "Mistral",
+   "labCountry": "FR",
+   "company": "ASML",
+   "companyCountry": "NL",
+   "sector": "Industrial equipment",
+   "date": "2025-09",
+   "what": "ASML led Mistral's Series C with 1.3 billion euros for about 11% of the company, a seat on Mistral's strategic committee and a strategic partnership.",
+   "depth": 3,
+   "depthWhy": "Equity of about 11% and a board-level seat go beyond licensing, but no technical collaboration or results were described.",
+   "facts": [
+    {
+     "fact": "ASML invested 1.3 billion euros as lead investor for about 11% of Mistral; ASML CFO Roger Dassen joins Mistral's strategic committee (9 Sep 2025).",
+     "url": "https://www.cnbc.com/2025/09/09/ai-firm-mistral-valued-at-14-billion-as-asml-takes-major-stake.html"
+    }
+   ]
+  },
+  {
+   "lab": "Mistral",
+   "labCountry": "FR",
+   "company": "Accenture",
+   "companyCountry": "IE",
+   "sector": "Consulting",
+   "date": "2026-02",
+   "what": "Accenture signed a multiyear partnership to build enterprise products on Mistral models for its clients and to roll out Mistral technology to its own employees.",
+   "depth": 1,
+   "depthWhy": "Announced plans only; terms, scale and rollout figures were not disclosed.",
+   "facts": [
+    {
+     "fact": "Multiyear partnership announced 26 Feb 2026; Accenture becomes a Mistral customer and will roll Mistral out to employees; terms not disclosed.",
+     "url": "https://techcrunch.com/2026/02/26/mistral-ai-inks-a-deal-with-global-consulting-giant-accenture/"
+    }
+   ]
+  },
+  {
+   "lab": "Mistral",
+   "labCountry": "FR",
+   "company": "HUMAIN",
+   "companyCountry": "SA",
+   "sector": "AI infrastructure (Saudi national champion)",
+   "date": "2026-08",
+   "what": "Mistral and HUMAIN agreed a collaboration worth hundreds of millions of euros to localise models, build strong Arabic frontier models, use HUMAIN data centres and sell jointly to regulated industries in Saudi Arabia.",
+   "depth": 1,
+   "depthWhy": "A strategic collaboration announcement with plans, no deployment evidence yet.",
+   "facts": [
+    {
+     "fact": "Announced 24 Aug 2026, in the hundreds of millions of euros: model localisation (cybersecurity, voice), Arabic frontier models, HUMAIN data centres, joint go-to-market in Saudi regulated industries.",
+     "url": "https://mistral.ai/news/mistral-x-humain/"
+    }
+   ]
+  },
+  {
+   "lab": "Cohere",
+   "labCountry": "CA",
+   "company": "Fujitsu",
+   "companyCountry": "JP",
+   "sector": "IT services and manufacturing",
+   "date": "2024-07",
+   "what": "Cohere and Fujitsu co-develop Japanese-language enterprise LLMs based on Command R+, with Fujitsu as exclusive global provider of the jointly built services, deployed in private clouds for regulated industries.",
+   "depth": 3,
+   "depthWhy": "Joint model development plus exclusive distribution rights; the resulting Japanese model is named Takane in press coverage cited by Wikipedia.",
+   "facts": [
+    {
+     "fact": "Strategic partnership announced 16 Jul 2024: joint development based on Command R+, Fujitsu exclusive provider globally.",
+     "url": "https://cohere.com/blog/fujitsu-partnership"
+    },
+    {
+     "fact": "Wikipedia lists the co-development of Takane, a Japanese LLM, with Fujitsu.",
+     "url": "https://en.wikipedia.org/wiki/Cohere"
+    }
+   ]
+  },
+  {
+   "lab": "Cohere",
+   "labCountry": "CA",
+   "company": "Royal Bank of Canada",
+   "companyCountry": "CA",
+   "sector": "Banking",
+   "date": "2025-01",
+   "what": "RBC and Cohere co-develop and securely deploy North for Banking, a customised generative AI platform connected to both firms' foundation models and RBC's internal systems.",
+   "depth": 3,
+   "depthWhy": "Co-built custom platform on the bank's systems; deployment was still described as exploration over the following months.",
+   "facts": [
+    {
+     "fact": "Announced 9 Jan 2025: RBC and Cohere co-develop North for Banking, connected to proprietary models and RBC platforms; deployment in use cases to be explored in the coming months.",
+     "url": "https://www.newswire.ca/news-releases/rbc-and-cohere-partner-to-develop-the-next-generation-of-highly-secure-generative-ai-solutions-for-financial-services-864623142.html"
+    }
+   ]
+  },
+  {
+   "lab": "Cohere",
+   "labCountry": "CA",
+   "company": "LG CNS",
+   "companyCountry": "KR",
+   "sector": "IT services (LG group)",
+   "date": "2025-03",
+   "what": "LG CNS and Cohere signed an exclusive partnership to build agentic AI for Korean businesses, with LG CNS customising North and fine-tuning Cohere's model for Korean language and finance.",
+   "depth": 3,
+   "depthWhy": "Fine-tuned models and exclusive terms are stated, but no deployment results are public.",
+   "facts": [
+    {
+     "fact": "Announced 10 Mar 2025: LG CNS will customise North and fine-tune Cohere's LLM for Korean and finance; LG CNS calls it an exclusive partnership.",
+     "url": "https://www.koreatimes.co.kr/business/tech-science/20250310/lg-cns-teams-up-with-global-tech-unicorn-for-agentic-ai"
+    }
+   ]
+  },
+  {
+   "lab": "Cohere",
+   "labCountry": "CA",
+   "company": "Hanwha Ocean",
+   "companyCountry": "KR",
+   "sector": "Shipbuilding and defence",
+   "date": "2026-03",
+   "what": "Hanwha Ocean and Cohere launched a proof of concept to generate and validate purchase order specifications for ship design, starting with main engine specs.",
+   "depth": 1,
+   "depthWhy": "A pilot agreement only.",
+   "facts": [
+    {
+     "fact": "Agreement signed 31 Mar 2026 in Seoul to pilot generative AI for Purchase Order Specification documents in ship design and procurement.",
+     "url": "https://canadiandefencereview.com/cohere-and-hanwha-ocean-to-collaborate-on-ai-driven-ship-design/"
+    }
+   ]
+  },
+  {
+   "lab": "Cohere",
+   "labCountry": "CA",
+   "company": "Saab",
+   "companyCountry": "SE",
+   "sector": "Defence",
+   "date": "2026-03",
+   "what": "Saab and Cohere signed an MOU to explore embedding Cohere AI in the GlobalEye surveillance aircraft for mission support, maintenance and information processing.",
+   "depth": 1,
+   "depthWhy": "MOU with unnamed initial pilots.",
+   "facts": [
+    {
+     "fact": "MOU announced about 23 Mar 2026 setting a framework for AI collaboration on GlobalEye; initial pilots identified but not named.",
+     "url": "https://betakit.com/cohere-teams-up-with-swedish-defence-firm-saab-on-ai-for-surveillance-jets/"
+    }
+   ]
+  },
+  {
+   "lab": "Cohere",
+   "labCountry": "CA",
+   "company": "Thales (Thales Canada)",
+   "companyCountry": "FR",
+   "sector": "Defence",
+   "date": "2025-12",
+   "what": "Thales Canada will use Cohere AI, including North, with its cortAIx unit to support its maintenance contracts for Royal Canadian Navy vessels.",
+   "depth": 1,
+   "depthWhy": "Commercial partnership announced, value undisclosed, no deployment evidence yet.",
+   "facts": [
+    {
+     "fact": "Announced 8 Dec 2025: Thales Canada uses Cohere AI services for DND operation and maintenance contracts; value not disclosed.",
+     "url": "https://betakit.com/cohere-announces-partnership-with-thales-canada-amid-defence-tech-push/"
+    }
+   ]
+  },
+  {
+   "lab": "Cohere",
+   "labCountry": "CA",
+   "company": "Aston Martin F1 Team",
+   "companyCountry": "GB",
+   "sector": "Auto (motorsport engineering)",
+   "date": "2026-03",
+   "what": "Aston Martin's F1 team signed a multi-year deal making Cohere its official generative AI partner, giving all employees North for engineering, performance and operations.",
+   "depth": 2,
+   "depthWhy": "Organisation-wide access to North for all staff; no result figures public.",
+   "facts": [
+    {
+     "fact": "Multi-year deal (4 Mar 2026): Cohere supports performance, engineering and operations; all employees get access to North.",
+     "url": "https://www.blackbookmotorsport.com/news/aston-martin-f1-cohere-agentic-generative-ai-march-2026/"
+    }
+   ]
+  },
+  {
+   "lab": "DeepSeek",
+   "labCountry": "CN",
+   "company": "BYD",
+   "companyCountry": "CN",
+   "sector": "Auto",
+   "date": "2025",
+   "what": "BYD says its Xuanji vehicle architecture will integrate the DeepSeek R1 model to strengthen in-car and cloud AI.",
+   "depth": "unknown",
+   "depthWhy": "Only the integration statement is sourced; no contract terms or deployment figures found.",
+   "facts": [
+    {
+     "fact": "BYD states the Xuanji architecture will be integrated with the DeepSeek R1 large model for vehicle and cloud AI.",
+     "url": "https://en.wikipedia.org/wiki/BYD_Auto"
+    }
+   ]
+  }
+ ]
 }
