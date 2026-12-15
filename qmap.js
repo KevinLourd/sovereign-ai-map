@@ -13,6 +13,9 @@
     "804": "UA", "300": "GR", "348": "HU", "642": "RO", "408": "KP", "112": "BY", "344": "HK", "446": "MO", "862": "VE", "630": "PR"
   };
   const GRADES = ["A", "B", "C", "D"];
+  const VIEWS = [{ id: "intelligence", name: "Intelligence" }, { id: "labs", name: "Labs" }, { id: "share", name: "Market share" }, { id: "valuation", name: "Valuation" }];
+  const money = (x) => x >= 1e12 ? "$" + (x / 1e12).toFixed(x >= 1e13 ? 0 : 1).replace(/\.0$/, "") + "T" : x >= 1e9 ? "$" + (x / 1e9).toFixed(x >= 1e11 ? 0 : 1).replace(/\.0$/, "") + "B" : "$" + Math.round(x / 1e6) + "M";
+  const pctTxt = (x) => x > 0 && x < 0.5 ? "<1%" : Math.round(x) + "%";
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "source"; } };
   const initials = (n) => n.replace(/[^A-Za-z0-9 ]/g, "").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
@@ -22,6 +25,7 @@
     root.classList.add("qm");
     root.innerHTML = `
       <section class="qm-stage" aria-label="World map">
+        <div class="qm-views" role="tablist" aria-label="What the map shows">${VIEWS.map((v) => `<button type="button" role="tab" data-view="${v.id}">${v.name}</button>`).join("")}</div>
         <header class="qm-mast">
           <h1>Which countries have a frontier AI lab, and how advanced is it?</h1>
         </header>
@@ -73,26 +77,58 @@
       .attr("cx", (f) => path.centroid(f)[0]).attr("cy", (f) => path.centroid(f)[1])
       .on("click", (ev, f) => open(f)).on("mousemove", (ev, f) => showTip(ev, f)).on("mouseleave", hideTip);
 
-    // The intelligence score of each country's best ranked lab, as a plain number on the country.
-    // Too small to hold it: the number sits beside it on the sea with a thin leader line, never over another number.
-    const best = {};
-    Object.entries(labsOf).forEach(([iso, ls]) => { const sc = ls.map((l) => l.score).filter((x) => x != null); if (sc.length) best[iso] = Math.max(...sc); });
+    // Four views of the same map. Each view: a value per country (written on it), a fill, a legend.
+    const sum = (ls, f) => ls.reduce((t, l) => t + (f(l) || 0), 0);
+    const usd = (l) => (l.valuation || {}).usd || 0;
+    const M = d.metrics, valTotal = M.valuation.totalUsd || 1;
+    const VAL = {
+      intelligence: (iso) => { const sc = (labsOf[iso] || []).map((l) => l.score).filter((x) => x != null); return sc.length ? Math.max(...sc) : null; },
+      labs: (iso) => (labsOf[iso] || []).length || null,
+      share: (iso) => { const ls = (labsOf[iso] || []).filter((l) => l.share != null); return ls.length ? sum(ls, (l) => l.share) : null; },
+      valuation: (iso) => { const ls = (labsOf[iso] || []).filter(usd); return ls.length ? sum(ls, usd) / valTotal * 100 : null; },
+    };
+    const TXT = { intelligence: String, labs: String, share: pctTxt, valuation: pctTxt };
+    const isos = [...new Set(features.map((f) => f.iso2).filter(Boolean))];
+    let view = "intelligence", scale = null;
+    const SEQ = d3.interpolateRgb("#4b3f2c", "#ffd36b");
+    function fillOf(iso) {
+      if (view === "intelligence") return null; // the grade classes paint it
+      const v = VAL[view](iso);
+      if (v == null) return labsOf[iso] ? "var(--qu)" : null;
+      return SEQ(scale(v));
+    }
+    const lum = (c) => { const r = d3.rgb(c); return 0.2126 * r.r + 0.7152 * r.g + 0.0722 * r.b; };
+
     const bigPoly = (f) => f.geometry.type !== "MultiPolygon" ? f : { type: "Feature", geometry: { type: "Polygon", coordinates: f.geometry.coordinates.reduce((a, c) => path.area({ type: "Polygon", coordinates: c }) > path.area({ type: "Polygon", coordinates: a }) ? c : a) } };
-    const anchors = features.filter((f) => best[f.iso2] != null && true).map((f) => { const bp = bigPoly(f); return { iso: f.iso2, v: best[f.iso2], g: cls(f.iso2, by), p: path.centroid(bp), b: path.bounds(bp) }; })
-      .filter((a, i, arr) => arr.findIndex((x) => x.iso === a.iso) === i).sort((a, b) => (b.b[1][0] - b.b[0][0]) - (a.b[1][0] - a.b[0][0]));
+    const geo = {};
+    features.forEach((f) => { if (f.iso2 && labsOf[f.iso2] && !geo[f.iso2]) { const bp = bigPoly(f); geo[f.iso2] = { p: path.centroid(bp), b: path.bounds(bp) }; } });
     const FS = isMobile ? 11 : 15;
     const gl = svg.append("g").attr("class", "qm-nums").attr("aria-hidden", "true");
-    const lab = gl.selectAll("g").data(anchors).join("g").attr("data-iso", (a) => a.iso);
-    lab.append("line").attr("class", "qm-lead");
-    lab.append("text").attr("class", (a) => "qm-num g" + a.g).attr("data-iso", (a) => a.iso).style("font-size", FS + "px").text((a) => a.v);
+    let lab = gl.selectAll("g");
+    function paintView() {
+      const vals = isos.map((i) => VAL[view](i)).filter((x) => x != null);
+      const max = Math.max(...vals, 1);
+      scale = view === "labs" ? d3.scaleLog().domain([1, Math.max(max, 2)]).range([0.15, 1]).clamp(true) : d3.scaleSqrt().domain([0, max]).range([0.15, 1]);
+      paths.style("fill", (f) => f.iso2 ? fillOf(f.iso2) : null);
+      dots.style("fill", (f) => fillOf(f.iso2));
+      const anchors = Object.keys(geo).filter((i) => VAL[view](i) != null).map((i) => ({ iso: i, v: VAL[view](i), ...geo[i] }))
+        .sort((a, b) => (b.b[1][0] - b.b[0][0]) - (a.b[1][0] - a.b[0][0]));
+      lab = gl.selectAll("g").data(anchors, (a) => a.iso).join((e) => { const g2 = e.append("g"); g2.append("line").attr("class", "qm-lead"); g2.append("text").style("font-size", FS + "px"); return g2; });
+      lab.attr("data-iso", (a) => a.iso);
+      lab.select("text").attr("data-iso", (a) => a.iso).attr("data-v", (a) => a.v).text((a) => TXT[view](a.v))
+        .attr("class", (a) => { const fc = fillOf(a.iso); return "qm-num " + (view === "intelligence" ? "g" + cls(a.iso, by) : lum(fc) > 140 ? "dk" : "lt"); });
+      placeNums(d3.zoomTransform(node));
+      legend();
+      root.querySelectorAll(".qm-views button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === view)));
+    }
     function placeNums(t) {
       const placed = [];
       lab.each(function (a) {
-        const [x, y] = t.apply(a.p), w = String(a.v).length * FS * 0.62 + 6, h = FS + 2;
+        const txt = TXT[view](a.v), [x, y] = t.apply(a.p), w = txt.length * FS * 0.62 + 6, h = FS + 2;
         const fits = (a.b[1][0] - a.b[0][0]) * t.k > w + 8 && (a.b[1][1] - a.b[0][1]) * t.k > h + 6;
         let tx = x, ty = y;
         if (!fits) {
-          const offs = [[26, 22], [-26, 22], [26, -22], [-26, -22], [40, 0], [-40, 0]];
+          const offs = [[26, 22], [-26, 22], [26, -22], [-26, -22], [44, 0], [-44, 0], [0, 30], [0, -30], [52, 30], [-52, 30]];
           for (const [dx, dy] of offs) { tx = x + dx; ty = y + dy; if (!placed.some((r) => Math.abs(r[0] - tx) < (r[2] + w) / 2 && Math.abs(r[1] - ty) < h)) break; }
         }
         placed.push([tx, ty, w]);
@@ -101,15 +137,41 @@
         el.select("line").attr("x1", x).attr("y1", y).attr("x2", tx + (tx < x ? w / 2 - 2 : -w / 2 + 2)).attr("y2", ty).style("display", fits ? "none" : null);
       });
     }
-    placeNums(d3.zoomIdentity);
 
-    // Legend with the count of countries in each class.
-    const isos = new Set(features.map((f) => f.iso2 || "n" + f.id));
-    const count = { none: 0 };
-    isos.forEach((i) => { const k = cls(i, by); count[k] = (count[k] || 0) + 1; });
-    $(".qm-legend").innerHTML = [...GRADES, "u", "none"].filter((k) => GRADES.includes(k) || count[k]).map((k) =>
-      `<li>${chip(k)}<span>${esc(labels[k])}</span><span class="n">${count[k] || 0}</span></li>`).join("") +
-      `<li class="qm-sc"><span class="qm-numkey">65</span><span>Number = intelligence score of the country's best lab (<a href="${esc(d.index.url)}" target="_blank" rel="noopener">${esc(d.index.name)}</a>)</span><span></span></li>`;
+    // Legend of the current view.
+    const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+    function legend() {
+      let h = "";
+      const nolab = isos.length ? features.length : 0; void nolab;
+      if (view === "intelligence") {
+        const count = { none: 0 };
+        new Set(features.map((f) => f.iso2 || "n" + f.id)).forEach((i) => { const k = cls(i, by); count[k] = (count[k] || 0) + 1; });
+        h = [...GRADES, "u", "none"].filter((k) => GRADES.includes(k) || count[k]).map((k) =>
+          `<li>${chip(k)}<span>${esc(labels[k])}</span><span class="n">${count[k] || 0}</span></li>`).join("") +
+          `<li class="qm-sc"><span class="qm-numkey">65</span><span>Number = intelligence score of the country's best lab (${link(d.index.url, d.index.name)})</span><span></span></li>`;
+      } else {
+        const vals = isos.map((i) => VAL[view](i)).filter((x) => x != null), max = Math.max(...vals);
+        const lo = view === "labs" ? "1" : "0%", hi = TXT[view](max);
+        const n = { labs: d.labs.length, share: M.share.labsWith, valuation: M.valuation.labsWith }[view];
+        const line = {
+          labs: `Number = frontier AI labs in the country. ${d.labs.length} labs in ${vals.length} countries.`,
+          share: `Number = the country's share of ${esc(M.share.name)} (${link(M.share.url, M.share.source)}), labs' shares added up. Covers the ${n} of ${d.labs.length} labs with a figure, measured on the most-used models (${Math.round(M.share.coverageOfSpend * 100)}% of all spend).`,
+          valuation: `Number = the country's share of the total valuation of independent labs (${money(valTotal)}): market cap if listed, last priced round if private. ${n} of ${d.labs.length} labs valued. Labs inside bigger companies (Google DeepMind, Meta, Alibaba...) are not valued alone and not counted.`,
+        }[view];
+        h = `<li class="qm-grad"><span class="qm-gbar" style="background:linear-gradient(90deg, ${SEQ(0.15)}, ${SEQ(1)})"></span><span class="qm-gl2"><span>${lo}</span><span>${hi}</span></span></li>` +
+          (view === "labs" ? "" : `<li>${chip("u")}<span>Has labs, no figure</span><span class="n">${isos.filter((i) => labsOf[i] && VAL[view](i) == null).length}</span></li>`) +
+          `<li>${chip("none")}<span>No frontier AI lab</span><span class="n"></span></li>` +
+          `<li class="qm-sc"><span class="qm-numkey">${view === "labs" ? "24" : "%"}</span><span>${line}</span><span></span></li>`;
+      }
+      $(".qm-legend").innerHTML = h;
+    }
+    function setView(v, push) {
+      view = VIEWS.some((x) => x.id === v) ? v : "intelligence";
+      if (push) { const u = new URL(location.href); if (view === "intelligence") u.searchParams.delete("view"); else u.searchParams.set("view", view); history.replaceState(null, "", u); }
+      paintView();
+      if (!card.hidden && cur) { cur.lab ? showLab(cur.labIndex) : showList(false); }
+    }
+    root.querySelector(".qm-views").addEventListener("click", (e) => { const b = e.target.closest("button[data-view]"); if (b) setView(b.dataset.view, true); });
 
     // Move and zoom. Mouse: drag, ctrl / cmd + wheel (a trackpad pinch sends ctrl + wheel). Touch: two-finger pinch;
     // one finger is left to the page so a phone still scrolls past the map.
@@ -144,7 +206,9 @@
     function showTip(ev, f) {
       if (isMobile) return;
       const c = by[f.iso2], k = cls(f.iso2, by);
-      tip.textContent = c ? `${c.name}: ${GRADES.includes(k) ? "best lab " + k : "labs, none ranked"}` : `${f.properties.name}: no frontier AI lab`;
+      const v = VAL[view](f.iso2), what = { intelligence: "best intelligence score", labs: "frontier AI labs", share: "market share", valuation: "of lab valuation" }[view];
+      tip.textContent = !c ? `${f.properties.name}: no frontier AI lab` : v != null ? `${c.name}: ${TXT[view](v)} ${what}` : `${c.name}: ${view === "intelligence" ? "labs, none ranked" : "no figure"}`;
+      void k;
       const r = stage.getBoundingClientRect();
       tip.style.left = (ev.clientX - r.left + 14) + "px"; tip.style.top = (ev.clientY - r.top + 14) + "px"; tip.hidden = false;
     }
@@ -152,60 +216,91 @@
 
     const card = $(".qm-card"), body = $(".qm-body"), back = $(".qm-back");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let selected = null, view = null;
+    let selected = null, cur = null;
     $(".qm-close").addEventListener("click", closeCard);
     back.addEventListener("click", () => showList(true));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !card.hidden) { if (view && view.lab) showList(true); else closeCard(); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !card.hidden) { if (cur && cur.lab) showList(true); else closeCard(); } });
     function paintSel() { paths.classed("sel", (f) => !!selected && (f.iso2 || f.properties.name) === selected); dots.classed("sel", (f) => f.iso2 === selected); }
     function logo(l, size) {
       const ph = `<span class="qm-logo ph" style="--s:${size}px" aria-hidden="true">${esc(initials(l.lab))}</span>`;
       if (!l.domain || !TOKEN) return ph;
       return `<img class="qm-logo" style="--s:${size}px" src="https://img.logo.dev/${encodeURIComponent(l.domain)}?token=${TOKEN}&size=${size * 2}&format=png&retina=true&fallback=404" alt="" width="${size}" height="${size}" loading="lazy" data-ph="${esc(initials(l.lab))}">`;
     }
-    const fig = (big, label, cap, cls2) => `<div class="qm-fig${cls2 ? " " + cls2 : ""}"><b>${big}</b><span>${esc(label)}</span>${cap ? `<small>${esc(cap)}</small>` : ""}</div>`;
+    const fig = (big, label, cap, cls2) => `<div class="qm-fig${cls2 ? " " + cls2 : ""}"><b>${big}</b><span>${esc(label)}</span>${cap ? `<small>${cap}</small>` : ""}</div>`;
     function fixLogos() {
       body.querySelectorAll("img.qm-logo").forEach((img) => img.addEventListener("error", () => {
         const s2 = document.createElement("span"); s2.className = "qm-logo ph"; s2.style.cssText = img.style.cssText; s2.textContent = img.dataset.ph; img.replaceWith(s2);
       }, { once: true }));
     }
     function slide(from) { if (!reduce) body.animate([{ opacity: 0, transform: `translateX(${from}px)` }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }); }
+    // A lab's figure in the current view (row cell) and the country figure that leads the header.
+    const valCell = (l) => {
+      const v = l.valuation || {};
+      if (v.usd) return `<b>${money(v.usd)}</b>`;
+      if (v.status === "division") return `<b class="na">Part of ${esc(v.parent || "a bigger company")}</b>`;
+      if (v.status === "public") return `<b class="na">Public lab</b>`;
+      return `<b class="na">No figure</b>`;
+    };
+    const CELL = {
+      intelligence: (l) => (l.score != null ? `<b>${l.score}</b>` : `<b class="na">${l.status && l.status.startsWith("Announced") ? "Announced" : "No score"}</b>`) + chip(l.grade || "u"),
+      labs: (l) => (l.score != null ? `<b>${l.score}</b>` : `<b class="na">No score</b>`) + chip(l.grade || "u"),
+      share: (l) => l.share != null ? `<b>${l.share < 0.5 && l.share > 0 ? "<1" : l.share.toFixed(l.share < 10 ? 1 : 0)}%</b>` : `<b class="na">No figure</b>`,
+      valuation: valCell,
+    };
+    const COLHEAD = { intelligence: "Intelligence score", labs: "Intelligence score", share: "Market share", valuation: "Valuation" };
+    const SORT = { intelligence: (l) => l.score ?? -1, labs: (l) => l.score ?? -1, share: (l) => l.share ?? -1, valuation: (l) => usd(l) || -1 };
     function openCard(iso, name) {
       selected = iso || name; paintSel(); hideTip();
-      view = { iso, name, lab: null, scroll: 0 };
+      cur = { iso, name, lab: null, labIndex: null, scroll: 0 };
       showList(false); card.hidden = false; body.scrollTop = 0;
       $(".qm-close").focus({ preventScroll: true });
     }
+    const listOf = (iso) => ((iso && labsOf[iso]) || []).slice().sort((a, b) => SORT[view](b) - SORT[view](a) || (b.score ?? -1) - (a.score ?? -1));
     function showList(fromLab) {
-      const { iso, name } = view, c = iso && by[iso], ls = (iso && labsOf[iso]) || [], k = cls(iso, by);
-      view.lab = null; back.hidden = true;
+      const { iso, name } = cur, c = iso && by[iso], ls = listOf(iso), k = cls(iso, by);
+      cur.lab = null; back.hidden = true;
       let h = `<h2>${esc(c ? c.name : name)}</h2>`;
       if (!ls.length) h += `<p class="qm-none">No frontier AI lab found in this country.</p>`;
       else {
-        h += `<div class="qm-figs">` + fig(ls.length, ls.length === 1 ? "frontier AI lab" : "frontier AI labs", "", "lead") +
-          (best[iso] != null ? fig(best[iso], "best intelligence score") : "") +
-          (GRADES.includes(k) ? fig(chip(k), "grade of its best lab", labels[k]) : fig(chip("u"), "no lab ranked yet")) + `</div>`;
-        h += `<div class="qm-lh"><span>Lab</span><span>Intelligence score</span></div>`;
-        h += `<ul class="qm-labs">${ls.map((l, i) => `<li class="qm-lab" tabindex="0" role="button" data-i="${i}" aria-label="${esc(l.lab)}: open its sheet">${logo(l, 40)}<div class="qm-ln"><b>${esc(l.lab)}</b><small>${esc(l.model || "")}</small></div>
-          <div class="qm-ls">${l.score != null ? `<b>${l.score}</b>` : `<b class="na">${l.status && l.status.startsWith("Announced") ? "Announced" : "No score"}</b>`}${chip(l.grade || "u")}<span class="qm-chev" aria-hidden="true">&rsaquo;</span></div>
+        const nLabs = fig(ls.length, ls.length === 1 ? "frontier AI lab" : "frontier AI labs", "", view === "intelligence" || view === "labs" ? "lead" : "");
+        const bestSc = VAL.intelligence(iso), grade = GRADES.includes(k) ? fig(chip(k), "grade of its best lab", esc(labels[k])) : fig(chip("u"), "no lab ranked yet");
+        const sh = VAL.share(iso), va = VAL.valuation(iso);
+        const first = view === "share" ? fig(sh != null ? pctTxt(sh) : "None", "of the market", sh != null ? esc(M.share.name) : "no lab with a figure", "lead")
+          : view === "valuation" ? fig(va != null ? pctTxt(va) : "None", "of all lab valuation", va != null ? money(sum(ls, usd)) + " in total" : "no lab valued alone", "lead") : "";
+        h += `<div class="qm-figs">` + first + nLabs + (bestSc != null ? fig(bestSc, "best intelligence score") : "") + grade + `</div>`;
+        h += `<div class="qm-lh"><span>Lab</span><span>${COLHEAD[view]}</span></div>`;
+        h += `<ul class="qm-labs">${ls.map((l) => `<li class="qm-lab" tabindex="0" role="button" data-i="${labsOf[iso].indexOf(l)}" aria-label="${esc(l.lab)}: open its sheet">${logo(l, 40)}<div class="qm-ln"><b>${esc(l.lab)}</b><small>${esc(l.model || "")}</small></div>
+          <div class="qm-ls">${CELL[view](l)}<span class="qm-chev" aria-hidden="true">&rsaquo;</span></div>
           ${l.url ? `<a class="qm-src" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(host(l.url))}</a>` : ""}</li>`).join("")}</ul>`;
-        h += `<p class="qm-note">Intelligence score: <a href="${esc(d.index.url)}" target="_blank" rel="noopener">${esc(d.index.name)}</a>, best in the world ${d.top.score}. Checked ${esc(d.asOf)}.</p>`;
+        h += `<p class="qm-note">${view === "share" ? `Market share: ${link(M.share.url, M.share.source)}, ${esc(M.share.name)}.` : view === "valuation" ? `Valuation: market cap if listed, last priced round if private. Labs inside bigger companies are not valued alone.` : `Intelligence score: ${link(d.index.url, d.index.name)}, best in the world ${d.top.score}. Checked ${esc(d.asOf)}.`}</p>`;
       }
       body.innerHTML = h; fixLogos();
-      if (fromLab) { body.scrollTop = view.scroll; slide(-24); }
+      if (fromLab) { body.scrollTop = cur.scroll; slide(-24); }
     }
     function showLab(i) {
-      const l = labsOf[view.iso][i];
-      view.scroll = body.scrollTop; view.lab = l; back.hidden = false;
-      const g2 = l.grade || "u";
+      const l = labsOf[cur.iso][i];
+      if (!cur.lab) cur.scroll = body.scrollTop;
+      cur.lab = l; cur.labIndex = i; back.hidden = false;
+      const g2 = l.grade || "u", v = l.valuation || {};
       let h = `<div class="qm-lhead">${logo(l, 56)}<div><h2>${esc(l.lab)}</h2><p class="qm-cty">${esc(l.countryName)}</p></div></div>`;
-      h += `<div class="qm-figs">` + (l.score != null ? fig(l.score, "intelligence score") : "") +
-        fig(chip(g2), l.grade ? "grade" : "not ranked", l.grade ? labels[l.grade] : (l.status || "No public score")) + `</div>`;
+      const fs = [];
+      if (view === "share" && l.share != null) fs.push(fig(CELL.share(l).replace(/<\/?b>/g, ""), "market share"));
+      if (view === "valuation" && v.usd) fs.push(fig(money(v.usd), "valuation"));
+      if (l.score != null) fs.push(fig(l.score, "intelligence score"));
+      fs.push(fig(chip(g2), l.grade ? "grade" : "not ranked", esc(l.grade ? labels[l.grade] : (l.status || "No public score"))));
+      if (view !== "share" && l.share != null) fs.push(fig(CELL.share(l).replace(/<\/?b>/g, ""), "market share"));
+      if (view !== "valuation" && v.usd) fs.push(fig(money(v.usd), "valuation"));
+      h += `<div class="qm-figs">${fs.join("")}</div>`;
       const rows = [];
       if (l.model) rows.push(["Best model", esc(l.model) + (l.date ? ` <span class="qm-dim">released ${esc(l.date)}</span>` : "")]);
+      if (l.share != null) rows.push(["Market share", `${l.share.toFixed(2)}% of ${esc(M.share.name)} (${link(M.share.url, M.share.source)})`]);
+      if (v.usd) rows.push(["Valuation", `${money(v.usd)}, ${v.basis === "market cap" ? `market cap${v.ticker ? ` (${esc(v.exchange || "")} ${esc(v.ticker)})` : ""}` : v.basis === "talks" ? "reported in funding talks, no closed round" : "last priced round, post-money"}${v.date ? ` <span class="qm-dim">${esc(v.date)}</span>` : ""}${v.url ? ` (${link(v.url, host(v.url))})` : ""}`]);
+      else if (v.status === "division") rows.push(["Valuation", `Part of ${esc(v.parent || "a bigger company")}, not valued alone${v.url ? ` (${link(v.url, host(v.url))})` : ""}`]);
+      else if (v.status === "public") rows.push(["Valuation", "Public or academic lab, no valuation"]);
       if (l.note) rows.push(["Note", esc(l.note)]);
-      if (rows.length) h += `<dl class="qm-dl">${rows.map(([k2, v]) => `<div><dt>${k2}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
-      h += `<p class="qm-links">${l.domain ? `<a href="https://${esc(l.domain)}" target="_blank" rel="noopener">${esc(l.domain)}</a>` : ""}${l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">Source: ${esc(host(l.url))}</a>` : ""}</p>`;
-      if (l.score != null) h += `<p class="qm-note">Intelligence score: <a href="${esc(d.index.url)}" target="_blank" rel="noopener">${esc(d.index.name)}</a>, best in the world ${d.top.score}.</p>`;
+      if (rows.length) h += `<dl class="qm-dl">${rows.map(([k2, x]) => `<div><dt>${k2}</dt><dd>${x}</dd></div>`).join("")}</dl>`;
+      h += `<p class="qm-links">${l.domain ? link("https://" + l.domain, l.domain) : ""}${l.url ? link(l.url, "Source: " + host(l.url)) : ""}</p>`;
+      if (l.score != null) h += `<p class="qm-note">Intelligence score: ${link(d.index.url, d.index.name)}, best in the world ${d.top.score}.</p>`;
       body.innerHTML = h; fixLogos(); body.scrollTop = 0; slide(24);
       back.focus({ preventScroll: true });
     }
@@ -217,8 +312,9 @@
       const row = e.target.closest(".qm-lab");
       if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showLab(+row.dataset.i); }
     });
-    function closeCard() { card.hidden = true; selected = null; view = null; paintSel(); }
-    root.QM = { openCard, zoom, svg };
+    function closeCard() { card.hidden = true; selected = null; cur = null; paintSel(); }
+    setView(new URLSearchParams(location.search).get("view"), false);
+    root.QM = { openCard, zoom, svg, setView, VAL };
   }
 
   window.QMap = { mount, NUM_TO_ISO2 };

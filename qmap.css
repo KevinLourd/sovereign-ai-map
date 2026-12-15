@@ -2,7 +2,7 @@
 .qm { --qnone: #2c3e4d; --qu: #7f97a8; }
 .qm-stage { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden;
   background: radial-gradient(120% 90% at 55% 45%, var(--sea) 40%, var(--sea-deep) 100%); }
-.qm-mast { position: absolute; z-index: 5; top: 0; left: 0; padding: 72px 32px 0; max-width: 600px; pointer-events: none; }
+.qm-mast { position: absolute; z-index: 5; top: 0; left: 0; padding: 116px 32px 0; max-width: 600px; pointer-events: none; }
 .qm-mast h1 { margin: 0; font: 800 clamp(30px, 4.2vw, 54px)/1 var(--body); letter-spacing: -0.025em; }
 .qm-lede { margin: 12px 0 0; color: var(--ink-2); max-width: 40ch; }
 .qm-box { position: absolute; inset: 0; }
@@ -62,7 +62,7 @@
 
 
 @media (max-width: 760px) {
-  .qm-mast { position: relative; padding: 66px 20px 0; }
+  .qm-mast { position: relative; padding: 14px 20px 0; }
   .qm-mast h1 { font-size: 30px; }
   .qm-lede { font-size: 15.5px; }
   .qm-stage { height: auto; min-height: 0; display: flex; flex-direction: column; background: var(--sea); }
@@ -110,3 +110,21 @@
 .qm-dl dd { margin: 3px 0 0; font-size: 15px; line-height: 1.45; }
 .qm-dim { color: #5b6a74; font: 400 13.5px var(--data); }
 .qm-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font: 500 14px var(--data); }
+
+/* View selector */
+.qm-views { position: absolute; z-index: 7; top: 60px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px;
+  background: rgba(10, 26, 38, 0.88); border: 1px solid var(--line); border-radius: 999px; }
+.qm-views button { flex: none; border: 0; background: transparent; border-radius: 999px; padding: 8px 16px; font: 500 15px/1 var(--body); color: var(--ink-2); white-space: nowrap; transition: background-color 160ms ease, color 160ms ease, transform 140ms var(--ease-out); }
+.qm-views button[aria-selected="true"] { background: var(--A); color: #2a1d05; font-weight: 700; }
+.qm-views button:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .qm-views button:not([aria-selected="true"]):hover { color: var(--ink); } }
+.qm text.qm-num.dk { fill: #22180a; }
+.qm text.qm-num.lt { fill: #fff3e6; }
+.qm-legend .qm-grad { display: block; }
+.qm-gbar { display: block; height: 10px; border-radius: 5px; }
+.qm-gl2 { display: flex; justify-content: space-between; font: 500 12.5px var(--data); color: var(--ink-2); margin-top: 3px; }
+.qm text.qm-num.out.dk, .qm text.qm-num.out.lt { fill: var(--ink); }
+@media (max-width: 760px) {
+  .qm-views { position: relative; top: auto; left: auto; transform: none; margin: 58px 0 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; border-radius: 0; border-left: 0; border-right: 0; padding: 4px 12px; }
+  .qm-views::-webkit-scrollbar { display: none; }
+}

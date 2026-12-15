@@ -16,6 +16,23 @@
   "C": "Own model, further back",
   "D": "Built on another lab's model"
  },
+ "metrics": {
+  "share": {
+   "name": "November 2026 spend on OpenRouter",
+   "source": "OpenRouter, State of AI 2026, chart II.6",
+   "url": "https://openrouter.ai/state-of-ai-2026.json",
+   "asOf": "2026-11-30",
+   "coverageOfSpend": 0.568,
+   "rule": "A lab's market share = its share of all money spent on AI models through OpenRouter in November 2026, summed over its models in OpenRouter's State of AI 2026 (chart II.6). Chart II.6 plots the 41 most-used models, 57% of all OpenRouter spend; shares are taken among those models so they add up to 100%. A country's share = the sum of its labs' shares. Labs with no model in the chart have no figure. Chosen because it is the only 2026 revenue-type share (dollars, not tokens) that covers US and Chinese labs; it measures one marketplace, not the whole market.",
+   "labsWith": 19
+  },
+  "valuation": {
+   "rule": "A lab's valuation: a listed lab = its market capitalisation at a stated date; a private lab = the post-money valuation of its last priced round. A lab that is a division of a bigger company (Google DeepMind in Alphabet, Meta, Amazon, NVIDIA, Microsoft, Alibaba, Tencent, Baidu...) has no valuation of its own and is left out of the total: putting the parent's market cap in would count phones, ads and clouds as AI lab value. Public and academic labs have no valuation. A country's share = the sum of its labs' valuations over the total of all valued labs.",
+   "asOf": "2026-12-15",
+   "labsWith": 23,
+   "totalUsd": 2874208893320
+  }
+ },
  "countries": [
   {
    "iso2": "AE",
@@ -115,7 +132,17 @@
    "grade": "A",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "World #1 on AA v5."
+   "note": "World #1 on AA v5.",
+   "share": 40.63207,
+   "valuation": {
+    "status": "listed",
+    "basis": "market cap",
+    "date": "2026-12-14",
+    "ticker": "ANT",
+    "exchange": "Nasdaq",
+    "url": "https://stockanalysis.com/stocks/ant/market-cap/",
+    "usd": 1690000000000
+   }
   },
   {
    "lab": "OpenAI",
@@ -128,7 +155,15 @@
    "grade": "A",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Released 4 days before snapshot."
+   "note": "Released 4 days before snapshot.",
+   "share": 7.25991,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2026-03-31",
+    "url": "https://openai.com/index/accelerating-the-next-phase-ai/",
+    "usd": 852000000000
+   }
   },
   {
    "lab": "Google DeepMind",
@@ -141,7 +176,13 @@
    "grade": "A",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "HQ London, parent Alphabet (US): filed under US. Gemini 4 Carbon High scores 60; Carbon leads Arena (1527)."
+   "note": "HQ London, parent Alphabet (US): filed under US. Gemini 4 Carbon High scores 60; Carbon leads Arena (1527).",
+   "share": 16.45049,
+   "valuation": {
+    "status": "division",
+    "parent": "Alphabet Inc.",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Meta",
@@ -154,7 +195,13 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "First Meta frontier model, closed weights."
+   "note": "First Meta frontier model, closed weights.",
+   "share": 0.94941,
+   "valuation": {
+    "status": "division",
+    "parent": "Meta Platforms, Inc.",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Amazon",
@@ -167,7 +214,13 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/models/amazon-ergo",
    "status": null,
-   "note": "Top US open-weights model on AA (1.1T MoE)."
+   "note": "Top US open-weights model on AA (1.1T MoE).",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "Amazon.com, Inc.",
+    "url": "https://artificialanalysis.ai/models/amazon-ergo"
+   }
   },
   {
    "lab": "xAI",
@@ -180,7 +233,14 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "AA lists creator as SpaceXAI. Grok 5 not released."
+   "note": "AA lists creator as SpaceXAI. Grok 5 not released.",
+   "share": 2.04151,
+   "valuation": {
+    "status": "division",
+    "date": "2026-02-02",
+    "parent": "SpaceX (Nasdaq: SPCX, listed June 2026)",
+    "url": "https://news.bloomberglaw.com/tech-and-telecom-law/elon-musks-spacex-said-to-combine-with-xai-ahead-of-mega-ipo"
+   }
   },
   {
    "lab": "Reflection AI",
@@ -193,7 +253,15 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Beam 2.0 date not found; Beam 1.0 released 2026-10-05 (AA 18)."
+   "note": "Beam 2.0 date not found; Beam 1.0 released 2026-10-05 (AA 18).",
+   "share": null,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2026-03-01",
+    "url": "https://sacra.com/c/reflection-ai/",
+    "usd": 27500000000
+   }
   },
   {
    "lab": "Thinking Machines Lab",
@@ -206,7 +274,15 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Also covered by labs-new.json sweep."
+   "note": "Also covered by labs-new.json sweep.",
+   "share": 0.22732,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2025-07-15",
+    "url": "https://yourstory.com/ai-story/former-openai-cto-mira-murati-thinking-machines-lab-raises-money",
+    "usd": 12000000000
+   }
   },
   {
    "lab": "NVIDIA",
@@ -219,7 +295,13 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Nemotron 3 Ultra 550B scores 12."
+   "note": "Nemotron 3 Ultra 550B scores 12.",
+   "share": 0.34574,
+   "valuation": {
+    "status": "division",
+    "parent": "NVIDIA Corporation",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Apodex",
@@ -232,7 +314,11 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Directory says US and Singapore."
+   "note": "Directory says US and Singapore.",
+   "share": null,
+   "valuation": {
+    "status": "private"
+   }
   },
   {
    "lab": "Liquid AI",
@@ -245,7 +331,15 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Small-model lab (2B class), not near frontier."
+   "note": "Small-model lab (2B class), not near frontier.",
+   "share": null,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2024-12-13",
+    "url": "https://techcrunch.com/2024/12/13/liquid-ai-just-raised-250m-to-develop-a-more-efficient-type-of-ai-model/",
+    "usd": 2000000000
+   }
   },
   {
    "lab": "Microsoft AI",
@@ -258,7 +352,13 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/models/mai-code-2-1",
    "status": "No public score",
-   "note": "Listed on AA, no v5 score. MAI-Base-2 (2.8T MoE) pretrained, frontier model not released."
+   "note": "Listed on AA, no v5 score. MAI-Base-2 (2.8T MoE) pretrained, frontier model not released.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "Microsoft Corporation",
+    "url": "https://artificialanalysis.ai/models/mai-code-2-1"
+   }
   },
   {
    "lab": "Ai2",
@@ -271,7 +371,12 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "AA lists Olmo 3.1 32B Think, no v5 score. Next 72.6B MoE Olmo due early 2027."
+   "note": "AA lists Olmo 3.1 32B Think, no v5 score. Next 72.6B MoE Olmo due early 2027.",
+   "share": null,
+   "valuation": {
+    "status": "public",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "IBM",
@@ -284,7 +389,13 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "On AA list, no v5 score. Enterprise small models."
+   "note": "On AA list, no v5 score. Enterprise small models.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "IBM (International Business Machines)",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Arcee AI",
@@ -297,7 +408,15 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "400B MoE pretrained in-house (17T tokens); on AA list, no v5 score."
+   "note": "400B MoE pretrained in-house (17T tokens); on AA list, no v5 score.",
+   "share": null,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2026-09-16",
+    "url": "https://siliconangle.com/2026/09/16/open-weight-model-developer-arcee-ai-reaches-1b-plus-valuation-with-undisclosed-series-b-funding/",
+    "usd": 1000000000
+   }
   },
   {
    "lab": "Inception",
@@ -310,7 +429,11 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "Diffusion LLM; on AA list, no v5 score; date not checked."
+   "note": "Diffusion LLM; on AA list, no v5 score; date not checked.",
+   "share": null,
+   "valuation": {
+    "status": "private"
+   }
   },
   {
    "lab": "Celeris Labs",
@@ -323,7 +446,11 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/models/celeris-1",
    "status": "No public score",
-   "note": "Diffusion LLM; on AA list, no v5 score."
+   "note": "Diffusion LLM; on AA list, no v5 score.",
+   "share": null,
+   "valuation": {
+    "status": "private"
+   }
   },
   {
    "lab": "Moonshot AI",
@@ -336,7 +463,15 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Top open-weights model on AA v5 (tied with MiniMax-M4)."
+   "note": "Top open-weights model on AA v5 (tied with MiniMax-M4).",
+   "share": 9.61232,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2026-10-06",
+    "url": "https://news.bgov.com/capital-markets/moonshot-said-to-eye-early-2027-ipo-after-value-hits-50-billion",
+    "usd": 50000000000
+   }
   },
   {
    "lab": "MiniMax",
@@ -349,7 +484,17 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "2.74T MoE; weights promised later."
+   "note": "2.74T MoE; weights promised later.",
+   "share": 0.36702,
+   "valuation": {
+    "status": "listed",
+    "basis": "market cap",
+    "date": "2026-12-15",
+    "ticker": "0100",
+    "exchange": "HKEX",
+    "url": "https://stockanalysis.com/quote/hkg/0100/market-cap/",
+    "usd": 8684385212
+   }
   },
   {
    "lab": "Alibaba (Qwen)",
@@ -362,7 +507,13 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Closed weights; smaller Qwen4 open."
+   "note": "Closed weights; smaller Qwen4 open.",
+   "share": 1.08647,
+   "valuation": {
+    "status": "division",
+    "parent": "Alibaba Group Holding Ltd.",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Z.ai (Zhipu AI)",
@@ -375,7 +526,17 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Loop transformer flagship."
+   "note": "Loop transformer flagship.",
+   "share": 9.68287,
+   "valuation": {
+    "status": "listed",
+    "basis": "market cap",
+    "date": "2026-12-15",
+    "ticker": "2513",
+    "exchange": "HKEX",
+    "url": "https://stockanalysis.com/quote/hkg/2513/market-cap/",
+    "usd": 26764195261
+   }
   },
   {
    "lab": "StepFun",
@@ -388,7 +549,11 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "API only at launch."
+   "note": "API only at launch.",
+   "share": 0.03765,
+   "valuation": {
+    "status": "private"
+   }
   },
   {
    "lab": "Tencent (Hunyuan)",
@@ -401,7 +566,13 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "770B open weights released 2026-11-20."
+   "note": "770B open weights released 2026-11-20.",
+   "share": 0.5669,
+   "valuation": {
+    "status": "division",
+    "parent": "Tencent Holdings Ltd.",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Ant Group (InclusionAI)",
@@ -414,7 +585,13 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "560B MoE."
+   "note": "560B MoE.",
+   "share": 0.01056,
+   "valuation": {
+    "status": "division",
+    "parent": "Ant Group (private; Alibaba affiliate)",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "DeepSeek",
@@ -427,7 +604,15 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "AA release page shows 39 (older index); v5 leaderboard shows 32."
+   "note": "AA release page shows 39 (older index); v5 leaderboard shows 32.",
+   "share": 9.85935,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2026-10-30",
+    "url": "https://sacra.com/c/deepseek/",
+    "usd": 90000000000
+   }
   },
   {
    "lab": "Baidu (ERNIE)",
@@ -440,7 +625,13 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Full ERNIE 5.5 not yet released."
+   "note": "Full ERNIE 5.5 not yet released.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "Baidu, Inc.",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Shanghai Innovation Institute",
@@ -453,7 +644,12 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Nex N3-266B base pretrained from scratch (Dec 2026 press); exact date not found."
+   "note": "Nex N3-266B base pretrained from scratch (Dec 2026 press); exact date not found.",
+   "share": null,
+   "valuation": {
+    "status": "public",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Xiaomi (MiMo)",
@@ -466,7 +662,13 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Open weights MIT."
+   "note": "Open weights MIT.",
+   "share": 0.68549,
+   "valuation": {
+    "status": "division",
+    "parent": "Xiaomi Corporation",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "JD (JoyAI)",
@@ -479,7 +681,13 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "284B MoE, proprietary."
+   "note": "284B MoE, proprietary.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "JD.com, Inc.",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Kanzhun (Nanbeige)",
@@ -492,7 +700,13 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Dense 33B open weights."
+   "note": "Dense 33B open weights.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "Kanzhun Ltd. (BOSS Zhipin; listed Nasdaq BZ / HKEX 2076)",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "China Mobile (Jiutian)",
@@ -505,7 +719,13 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Proprietary."
+   "note": "Proprietary.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "China Mobile Ltd.",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "OpenBMB (ModelBest)",
@@ -518,7 +738,15 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Small on-device models; date not checked."
+   "note": "Small on-device models; date not checked.",
+   "share": null,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2026-07-01",
+    "url": "https://news.pedaily.cn/202607/566303.shtml",
+    "usd": 2984673701
+   }
   },
   {
    "lab": "ByteDance Seed",
@@ -531,7 +759,13 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/models/creators/bytedance-seed",
    "status": "No public score",
-   "note": "AA creator page shows no index data; Seed 2.1 Pro 2026-06-23."
+   "note": "AA creator page shows no index data; Seed 2.1 Pro 2026-06-23.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "ByteDance Ltd.",
+    "url": "https://artificialanalysis.ai/models/creators/bytedance-seed"
+   }
   },
   {
    "lab": "Meituan (LongCat)",
@@ -544,7 +778,13 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "1.6T open weights trained on Chinese chips; on AA list, no v5 score (older index 19.1 per OpenRouter)."
+   "note": "1.6T open weights trained on Chinese chips; on AA list, no v5 score (older index 19.1 per OpenRouter).",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "Meituan",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Huawei (Pangu)",
@@ -557,7 +797,13 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "Not on AA; no third-party benchmark found."
+   "note": "Not on AA; no third-party benchmark found.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "Huawei Technologies Co., Ltd.",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "iFlytek (Spark)",
@@ -570,7 +816,13 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "293B MoE on domestic compute; not on AA."
+   "note": "293B MoE on domestic compute; not on AA.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "iFlytek Co., Ltd. (SZSE 002230)",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Mistral AI",
@@ -583,7 +835,15 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "1T open weights."
+   "note": "1T open weights.",
+   "share": 0.15853,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2026-09-08",
+    "url": "https://www.thestar.com.my/tech/tech-news/2026/09/08/french-ai-company-mistral-hits-24-billion-valuation-in-funding-round",
+    "usd": 24000000000
+   }
   },
   {
    "lab": "Cohere",
@@ -596,7 +856,15 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Merging with Aleph Alpha (signed 2026-09-16)."
+   "note": "Merging with Aleph Alpha (signed 2026-09-16).",
+   "share": 0.00018,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2026-10-29",
+    "url": "https://www.unite.ai/cohere-closes-initial-series-e-targeting-up-to-cad-7b-at-cad-35-7b-valuation/",
+    "usd": 24779621018
+   }
   },
   {
    "lab": "Upstage",
@@ -609,7 +877,15 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/models/solar-mini-4-5",
    "status": null,
-   "note": "34B MoE; best Korean score."
+   "note": "34B MoE; best Korean score.",
+   "share": 0.02622,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2026-04-15",
+    "url": "https://www.asiae.co.kr/en/article/2026041509240767495",
+    "usd": 746018128
+   }
   },
   {
    "lab": "KT (Korea Telecom)",
@@ -622,7 +898,13 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Preview."
+   "note": "Preview.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "KT Corporation",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "SK Telecom",
@@ -635,7 +917,13 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "688B open weights."
+   "note": "688B open weights.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "SK Telecom Co., Ltd.",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "LG AI Research",
@@ -648,7 +936,13 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "750B; K-EXAONE 2.5 API 2026-11-09 not scored."
+   "note": "750B; K-EXAONE 2.5 API 2026-11-09 not scored.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "LG Corp.",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Motif Technologies",
@@ -661,7 +955,11 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/models/motif-3",
    "status": "No public score",
-   "note": "314B MoE; AA page shows 47 on an older index, no v5 score."
+   "note": "314B MoE; AA page shows 47 on an older index, no v5 score.",
+   "share": null,
+   "valuation": {
+    "status": "private"
+   }
   },
   {
    "lab": "Trillion Labs",
@@ -674,7 +972,11 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "From-scratch Tri models (Tri-70B largest); on AA list, no v5 score."
+   "note": "From-scratch Tri models (Tri-70B largest); on AA list, no v5 score.",
+   "share": null,
+   "valuation": {
+    "status": "private"
+   }
   },
   {
    "lab": "Preferred Networks",
@@ -687,7 +989,11 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "Full-scratch Japanese LLM; not on AA."
+   "note": "Full-scratch Japanese LLM; not on AA.",
+   "share": null,
+   "valuation": {
+    "status": "private"
+   }
   },
   {
    "lab": "SB Intuitions (SoftBank)",
@@ -700,7 +1006,13 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "Sarashina up to 460B MoE, 1T in development; not on AA."
+   "note": "Sarashina up to 460B MoE, 1T in development; not on AA.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "SoftBank Corp.",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "NTT",
@@ -713,7 +1025,13 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "30B from scratch; no 2026 model found; not on AA."
+   "note": "30B from scratch; no 2026 model found; not on AA.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "NTT, Inc.",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Sarvam AI",
@@ -726,7 +1044,15 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/models/sarvam-105b",
    "status": "No public score",
-   "note": "On AA list, no v5 score (12 on older index per AA page); upgraded checkpoint Nov 2026."
+   "note": "On AA list, no v5 score (12 on older index per AA page); upgraded checkpoint Nov 2026.",
+   "share": null,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2026-06-15",
+    "url": "https://www.sarvam.ai/announcing-series-b",
+    "usd": 1500000000
+   }
   },
   {
    "lab": "MBZUAI",
@@ -739,7 +1065,12 @@
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
-   "note": "Fully open (weights, data, code)."
+   "note": "Fully open (weights, data, code).",
+   "share": null,
+   "valuation": {
+    "status": "public",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "TII (Falcon)",
@@ -752,7 +1083,13 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "Small models only in 2026; on AA list, no v5 score."
+   "note": "Small models only in 2026; on AA list, no v5 score.",
+   "share": null,
+   "valuation": {
+    "status": "public",
+    "parent": "Advanced Technology Research Council (Abu Dhabi government)",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Sber (GigaChat)",
@@ -765,7 +1102,13 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "432B MoE open weights; not on AA."
+   "note": "432B MoE open weights; not on AA.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "Sberbank (PJSC Sber)",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Yandex",
@@ -778,7 +1121,13 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "Trained from scratch, base checkpoint; not on AA."
+   "note": "Trained from scratch, base checkpoint; not on AA.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "Yandex (MKPAO Yandex)",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "Swiss AI Initiative",
@@ -791,7 +1140,12 @@
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
-   "note": "Continued pretraining of own Apertus 1.0; on AA list, no v5 score."
+   "note": "Continued pretraining of own Apertus 1.0; on AA list, no v5 score.",
+   "share": null,
+   "valuation": {
+    "status": "public",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+   }
   },
   {
    "lab": "AMI Labs",
@@ -804,7 +1158,15 @@
    "grade": null,
    "url": "https://www.techcrunch.com/2026/01/23/whos-behind-ami-labs-yann-lecuns-world-model-startup/",
    "status": "Announced, no model yet",
-   "note": "HQ in Paris; offices in Montreal, New York, Singapore; LeCun is exec chair, Alex LeBrun CEO"
+   "note": "HQ in Paris; offices in Montreal, New York, Singapore; LeCun is exec chair, Alex LeBrun CEO",
+   "share": null,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2026-03-10",
+    "url": "https://dealroom.co/news/126682-ami-labs-raises-1b-in-europes-largest-seed-round-to-rethink-ai-from-scra/",
+    "usd": 4500000000
+   }
   },
   {
    "lab": "Safe Superintelligence",
@@ -817,7 +1179,15 @@
    "grade": null,
    "url": "https://en.wikipedia.org/wiki/Safe_Superintelligence_Inc.",
    "status": "Announced, no model yet",
-   "note": "Founded June 19, 2024; HQ Palo Alto with Tel Aviv office; valued $30B after Mar 2025 round; Nvidia planned $5B investment (Jul 2026)"
+   "note": "Founded June 19, 2024; HQ Palo Alto with Tel Aviv office; valued $30B after Mar 2025 round; Nvidia planned $5B investment (Jul 2026)",
+   "share": null,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2025-04-12",
+    "url": "https://techcrunch.com/2025/04/12/openai-co-founder-ilya-sutskevers-safe-superintelligence-reportedly-valued-at-32b",
+    "usd": 32000000000
+   }
   },
   {
    "lab": "Ineffable Intelligence",
@@ -830,7 +1200,15 @@
    "grade": null,
    "url": "https://techcrunch.com/2026/04/27/deepminds-david-silver-just-raised-1-1b-to-build-an-ai-that-learns-without-human-data/",
    "status": "Announced, no model yet",
-   "note": "Raised $1.1B at $5.1B valuation (Apr 2026), led by Sequoia and Lightspeed; Nvidia, Google, UK Sovereign AI joined; no product yet"
+   "note": "Raised $1.1B at $5.1B valuation (Apr 2026), led by Sequoia and Lightspeed; Nvidia, Google, UK Sovereign AI joined; no product yet",
+   "share": null,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2026-04-27",
+    "url": "https://siliconangle.com/2026/04/27/ineffable-intelligence-raises-1-1b-5-1b-valuation-build-ai-superlearner/",
+    "usd": 5100000000
+   }
   },
   {
    "lab": "Core Automation",
@@ -843,7 +1221,14 @@
    "grade": null,
    "url": "https://dealroom.co/news/135167-core-automation-eyes-300m-500m-raise-at-4b-valuation-six-weeks-after-lau/",
    "status": "Announced, no model yet",
-   "note": "Founded late Mar 2026 by Jerry Tworek; $100M at $1B (Nvidia, Spark, Accel); talks for $300-500M at ~$4B; no model close to release"
+   "note": "Founded late Mar 2026 by Jerry Tworek; $100M at $1B (Nvidia, Spark, Accel); talks for $300-500M at ~$4B; no model close to release",
+   "share": null,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "url": "https://sacra.com/c/core-automation",
+    "usd": 1000000000
+   }
   },
   {
    "lab": "Poolside",
@@ -856,7 +1241,15 @@
    "grade": null,
    "url": "https://latent.space/wiki/poolside-ai-2ab553b6/",
    "status": "No public score",
-   "note": "Founded Apr 2023 in San Francisco by Eiso Kant and Jason Warner; offices Paris and London; Laguna XS.2 trained from scratch"
+   "note": "Founded Apr 2023 in San Francisco by Eiso Kant and Jason Warner; offices Paris and London; Laguna XS.2 trained from scratch",
+   "share": null,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2026-08-20",
+    "url": "https://www.newcomer.co/p/sources-poolside-strikes-6-billion",
+    "usd": 13000000000
+   }
   },
   {
    "lab": "Essential AI",
@@ -869,7 +1262,11 @@
    "grade": null,
    "url": "https://www.essential.ai/research/rnj-1",
    "status": "No public score",
-   "note": "Rnj-1 built 'from scratch', 8B dense on Gemma 3 architecture, Dec 5 2025; San Francisco"
+   "note": "Rnj-1 built 'from scratch', 8B dense on Gemma 3 architecture, Dec 5 2025; San Francisco",
+   "share": null,
+   "valuation": {
+    "status": "private"
+   }
   },
   {
    "lab": "Zyphra",
@@ -882,7 +1279,15 @@
    "grade": null,
    "url": "https://www.zyphra.com/post/zaya1",
    "status": "No public score",
-   "note": "ZAYA1 is the first model trained end-to-end on AMD's stack; ZAYA1-base trained on 14T tokens (Nov 2025)"
+   "note": "ZAYA1 is the first model trained end-to-end on AMD's stack; ZAYA1-base trained on 14T tokens (Nov 2025)",
+   "share": null,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2025-10-01",
+    "url": "https://www.amd.com/en/newsroom/press-releases/2025-10-01-ibm-and-amd-collaborate-with-zyphra-on-next-generation.html",
+    "usd": 1000000000
+   }
   },
   {
    "lab": "Reka AI",
@@ -895,7 +1300,15 @@
    "grade": null,
    "url": "https://reka.ai/news/reka-edge-frontier-level-edge-intelligence-for-physical-ai",
    "status": "No public score",
-   "note": "Reka Edge 7B: 6.4B transformer backbone trained from scratch, Mar 11 2026"
+   "note": "Reka Edge 7B: 6.4B transformer backbone trained from scratch, Mar 11 2026",
+   "share": null,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2025-07-22",
+    "url": "https://siliconangle.com/2025/07/22/multimodal-ai-startup-reka-ai-raises-110m-1b-valuation",
+    "usd": 1000000000
+   }
   },
   {
    "lab": "Apple",
@@ -908,7 +1321,13 @@
    "grade": null,
    "url": "https://www.macrumors.com/2026/06/09/apples-new-ai-contains-no-gemini/",
    "status": "No public score",
-   "note": "Five AFM 3 models (Core, Core Advanced, Cloud, Cloud Image, Cloud Pro); trained on proprietary data, refined with Gemini outputs"
+   "note": "Five AFM 3 models (Core, Core Advanced, Cloud, Cloud Image, Cloud Pro); trained on proprietary data, refined with Gemini outputs",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "Apple Inc.",
+    "url": "https://www.macrumors.com/2026/06/09/apples-new-ai-contains-no-gemini/"
+   }
   },
   {
    "lab": "BharatGen",
@@ -921,7 +1340,12 @@
    "grade": null,
    "url": "https://www.businesstoday.in/technology/news/story/bharatgen-to-launch-17-billion-parameter-multilingual-ai-model-at-india-ai-impact-summit-515923-2026-02-12",
    "status": "No public score",
-   "note": "Param2 17B MoE, 22 Indian languages, built from the ground up; launched at India AI Impact Summit 2026"
+   "note": "Param2 17B MoE, 22 Indian languages, built from the ground up; launched at India AI Impact Summit 2026",
+   "share": null,
+   "valuation": {
+    "status": "public",
+    "url": "https://www.businesstoday.in/technology/news/story/bharatgen-to-launch-17-billion-parameter-multilingual-ai-model-at-india-ai-impact-summit-515923-2026-02-12"
+   }
   },
   {
    "lab": "Sakana AI",
@@ -934,7 +1358,15 @@
    "grade": null,
    "url": "https://alphasignal.ai/news/sakana-ai-plans-sawara-a-japanese-foundation-model-built-from-scratch",
    "status": "Announced, no model yet",
-   "note": "Sawara from randomly initialized weights; development from Nov 2026, smaller model spring 2027, larger later"
+   "note": "Sawara from randomly initialized weights; development from Nov 2026, smaller model spring 2027, larger later",
+   "share": null,
+   "valuation": {
+    "status": "private",
+    "basis": "post-money",
+    "date": "2025-11-17",
+    "url": "https://techcrunch.com/2025/11/17/sakana-ai-raises-135m-series-b-at-a-2-65b-valuation-to-continue-building-ai-models-for-japan",
+    "usd": 2650000000
+   }
   },
   {
    "lab": "kausable",
@@ -947,7 +1379,11 @@
    "grade": null,
    "url": "https://tech.eu/2026/07/23/kausable-raises-eur12m-to-rethink-how-ai-learns/",
    "status": "Announced, no model yet",
-   "note": "EUR 12M seed (Jul 2026); founded 2025, Heidelberg University ties; 'trains a foundation model once'"
+   "note": "EUR 12M seed (Jul 2026); founded 2025, Heidelberg University ties; 'trains a foundation model once'",
+   "share": null,
+   "valuation": {
+    "status": "private"
+   }
   },
   {
    "lab": "Domyn",
@@ -960,7 +1396,11 @@
    "grade": null,
    "url": "https://en.ilsole24ore.com/art/frontier-grand-challenge-domyn-to-lead-the-ai-sovrana-project-AIgNTNoD",
    "status": "No public score",
-   "note": "Its Domyn Large model has 260B parameters; in June 2026 the European Commission picked Domyn to lead the Europa consortium of the Frontier AI Grand Challenge, aiming at a 400B+ parameter model."
+   "note": "Its Domyn Large model has 260B parameters; in June 2026 the European Commission picked Domyn to lead the Europa consortium of the Frontier AI Grand Challenge, aiming at a 400B+ parameter model.",
+   "share": null,
+   "valuation": {
+    "status": "private"
+   }
   },
   {
    "lab": "Engineering",
@@ -973,7 +1413,13 @@
    "grade": null,
    "url": "https://www.eng.it/en/news/press-releases/2026/04/is-ia-sovrana-engineering-lancia-architettura-italiana-per-intelligenza-artificiale-governabile-aperta-sostenibile",
    "status": "No public score",
-   "note": "Launched EngGPT 2 in April 2026: 16B parameters, trained from scratch on 2.5 trillion tokens, about 25% Italian."
+   "note": "Launched EngGPT 2 in April 2026: 16B parameters, trained from scratch on 2.5 trillion tokens, about 25% Italian.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "Engineering Ingegneria Informatica S.p.A. (private, PE-owned)",
+    "url": "https://www.eng.it/en/news/press-releases/2026/04/is-ia-sovrana-engineering-lancia-architettura-italiana-per-intelligenza-artificiale-governabile-aperta-sostenibile"
+   }
   },
   {
    "lab": "Fastweb",
@@ -986,7 +1432,13 @@
    "grade": null,
    "url": "https://fastweb.it/grandi-aziende/artificial-intelligence/fastweb-miia/",
    "status": "No public score",
-   "note": "Ships MIIA, an Italian language model trained in Italy (FastwebMIIA-7B on Hugging Face), on the first NVIDIA DGX H100 supercomputer in Italy."
+   "note": "Ships MIIA, an Italian language model trained in Italy (FastwebMIIA-7B on Hugging Face), on the first NVIDIA DGX H100 supercomputer in Italy.",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "Fastweb S.p.A. (Swisscom group)",
+    "url": "https://fastweb.it/grandi-aziende/artificial-intelligence/fastweb-miia/"
+   }
   },
   {
    "lab": "GPT-NL (TNO, SURF, NFI)",
@@ -999,7 +1451,12 @@
    "grade": null,
    "url": "https://www.tno.nl/en/digital/artificial-intelligence/gpt-nl/",
    "status": "No public score",
-   "note": "GPT-NL 1.0 is available for on-premise use by organisations from 14 December 2026; project funded with 13.5 million euros by the Ministry of Economic Affairs."
+   "note": "GPT-NL 1.0 is available for on-premise use by organisations from 14 December 2026; project funded with 13.5 million euros by the Ministry of Economic Affairs.",
+   "share": null,
+   "valuation": {
+    "status": "public",
+    "url": "https://www.tno.nl/en/digital/artificial-intelligence/gpt-nl/"
+   }
   },
   {
    "lab": "Barcelona Supercomputing Center",
@@ -1012,7 +1469,12 @@
    "grade": null,
    "url": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/document/case-study-alia",
    "status": "No public score",
-   "note": "ALIA-40B: 40B parameters, 9.37 trillion tokens in 35 European languages, Apache 2.0, trained on MareNostrum 5."
+   "note": "ALIA-40B: 40B parameters, 9.37 trillion tokens in 35 European languages, Apache 2.0, trained on MareNostrum 5.",
+   "share": null,
+   "valuation": {
+    "status": "public",
+    "url": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/document/case-study-alia"
+   }
   },
   {
    "lab": "VNGRS",
@@ -1025,7 +1487,13 @@
    "grade": null,
    "url": "https://www.yuzde100yerli.com/en/turkiyeye-ozel-yapay-zeka-sifirdan-gelistirilen-ilk-milli-dil-modeli-kumru-tanitildi",
    "status": "No public score",
-   "note": "Kumru-7B, 7.4B parameters, trained from scratch on about 300 billion Turkish tokens (Oct 2025)."
+   "note": "Kumru-7B, 7.4B parameters, trained from scratch on about 300 billion Turkish tokens (Oct 2025).",
+   "share": null,
+   "valuation": {
+    "status": "division",
+    "parent": "BtcTurk",
+    "url": "https://www.yuzde100yerli.com/en/turkiyeye-ozel-yapay-zeka-sifirdan-gelistirilen-ilk-milli-dil-modeli-kumru-tanitildi"
+   }
   },
   {
    "lab": "BILGE (Turkish government)",
@@ -1038,7 +1506,12 @@
    "grade": null,
    "url": "https://aa.com.tr/en/turkiye/turkiye-launches-open-weight-turkish-ai-model-bilge/4155645",
    "status": "No public score",
-   "note": "Launched open-weight BILGE on 11 December 2026: 1B and 9B models trained from scratch with a Turkish tokenizer, plus a 27B translation model built on an existing base."
+   "note": "Launched open-weight BILGE on 11 December 2026: 1B and 9B models trained from scratch with a Turkish tokenizer, plus a 27B translation model built on an existing base.",
+   "share": null,
+   "valuation": {
+    "status": "public",
+    "url": "https://aa.com.tr/en/turkiye/turkiye-launches-open-weight-turkish-ai-model-bilge/4155645"
+   }
   },
   {
    "lab": "Cosine",
@@ -1051,7 +1524,11 @@
    "grade": null,
    "url": "https://tech.eu/2026/06/08/cosine-secures-industry-backing-for-britain-s-first-sovereign-frontier-model/",
    "status": "Announced, no model yet",
-   "note": "Building Lumen Sovereign, billed as Britain's first sovereign frontier model, trained entirely on Isambard-AI via the £500m Sovereign AI programme; deployment targeted end 2026 (announced Jun 8 2026)"
+   "note": "Building Lumen Sovereign, billed as Britain's first sovereign frontier model, trained entirely on Isambard-AI via the £500m Sovereign AI programme; deployment targeted end 2026 (announced Jun 8 2026)",
+   "share": null,
+   "valuation": {
+    "status": "private"
+   }
   },
   {
    "lab": "Sovereign Australia AI",
@@ -1064,7 +1541,11 @@
    "grade": null,
    "url": "https://itbrief.com.au/story/sovereign-australia-ai-launches-with-nation-s-largest-gpu-cluster",
    "status": "Announced, no model yet",
-   "note": "Launched Sept 2025 with an order of 256 Nvidia B200 GPUs to train its Ginan (open research model) and Australis models"
+   "note": "Launched Sept 2025 with an order of 256 Nvidia B200 GPUs to train its Ginan (open research model) and Australis models",
+   "share": null,
+   "valuation": {
+    "status": "private"
+   }
   },
   {
    "lab": "Maincode",
@@ -1077,7 +1558,11 @@
    "grade": null,
    "url": "https://ia.acs.org.au/article/2025/maincode-debuts-matilda-ai-after-ditching--sovereign--label.html",
    "status": "No public score",
-   "note": "Melbourne firm showed its Matilda model at SXSW Sydney (Oct 2025), trained in Australia; no open weights and no size disclosed"
+   "note": "Melbourne firm showed its Matilda model at SXSW Sydney (Oct 2025), trained in Australia; no open weights and no size disclosed",
+   "share": null,
+   "valuation": {
+    "status": "private"
+   }
   }
  ],
  "leftOut": [
