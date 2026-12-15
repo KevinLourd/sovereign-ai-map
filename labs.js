@@ -115,7 +115,6 @@
   function map() {
     const g = Globe.create(document.getElementById("lglobe"), {
       label: "World map of frontier AI labs by country",
-      onCountry: (iso2) => { const el = document.getElementById("c-" + iso2); if (el) setTimeout(() => el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }), 900); },
     });
     SC.layers(["labs"]).then((ls) => {
       g.setLayers(ls);

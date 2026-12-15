@@ -183,7 +183,7 @@
       st.hover = html ? at.f : null; draw(); showTip(html, at);
       if (html && at.f && opts.onCountry) opts.onCountry(at.f.iso2);
     }
-    canvas.addEventListener("pointerleave", () => { if (!pts.size) { tip.hidden = true; if (st.hover) { st.hover = null; draw(); } } });
+    canvas.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch" && !pts.size) { tip.hidden = true; if (st.hover) { st.hover = null; draw(); } } });
 
     new ResizeObserver(size).observe(host);
     world().then((W) => { st.W = W; size(); if (opts.onReady) opts.onReady(); });
