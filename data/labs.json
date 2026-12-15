@@ -20,104 +20,87 @@
   {
    "iso2": "AE",
    "name": "United Arab Emirates",
-   "grade": "C",
-   "note": null
+   "grade": "C"
   },
   {
    "iso2": "AU",
    "name": "Australia",
-   "grade": "D",
-   "note": null
+   "grade": null
   },
   {
    "iso2": "CA",
    "name": "Canada",
-   "grade": "C",
-   "note": null
+   "grade": "C"
   },
   {
    "iso2": "CH",
    "name": "Switzerland",
-   "grade": "C",
-   "note": null
+   "grade": null
   },
   {
    "iso2": "CN",
    "name": "China",
-   "grade": "A",
-   "note": "Country grade A rests on Stanford's AI Index (2.7% behind the US). On this index its best lab is C."
+   "grade": "C"
   },
   {
    "iso2": "DE",
    "name": "Germany",
-   "grade": "C",
-   "note": null
+   "grade": null
   },
   {
    "iso2": "ES",
    "name": "Spain",
-   "grade": "C",
-   "note": null
+   "grade": null
   },
   {
    "iso2": "FR",
    "name": "France",
-   "grade": "C",
-   "note": null
+   "grade": "C"
   },
   {
    "iso2": "GB",
    "name": "United Kingdom",
-   "grade": "C",
-   "note": null
+   "grade": null
   },
   {
    "iso2": "IN",
    "name": "India",
-   "grade": "C",
-   "note": null
+   "grade": null
   },
   {
    "iso2": "IT",
    "name": "Italy",
-   "grade": "C",
-   "note": null
+   "grade": null
   },
   {
    "iso2": "JP",
    "name": "Japan",
-   "grade": "C",
-   "note": null
+   "grade": null
   },
   {
    "iso2": "KR",
    "name": "South Korea",
-   "grade": "B",
-   "note": "Country grade B rests on an older index (Motif 3 at 47). On this index its best lab is C."
+   "grade": "C"
   },
   {
    "iso2": "NL",
    "name": "Netherlands",
-   "grade": "C",
-   "note": null
+   "grade": null
   },
   {
    "iso2": "RU",
    "name": "Russia",
-   "grade": "C",
-   "note": null
+   "grade": null
   },
   {
    "iso2": "TR",
    "name": "Turkey",
-   "grade": "C",
-   "note": null
+   "grade": null
   },
   {
    "iso2": "US",
    "name": "United States",
-   "grade": "A",
-   "note": null
+   "grade": "A"
   }
  ],
  "labs": [

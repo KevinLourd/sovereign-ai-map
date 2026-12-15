@@ -7,8 +7,9 @@
   const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
   const TOKEN = window.LOGO_DEV_TOKEN || "";
 
-  Promise.all([SC.load(), fetch("data/labs.json").then((r) => { if (!r.ok) throw new Error("labs " + r.status); return r.json(); })])
-    .then(([sc, d]) => { SC.chrome(sc, SC.readState(sc), "labs.html"); build(d); })
+  SC.chrome("labs");
+  SC.json("data/labs.json")
+    .then((d) => { build(d); map(); })
     .catch((e) => { root.textContent = "The report failed to load (" + e.message + "). Reload."; throw e; });
 
   // ---------- Pieces
@@ -30,6 +31,7 @@
     const top = d.top;
 
     let h = `
+    <div id="lglobe" class="lr-globe"></div>
     <section class="lr-hero">
       <p class="kicker">Report 1</p>
       <h1 class="reveal">Frontier AI labs</h1>
@@ -70,8 +72,7 @@
       <header class="ctry-h">
         <h2 class="reveal">${esc(c.name)}</h2>
         <p class="reveal"><span class="big" data-count="${labs.length}">${labs.length}</span> ${labs.length === 1 ? "lab" : "labs"}
-          ${c.grade ? `<span class="cgrade">Country ${chip(c.grade)}</span>` : ""}</p>
-        ${c.note ? `<p class="cnote reveal">${esc(c.note)}</p>` : ""}
+          ${c.grade ? `<span class="cgrade">Best lab ${chip(c.grade)}</span>` : ""}</p>
       </header>
       <div class="lcards">
         ${labs.map((l) => `<article class="lcard">
@@ -108,6 +109,21 @@
       img.replaceWith(s);
     }, { once: true }));
     animate();
+  }
+
+  // ---------- Map: the report's own globe, one bubble per country; a tap jumps to that country.
+  function map() {
+    const g = Globe.create(document.getElementById("lglobe"), {
+      label: "World map of frontier AI labs by country", rotate: [-40, -28],
+      onPick: (b) => { const el = document.getElementById("c-" + b.iso2); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); },
+    });
+    SC.layers(["labs"]).then((ls) => {
+      g.setLayers(ls);
+      const lg = document.createElement("ul");
+      lg.className = "legend";
+      lg.innerHTML = ls[0].legend.map((x) => `<li><i style="background:${x.color}"></i>${esc(x.text)}</li>`).join("") + "<li>Bubble size = number of labs</li>";
+      document.getElementById("lglobe").after(lg);
+    });
   }
 
   // ---------- Motion

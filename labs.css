@@ -7,7 +7,8 @@ body.labs { overflow-x: hidden; }
 .lr { max-width: 1080px; margin: 0 auto; padding: 0 20px 40px; }
 
 /* Hero */
-.lr-hero { min-height: calc(100svh - 120px); display: flex; flex-direction: column; justify-content: center; padding: 48px 0 32px; position: relative; }
+.lr-globe { height: min(64svh, 640px, calc(100vw + 24px)); }
+.lr-hero { display: flex; flex-direction: column; justify-content: center; padding: 28px 0 56px; position: relative; }
 .kicker { margin: 0 0 8px; font: 600 13px/1 var(--data); letter-spacing: .12em; text-transform: uppercase; color: var(--A); }
 .lr-hero h1 { margin: 0; font: 800 clamp(44px, 9vw, 112px)/.92 var(--body); letter-spacing: -0.035em; }
 .lr-sub { margin: 14px 0 0; font: 500 clamp(18px, 2.4vw, 24px)/1.3 var(--body); color: var(--ink-2); }

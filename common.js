@@ -1,155 +1,84 @@
-/* Shared by every page: scenario state in the URL, the model, the nav and the hypothesis trail.
-   Data: data/scenarios.json (see README). */
+/* Shared by every page: helpers, the report list, the top bar and the always-visible dock
+   (newsletter field + owner's links). Reports read their own gold file in data/. */
 (function () {
   "use strict";
-  const GRADES = ["A", "B", "C", "D"];
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "source"; } };
   const src = (u) => u ? ` <a class="src" href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>` : "";
-
-  // ---- State: ?st=services.2,hardware.1&y=y2031 ; missing industry = its default stage.
-  function readState(data) {
-    const q = new URLSearchParams(location.search);
-    const stages = {};
-    data.industries.forEach((ind) => { stages[ind.id] = ind.defaultStage; });
-    const st = q.get("st");
-    if (st !== null) {
-      data.industries.forEach((ind) => { stages[ind.id] = 0; });
-      st.split(",").filter(Boolean).forEach((p) => {
-        const [id, n] = p.split(".");
-        const ind = data.industries.find((x) => x.id === id);
-        if (ind) stages[id] = Math.max(0, Math.min(ind.stages.length - 1, parseInt(n, 10) || 0));
-      });
-    }
-    const year = q.get("y") === "y2026" ? "y2026" : "y2031";
-    return { stages, year };
-  }
-  function query(data, state, extra) {
-    const q = new URLSearchParams(extra || "");
-    const parts = data.industries.filter((i) => state.stages[i.id] > 0).map((i) => `${i.id}.${state.stages[i.id]}`);
-    q.set("st", parts.join(","));
-    q.set("y", state.year);
-    return "?" + q.toString();
-  }
-  function link(data, state, page, extra) { return page + query(data, state, extra); }
-
-  // ---- Model.
-  // keep(stage, role, grade): share of today's value left at this stage.
-  function keepOf(ind, stageIdx, role, grade) {
-    const st = ind.stages[stageIdx];
-    let k = st.keep;
-    if (k && typeof k === "object" && !(GRADES.some((g) => g in k))) k = k[role] !== undefined ? k[role] : k.default;
-    if (typeof k === "number") return k;
-    if (k && typeof k === "object") return k[grade];
-    throw new Error(`No keep value for ${ind.id} stage ${stageIdx} role ${role}`);
-  }
-  function blocGrade(data, bloc, year) { return bloc.grade[year]; }
-
-  // Returns {keep, lost, rows[]} for a list of weighted segments.
-  function evaluate(data, state, segments, grade) {
-    let keep = 0, total = 0, labs = 0;
-    const rows = segments.map((s) => {
-      const ind = data.industries.find((x) => x.id === s.industry);
-      const stage = state.stages[ind.id];
-      const k = keepOf(ind, stage, s.role || "default", grade);
-      total += s.share; keep += s.share * k;
-      if (ind.id === "labs") labs += s.share;
-      return Object.assign({}, s, { keepNow: k, stage, industryName: ind.name, stageLabel: ind.stages[stage].label });
-    });
-    return { keep: keep / total, lost: 1 - keep / total, labsShare: labs / total, rows };
-  }
-  function blocResults(data, state, bloc) {
-    const g = blocGrade(data, bloc, state.year);
-    const gdp = evaluate(data, state, bloc.gdp.segments, g);
-    const idx = bloc.index ? indexResults(data, state, data.indexes.find((x) => x.id === bloc.index), g) : null;
-    return { grade: g, gdp, idx };
-  }
-  function indexResults(data, state, index, grade) {
-    return evaluate(data, state, index.segments, grade);
-  }
-  const capturing = (data, state) => state.stages.labs > 0;
-
   const pct = (x) => Math.round(x * 100) + "%";
-  const arrow = (x) => x >= 0.995 ? "flat" : x >= 0.7 ? "down" : x >= 0.3 ? "way down" : "near zero";
 
-  // ---- Chrome: nav + trail, injected at the top of <body>.
-  function chrome(data, state, current) {
-    const pages = [["index.html", "Map"], ["blocs.html", "Blocs"], ["industries.html", "Industries"], ["method.html", "Method"], ["countries.html", "Countries"], ["alliances.html", "Alliances"], ["labs.html", "Labs"], ["reports.html", "Reports"]];
-    const nav = document.createElement("nav");
-    nav.className = "topnav";
-    nav.setAttribute("aria-label", "Pages");
-    nav.innerHTML = `<a class="brand" data-page="index.html" href="${link(data, state, "index.html")}">Sovereign AI map</a>` +
-      pages.map(([p, n]) => `<a data-page="${p}" href="${link(data, state, p)}"${p === current ? ' aria-current="page"' : ""}>${n}</a>`).join("");
-    const trail = document.createElement("div");
-    trail.className = "trail";
-    trail.id = "trail";
-    document.body.prepend(trail);
-    document.body.prepend(nav);
-    renderTrail(data, state);
-  }
-  function refresh(data, state) {
-    history.replaceState(null, "", query(data, state, new URLSearchParams(location.search).get("id") ? "id=" + new URLSearchParams(location.search).get("id") : ""));
-    document.querySelectorAll("[data-page]").forEach((a) => { a.href = link(data, state, a.dataset.page, a.dataset.extra || ""); });
-    renderTrail(data, state);
-  }
-  function renderTrail(data, state) {
-    const el = document.getElementById("trail");
-    if (!el) return;
-    const on = data.industries.filter((i) => state.stages[i.id] > 0);
-    el.innerHTML = `<span class="trail-h">Scenario, not a forecast. Hypotheses on:</span> ` +
-      (on.length ? on.map((i) => `<a class="hyp${i.by === "proposed" ? " prop" : ""}" href="${link(data, state, "industries.html", "id=" + i.id)}">${esc(i.name)}: ${esc(i.stages[state.stages[i.id]].label)}</a>`).join("")
-        : `<span class="hyp none">none, today's world</span>`) +
-      ` <span class="trail-y">Bloc grades: ${state.year === "y2026" ? "today" : "2031"}</span>`;
+  // Every report, in reading order. status: live | coming. layer: script that registers its map layer.
+  const REPORTS = [
+    { id: "labs", href: "labs.html", title: "Frontier AI labs", theme: "Who trains the smartest AI, country by country.", status: "live", layer: "layers/labs.js", color: "#ffd36b" },
+    { id: "alliances", href: "alliances-report.html", title: "Labs and industry", theme: "Which industrial giants tie themselves to which AI lab.", status: "coming", color: "#7fd1c7" },
+    { id: "countries", href: "country-grades.html", title: "Country grades", theme: "Which countries can build top AI at home, today and in 2031.", status: "coming", color: "#f0a23a" },
+    { id: "blocs", href: "blocs-report.html", title: "Five AI blocs", theme: "If each bloc keeps its AI, what is left of its economy.", status: "coming", color: "#9db7ff" },
+    { id: "industries", href: "industries-report.html", title: "Industry by industry", theme: "How far each industry falls, stage by stage.", status: "coming", color: "#c9a0ff" },
+    { id: "services", href: "services-zero.html", title: "Services at $0", theme: "Every service worth nothing, its value paid to the AI labs.", status: "coming", color: "#ff8f7a" },
+  ];
+
+  const ICON = {
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2Zm5-9.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2ZM12 2c-2.7 0-3.1 0-4.1.1-4 .2-5.6 1.8-5.8 5.8C2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 4 1.8 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c4-.2 5.6-1.8 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-4-1.8-5.6-5.8-5.8C15.1 2 14.7 2 12 2Zm0 1.8c2.7 0 3 0 4 .1 2.9.1 3.9 1.2 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.9-1.2 3.9-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.9-.1-3.9-1.2-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C3.9 5 5 4 7.9 3.9c1-.1 1.4-.1 4.1-.1Z"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.2.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>',
+    substack: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v2.4H4V3Zm0 4.5h16v2.4H4V7.5ZM4 12h16v9l-8-4.5L4 21v-9Z"/></svg>',
+  };
+  const NAMES = { x: "X", instagram: "Instagram", whatsapp: "WhatsApp", substack: "Substack" };
+
+  function chrome(current) {
+    const bar = document.createElement("nav");
+    bar.className = "topbar";
+    bar.setAttribute("aria-label", "Site");
+    bar.innerHTML = `<a class="brand" href="index.html">Sovereign AI</a><a href="index.html#reports"${current === "index" ? ' aria-current="page"' : ""}>Reports</a><span class="draft-tag" title="Draft under review">Draft</span>`;
+    document.body.prepend(bar);
+
+    const S = window.SOCIAL || {};
+    const dock = document.createElement("aside");
+    dock.className = "dock";
+    dock.setAttribute("aria-label", "Follow and subscribe");
+    dock.innerHTML = `<form class="dock-form" novalidate>
+        <label class="sr" for="dock-email">Email for new reports</label>
+        <input id="dock-email" type="email" autocomplete="email" placeholder="Email for new reports" required>
+        <button type="submit" aria-label="Subscribe">&rarr;</button>
+        <span class="dock-msg" role="status"></span>
+      </form>
+      <span class="dock-links">${Object.keys(NAMES).filter((k) => S[k]).map((k) =>
+        `<a href="${esc(S[k])}" target="_blank" rel="noopener" aria-label="${NAMES[k]}" title="${NAMES[k]}">${ICON[k]}</a>`).join("")}</span>`;
+    document.body.append(dock);
+    bindSignup(dock.querySelector("form"), current);
   }
 
-  // ---- Build weighted segments from the raw inputs kept in the data file.
-  function buildSegments(data) {
-    data.blocs.forEach((b) => {
-      const g = b.gdp, s = g.sectors, sp = g.splits;
-      const va = Object.values(s).reduce((a, x) => a + x, 0);
-      const re = Math.min(s.other, va * sp.realEstatePct.value / 100);
-      const land = s.agriculture * sp.farmlandPct.value / 100;
-      const mining = s.miningUtilities * sp.miningPctOfMU.value / 100;
-      const feed = s.manufacturing * (sp.labfeedPctOfManufacturing ? sp.labfeedPctOfManufacturing.value : 0) / 100;
-      const seg = (label, v, industry, role) => ({ label, usd: v, share: v / va, industry, role: role || "default" });
-      g.valueAdded = va;
-      g.segments = [
-        seg("Farmland", land, "agriculture", "land"),
-        seg("Farming, forestry, fishing (rest)", s.agriculture - land, "agriculture"),
-        seg("Mining, oil and gas", mining, "raw"),
-        seg("Electricity, gas, water", s.miningUtilities - mining, "energy"),
-        seg("Chip making", feed, "hardware", "labfeed"),
-        seg("Manufacturing", s.manufacturing - feed, "hardware"),
-        seg("Construction", s.construction, "construction"),
-        seg("Trade, restaurants, hotels", s.trade, "services"),
-        seg("Transport, storage, communication", s.transport, "services"),
-        seg("Real estate", re, "realestate"),
-        seg("Finance, business, public and other services", s.other - re, "services")
-      ].filter((x) => x.usd > 0);
-    });
-    data.indexes.forEach((ix) => {
-      const left = Object.assign({}, ix.sectors);
-      const segs = [];
-      (ix.carve || []).forEach((c) => {
-        left[c.from] = (left[c.from] || 0) - c.weight;
-        segs.push({ label: c.name, share: c.weight / 100, industry: c.industry, role: c.role || "default", sector: c.from, carved: true });
-      });
-      Object.entries(left).forEach(([sector, w]) => {
-        if (w <= 0) return;
-        const [industry, role] = data.gicsMap[sector];
-        segs.push({ label: (ix.carve || []).some((c) => c.from === sector) ? sector + " (rest)" : sector, share: w / 100, industry, role, sector });
-      });
-      ix.segments = segs;
+  function bindSignup(form, page) {
+    const input = form.querySelector("input"), btn = form.querySelector("button"), msg = form.querySelector(".dock-msg");
+    const say = (t, cls) => { msg.textContent = t; msg.className = "dock-msg " + (cls || ""); };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = input.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say("Enter a full email.", "err"); input.focus(); return; }
+      btn.disabled = true; say("Saving...");
+      try {
+        const r = await fetch(window.SIGNUP.url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", apikey: window.SIGNUP.key, Prefer: "return=minimal" },
+          body: JSON.stringify({ email, source: "report:" + page })
+        });
+        if (r.status === 201 || r.status === 409) { say(r.status === 409 ? "Already on the list." : "Done. New reports by email.", "ok"); form.reset(); }
+        else throw new Error("status " + r.status);
+      } catch (err) { say("Could not save. Try again.", "err"); }
+      finally { btn.disabled = false; }
     });
   }
 
-  async function load() {
-    const r = await fetch("data/scenarios.json");
-    if (!r.ok) throw new Error("scenarios " + r.status);
-    const data = await r.json();
-    buildSegments(data);
-    return data;
+  // Map layers: each report registers one; pages load the scripts they need.
+  const layerDefs = {};
+  function registerLayer(def) { layerDefs[def.id] = def; }
+  function loadScript(s) { return new Promise((ok, ko) => { const el = document.createElement("script"); el.src = s; el.onload = ok; el.onerror = () => ko(new Error(s)); document.head.append(el); }); }
+  async function layers(ids) {
+    const reps = REPORTS.filter((r) => r.layer && ids.includes(r.id));
+    await Promise.all(reps.map((r) => layerDefs[r.id] ? null : loadScript(r.layer)));
+    return Promise.all(reps.map(async (r) => Object.assign({ id: r.id, name: r.title, color: r.color, href: r.href }, await layerDefs[r.id].load())));
   }
+  async function json(path) { const r = await fetch(path); if (!r.ok) throw new Error(path + " " + r.status); return r.json(); }
 
-  window.SC = { GRADES, esc, src, host, readState, query, link, keepOf, evaluate, blocResults, indexResults, capturing, pct, arrow, chrome, renderTrail, refresh, load };
+  window.SC = { esc, host, src, pct, REPORTS, chrome, registerLayer, layers, json };
 })();

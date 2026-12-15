@@ -4,36 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Where is the world going? Sovereign AI map (draft)</title>
+<title>Sovereign AI: reports (draft)</title>
+<meta name="description" content="Short visual reports on who builds frontier AI, each on one world map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="v2.css">
 </head>
-<body class="home">
-<div class="draft" role="note">Draft under review. Scenarios, not forecasts.</div>
-<main class="home-stage">
-  <header class="home-title">
-    <h1>Where is the world going?</h1>
-    <p>If each bloc keeps its AI to itself.</p>
+<body class="landing">
+<main>
+  <header class="land-head">
+    <h1>Sovereign AI</h1>
+    <p>One world map. Switch on a report.</p>
   </header>
-  <div class="home-year" role="radiogroup" aria-label="Bloc grades">
-    <button role="radio" data-year="y2026">Today</button>
-    <button role="radio" data-year="y2031">2031</button>
-  </div>
-  <svg id="map" role="img" aria-label="World map of the five blocs"></svg>
-  <section class="tiles" id="tiles" aria-label="Results per bloc"></section>
-  <section class="layers" id="layers" aria-label="Hypotheses">
-    <h2>Hypotheses</h2>
-    <div id="layerlist"></div>
-    <p class="layers-foot"><a id="reset" href="#">Owner's thesis</a> <a id="clear" href="#">Today's world</a></p>
+  <div id="globe"></div>
+  <div class="layerbar" id="layerbar" role="group" aria-label="Report layers"></div>
+  <ul class="legend" id="legend"></ul>
+  <section class="reports" id="reports" aria-label="Reports">
+    <h2>Reports</h2>
+    <ul class="rlist" id="rlist"></ul>
   </section>
-  <div class="tip" id="tip" hidden></div>
 </main>
+<footer class="foot"><p>Made by Kevin Lourd. Draft under review.</p></footer>
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
+<script src="config.js"></script>
 <script src="common.js"></script>
-<script src="main.js"></script>
+<script src="globe.js"></script>
+<script src="landing.js"></script>
 </body>
 </html>
