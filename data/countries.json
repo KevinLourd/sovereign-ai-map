@@ -1,27 +1,12 @@
 {
  "updated": "15 December 2026",
  "grades": {
-  "A": {
-   "name": "Frontier",
-   "short": "Home lab at or near the world's best, huge compute at home.",
-   "def": "A lab based in the country has a model within about 5% of the world's best on a major public benchmark, and the country hosts training clusters of 100,000 or more top chips."
-  },
-  "B": {
-   "name": "Near frontier",
-   "short": "Home models within about 20% of the best.",
-   "def": "Labs based in the country ship models within about 20% of the world's best on public benchmarks, and the country runs large compute of its own."
-  },
-  "C": {
-   "name": "Own models",
-   "short": "Trains its own models from scratch, well below the top.",
-   "def": "Labs or the state train their own base models from scratch at home, but these sit well below the best."
-  },
-  "D": {
-   "name": "Built on others",
-   "short": "Adapts foreign models, or has none.",
-   "def": "Home models are built on foreign open models such as Llama, Gemma or Qwen, or there are none. The country runs on AI made elsewhere."
-  }
+  "A": "Within 5% of the best",
+  "B": "Within 20%",
+  "C": "Own model, further back",
+  "D": "Built on another lab's model"
  },
+ "gradeRule": "One index, one rule. A lab's grade = its best model's score on the Artificial Analysis Intelligence Index v5 against the world's best score: A within 5%, B within 20%, C own model further back, D built on another lab's model. A country's grade = the grade of its best home lab. A country with no scored home lab cannot be A or B: it is C if a home lab or the state trains its own model from scratch, D if its best model is built on another lab's model (the facts on its card). A bloc's grade = the grade of its best member country. Grades are measured today; the 2031 grade is today's grade, never a forecast.",
  "indexes": [
   {
    "title": "Sovereign AI Index",
@@ -58,7 +43,7 @@
    "name": "Australia",
    "y2026": {
     "grade": "D",
-    "gradeWhy": "Australian startups train small models (Ginan, Matilda) with no public size or ranking, and the largest model sold as sovereign appears to build on DeepSeek.",
+    "gradeWhy": "No home lab on the Intelligence Index. Australian startups train small models (Ginan, Matilda) with no public size or ranking, and the largest model sold as sovereign appears to build on DeepSeek.",
     "labs": [
      {
       "name": "Sovereign Australia AI",
@@ -102,7 +87,7 @@
    },
    "y2031": {
     "grade": "D",
-    "gradeWhy": "Announced plans add gigawatts of data centres (Nvidia partners, OpenAI and NEXTDC) but none funds an Australian lab to train near-frontier models.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Sept 2026: Nvidia signs 8 Australian partners (Firmus, Sharon AI, IREN, CDC, NEXTDC, AirTrunk and others) for up to 2 GW of AI compute by 2027",
@@ -141,7 +126,7 @@
    "name": "Brazil",
    "y2026": {
     "grade": "D",
-    "gradeWhy": "Brazil's best models (Maritaca's Sabia-4) are built by further training existing models on Portuguese text, and the national AI supercomputer is still in tender.",
+    "gradeWhy": "No home lab on the Intelligence Index. Brazil's best models (Maritaca's Sabia-4) are built by further training existing models on Portuguese text, and the national AI supercomputer is still in tender.",
     "labs": [
      {
       "name": "Maritaca AI",
@@ -185,7 +170,7 @@
    },
    "y2031": {
     "grade": "D",
-    "gradeWhy": "The announced 7,200 petaflop machine and the Huawei backed national LLM raise sovereign capacity, but no plan puts a Brazilian lab near the frontier or reaches 100k-accelerator scale.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Brazilian AI Plan (PBIA): about R$23 billion of investment for 2024 to 2028",
@@ -228,7 +213,7 @@
    "name": "Canada",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "Cohere trains its own commercial models in Canada, but its latest flagship sits far below the top of public leaderboards, and domestic AI compute is modest.",
+    "gradeWhy": "Best home lab Cohere scores 6 vs 65 for the world's best on the Artificial Analysis Intelligence Index v5.",
     "labs": [
      {
       "name": "Cohere",
@@ -272,7 +257,7 @@
    },
    "y2031": {
     "grade": "C",
-    "gradeWhy": "Announced plans grow domestic compute a lot (500 MW sovereign pledge, Bell's 1.2 GW hub, Cohere's CAD 1.7B compute pledge), but no announced model roadmap puts a Canadian lab near the frontier.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Budget 2026 period (Nov 2026): Ottawa pledges to let Canadian AI firms access 500 MW of sovereign AI compute via backstops and offtake deals",
@@ -314,8 +299,8 @@
    "iso2": "CN",
    "name": "China",
    "y2026": {
-    "grade": "A",
-    "gradeWhy": "Stanford's AI Index puts the best Chinese model 2.7% behind the best US model (March 2026), Kimi K3.1 Pro launched 4th on Artificial Analysis in October, and China runs very large domestic clusters.",
+    "grade": "C",
+    "gradeWhy": "Best home lab Moonshot AI scores 47 vs 65 for the world's best on the Artificial Analysis Intelligence Index v5.",
     "labs": [
      {
       "name": "Stanford AI Index 2026",
@@ -452,8 +437,8 @@
     }
    },
    "y2031": {
-    "grade": "A",
-    "gradeWhy": "Announced plans quadruple compute to 9,800 EFLOPS by 2030 on a domestic Ascend chip roadmap, which keeps Chinese labs at the top.",
+    "grade": "C",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "MIIT 15th Five-Year Plan targets 9,800 EFLOPS of intelligent computing by 2030 and RMB 3.8 trillion of information infrastructure investment 2026 to 2030 (reported Sep 11 2026)",
@@ -488,7 +473,7 @@
    "name": "Finland",
    "y2026": {
     "grade": "D",
-    "gradeWhy": "Finland's Poro 2 is an adapted Llama model, and its main lab, Silo AI, now belongs to AMD, even though the LUMI supercomputer (about 12,000 GPUs) sits at home.",
+    "gradeWhy": "No home lab on the Intelligence Index. Finland's Poro 2 is an adapted Llama model, and its main lab, Silo AI, now belongs to AMD, even though the LUMI supercomputer (about 12,000 GPUs) sits at home.",
     "labs": [
      {
       "name": "AMD Silo AI with TurkuNLP and HPLT",
@@ -531,7 +516,7 @@
    },
    "y2031": {
     "grade": "D",
-    "gradeWhy": "LUMI-AI (2027) and large Google data centres add compute, but no Finnish lab has announced a frontier model roadmap, so the grade holds.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "EuroHPC signed a 387.8 million euro contract (31 Aug 2026) for LUMI-AI in Kajaani with AMD MI430X GPUs, about 10x current LUMI AI capacity, available in 2027.",
@@ -570,7 +555,7 @@
    "name": "France",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "Mistral is Europe's strongest lab with its own cluster, but its best model scores 38 vs about 58 for the leaders and ranks 53rd on Epoch's index, so it sits clearly below the frontier.",
+    "gradeWhy": "Best home lab Mistral AI scores 26 vs 65 for the world's best on the Artificial Analysis Intelligence Index v5.",
     "labs": [
      {
       "name": "Mistral AI",
@@ -613,8 +598,8 @@
     }
    },
    "y2031": {
-    "grade": "B",
-    "gradeWhy": "Mistral's announced 1 GW of compute by 2030, its record €3bn raise, the 1.4 GW Fouju campus and the Alice Recoque exascale system would give a home lab significant domestic compute.",
+    "grade": "C",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Mistral targets 200 MW of compute by 2027 and 1 GW by 2030 under a €4bn program in France and Sweden (May 29 2026)",
@@ -653,7 +638,7 @@
    "name": "Germany",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "German labs ship small sovereign or niche models (Aleph Alpha Kolibri, Black Forest Labs image models) far below the frontier, and domestic AI compute is around 10,000 GPUs class.",
+    "gradeWhy": "No home lab on the Intelligence Index. German labs ship small sovereign or niche models (Aleph Alpha Kolibri, Black Forest Labs image models) far below the frontier, and domestic AI compute is around 10,000 GPUs class.",
     "labs": [
      {
       "name": "Aleph Alpha",
@@ -702,7 +687,7 @@
    },
    "y2031": {
     "grade": "C",
-    "gradeWhy": "Announced builds (Schwarz Digits' 100,000-GPU Lubbenau site, a hoped-for EU AI gigafactory, a 4x compute goal) add domestic compute, but no German lab has an announced frontier model plan.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Schwarz Digits invests €11bn in a Lubbenau data centre, 200 MW initially, room for up to 100,000 GPUs, first phase by end 2027 (Nov 17 2025)",
@@ -737,7 +722,7 @@
    "name": "India",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "Indian labs now train their own models from scratch on state-subsidised GPUs, but the best one (Sarvam 105B) scores far below the global top and most compute is rented from private clouds.",
+    "gradeWhy": "No home lab on the Intelligence Index. Indian labs now train their own models from scratch on state-subsidised GPUs, but the best one (Sarvam 105B) scores far below the global top and most compute is rented from private clouds.",
     "labs": [
      {
       "name": "Sarvam AI",
@@ -781,7 +766,7 @@
    },
    "y2031": {
     "grade": "C",
-    "gradeWhy": "Announced plans (a 200,000-GPU target with no timeline, Google's 1 GW Vizag hub by 2030, a 2nm domestic GPU aimed at 2030) grow compute a lot, but no plan targets a model at the global top.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Minister Vaishnaw said on 27 Feb 2026 the government intends to scale national GPU capacity to at least 200,000 units; no detailed timeline was given",
@@ -828,7 +813,7 @@
    "name": "Indonesia",
    "y2026": {
     "grade": "D",
-    "gradeWhy": "Indonesia's national model, Sahabat-AI, is built on Meta's Llama and Nvidia's Nemotron, on modest local GPU clouds.",
+    "gradeWhy": "No home lab on the Intelligence Index. Indonesia's national model, Sahabat-AI, is built on Meta's Llama and Nvidia's Nemotron, on modest local GPU clouds.",
     "labs": [
      {
       "name": "Indosat Ooredoo Hutchison and GoTo (Sahabat-AI)",
@@ -876,7 +861,7 @@
    },
    "y2031": {
     "grade": "D",
-    "gradeWhy": "A government backed 1 GW Indosat and Nvidia AI factory and a Danantara sovereign AI fund are planned, but models stay adapted from foreign open weights.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Aug 7, 2026: Indosat, Ooredoo, Nokia and Nvidia plan a 1 GW AI factory in Batang, Central Java, first ~200 MW phase from H1 2027, full 1 GW within three years",
@@ -911,7 +896,7 @@
    "name": "Israel",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "Israeli labs train their own models (video, world models), but none ranks near the frontier, AI21 quit selling its LLMs, and national compute is a few thousand GPUs.",
+    "gradeWhy": "No home lab on the Intelligence Index. Israeli labs train their own models (video, world models), but none ranks near the frontier, AI21 quit selling its LLMs, and national compute is a few thousand GPUs.",
     "labs": [
      {
       "name": "AI21 Labs",
@@ -955,7 +940,7 @@
    },
    "y2031": {
     "grade": "C",
-    "gradeWhy": "Announced plans add a lot of compute (Nvidia and partners, 200,000+ GPUs by 2030; a 100,000-processor national goal), but no announced home model effort targets the frontier and the Hebrew model builder is not chosen.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Nov 30, 2026: Nvidia with Crusoe, Highrise AI, Nebius and SDS AI to bring 200,000+ GPUs (Blackwell, Rubin) online in Israel in phases through 2030",
@@ -994,7 +979,7 @@
    "name": "Italy",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "Italian firms train their own models (Domyn Large at 260B parameters, EngGPT 2 from scratch, Fastweb MIIA), but none ranks near the global top, and the biggest public AI machine, Leonardo, runs older Ampere GPUs.",
+    "gradeWhy": "No home lab on the Intelligence Index. Italian firms train their own models (Domyn Large at 260B parameters, EngGPT 2 from scratch, Fastweb MIIA), but none ranks near the global top, and the biggest public AI machine, Leonardo, runs older Ampere GPUs.",
     "labs": [
      {
       "name": "Domyn (formerly iGenius)",
@@ -1046,7 +1031,7 @@
    },
    "y2031": {
     "grade": "C",
-    "gradeWhy": "Announced plans (IT4LIA Blackwell machine, an EU gigafactory bid, Domyn's 400B+ EU model) raise capacity but stay well below frontier scale, so Italy stays at C.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "EuroHPC signed a EUR 290M contract (22 April 2026) for the IT4LIA AI Factory supercomputer in Bologna: NVIDIA GB200 Blackwell, over 160 exaflops peak AI inference.",
@@ -1089,7 +1074,7 @@
    "name": "Japan",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "Japan has many home-built models (SoftBank, PFN, NTT, Fujitsu, Rakuten) tuned for Japanese, but none ranks near the global top and national compute sits in the low tens of thousands of GPUs.",
+    "gradeWhy": "No home lab on the Intelligence Index. Japan has many home-built models (SoftBank, PFN, NTT, Fujitsu, Rakuten) tuned for Japanese, but none ranks near the global top and national compute sits in the low tens of thousands of GPUs.",
     "labs": [
      {
       "name": "SB Intuitions (SoftBank)",
@@ -1138,7 +1123,7 @@
    },
    "y2031": {
     "grade": "C",
-    "gradeWhy": "The FRONTia project (27,500 Rubin GPUs from 2028, up to 1 trillion yen to FY2030) and Rapidus 2nm (2027) add real sovereign compute and chips, but the announced model goal is physical AI, not a model at the global top.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "METI's FRONTia project (launched 16 Jul 2026): 387.3B yen first-year subsidy to Noetra for a domestic multimodal foundation model on 27,500 NVIDIA Rubin GPUs; construction Apr 2027, operations Jun 2028",
@@ -1177,7 +1162,7 @@
    "name": "Malaysia",
    "y2026": {
     "grade": "D",
-    "gradeWhy": "Malaysia's ILMU models are built on Nvidia Nemotron and Z.ai GLM bases, on a domestic Nvidia GB200 cloud.",
+    "gradeWhy": "No home lab on the Intelligence Index. Malaysia's ILMU models are built on Nvidia Nemotron and Z.ai GLM bases, on a domestic Nvidia GB200 cloud.",
     "labs": [
      {
       "name": "YTL AI Labs",
@@ -1220,7 +1205,7 @@
    },
    "y2031": {
     "grade": "D",
-    "gradeWhy": "Plans add an RM2 billion sovereign AI cloud and large foreign-built Nvidia campuses in Johor, but no plan for a Malaysian near-frontier model.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Budget 2026 (Oct 2025): RM2 billion sovereign AI cloud, reaffirmed by PM Anwar on April 28, 2026",
@@ -1259,7 +1244,7 @@
    "name": "Netherlands",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "The Netherlands trains its own Dutch model (GPT-NL), but it is a small public project far below frontier, and domestic AI compute is modest.",
+    "gradeWhy": "No home lab on the Intelligence Index. The Netherlands trains its own Dutch model (GPT-NL), but it is a small public project far below frontier, and domestic AI compute is modest.",
     "labs": [
      {
       "name": "GPT-NL (TNO, SURF, NFI)",
@@ -1302,7 +1287,7 @@
    },
    "y2031": {
     "grade": "C",
-    "gradeWhy": "The only announced compute is the small Groningen AI factory and the government refuses to co-fund an AI gigafactory, so nothing moves the grade.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Cabinet backs a 200 million euro AI factory in Groningen (70M national, 60M regional, 70M EU), announced 27 June 2025.",
@@ -1345,7 +1330,7 @@
    "name": "Norway",
    "y2026": {
     "grade": "D",
-    "gradeWhy": "Norway's models (NorwAI, Borealis) are small or built on Mixtral and Mistral bases, on a few hundred national GPUs; the Narvik campus serves Microsoft.",
+    "gradeWhy": "No home lab on the Intelligence Index. Norway's models (NorwAI, Borealis) are small or built on Mixtral and Mistral bases, on a few hundred national GPUs; the Narvik campus serves Microsoft.",
     "labs": [
      {
       "name": "NorwAI (NTNU)",
@@ -1392,7 +1377,7 @@
    },
    "y2031": {
     "grade": "D",
-    "gradeWhy": "Big announced compute in Narvik serves Microsoft and OpenAI, not a Norwegian lab, and national plans fund only modest supercomputing and language models.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Stargate Norway announced 31 Jul 2025: 230 MW in Narvik, 100,000 Nvidia GPUs targeted by end 2026, Nscale/Aker JV, OpenAI as offtaker.",
@@ -1435,7 +1420,7 @@
    "name": "Poland",
    "y2026": {
     "grade": "D",
-    "gradeWhy": "Poland's Polish models (PLLuM, Bielik) are mostly adapted from foreign bases such as Mistral and trail Western models on Polish tasks.",
+    "gradeWhy": "No home lab on the Intelligence Index. Poland's Polish models (PLLuM, Bielik) are mostly adapted from foreign bases such as Mistral and trail Western models on Polish tasks.",
     "labs": [
      {
       "name": "PLLuM (HIVE consortium, Ministry of Digital Affairs)",
@@ -1479,7 +1464,7 @@
    },
    "y2031": {
     "grade": "D",
-    "gradeWhy": "The announced EU gigafactory bid (25,000 accelerators rising to 75,000, operations from 2028) is a big step but below frontier scale, and no frontier model is planned.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Poland bids for a medium-scale EU AI gigafactory: at least 25,000 AI accelerators at first, later at least 75,000; over PLN 10 billion investment; operations planned for 2028 (July 2026).",
@@ -1514,7 +1499,7 @@
    "name": "Qatar",
    "y2026": {
     "grade": "D",
-    "gradeWhy": "Qatar's Fanar 2 is Google's Gemma 3 trained further on Arabic, on small compute.",
+    "gradeWhy": "No home lab on the Intelligence Index. Qatar's Fanar 2 is Google's Gemma 3 trained further on Arabic, on small compute.",
     "labs": [
      {
       "name": "QCRI (HBKU)",
@@ -1557,7 +1542,7 @@
    },
    "y2031": {
     "grade": "D",
-    "gradeWhy": "Big infrastructure money (a $20B Qai-Brookfield venture, up to 300,000 US chips through 2028) lifts compute, but no announced model plan nears the frontier.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Dec 9, 2025: Brookfield and QIA's Qai form a $20B venture for AI infrastructure in Qatar and select markets, incl. an Integrated Compute center",
@@ -1592,7 +1577,7 @@
    "name": "Russia",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "Sber and Yandex train large models from scratch (GigaChat 4 at 708B open weights), but independent tests put Russian models far behind the leaders and sanctions starve them of GPUs.",
+    "gradeWhy": "No home lab on the Intelligence Index. Sber and Yandex train large models from scratch (GigaChat 4 at 708B open weights), but independent tests put Russian models far behind the leaders and sanctions starve them of GPUs.",
     "labs": [
      {
       "name": "Sber (GigaChat)",
@@ -1636,7 +1621,7 @@
    },
    "y2031": {
     "grade": "C",
-    "gradeWhy": "Plans focus on data centres at nuclear plants and PPP funding, but no announced fix for the GPU embargo, so Russia stays at C.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Putin proposed public-private partnerships to speed AI data centre construction and link them to power plants, calling nuclear Russia's greatest edge (26 November 2026).",
@@ -1675,7 +1660,7 @@
    "name": "Saudi Arabia",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "HUMAIN ships Arabic models (ALLaM, and humain-m3 built for it by China's MiniMax), clearly below frontier, with compute still in the low hundreds of MW range.",
+    "gradeWhy": "No home lab on the Intelligence Index. HUMAIN ships Arabic models (ALLaM, and humain-m3 built for it by China's MiniMax), clearly below frontier, with compute still in the low hundreds of MW range.",
     "labs": [
      {
       "name": "HUMAIN (PIF)",
@@ -1718,7 +1703,7 @@
    },
    "y2031": {
     "grade": "C",
-    "gradeWhy": "HUMAIN targets 3 GW by 2030 and an xAI 500 MW site, but its flagship model comes from a foreign lab and no plan puts a Saudi model near the top.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "HUMAIN targets about 3 GW of data centre capacity by 2030 and over 6 GW by 2034 (Oct 2026)",
@@ -1753,7 +1738,7 @@
    "name": "Singapore",
    "y2026": {
     "grade": "D",
-    "gradeWhy": "Singapore's national models (SEA-LION, MERaLiON) are built on foreign open models such as Qwen, Gemma and Nemotron, and national compute is small.",
+    "gradeWhy": "No home lab on the Intelligence Index. Singapore's national models (SEA-LION, MERaLiON) are built on foreign open models such as Qwen, Gemma and Nemotron, and national compute is small.",
     "labs": [
      {
       "name": "AI Singapore (SEA-LION)",
@@ -1788,7 +1773,7 @@
    },
    "y2031": {
     "grade": "D",
-    "gradeWhy": "Announced plans (National AI Council and AI Missions in Budget 2026, a few hundred extra data centre megawatts) focus on adoption, not frontier model training.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Budget 2026 (12 Feb 2026) created a National AI Council chaired by PM Wong and National AI Missions in manufacturing, connectivity, finance and healthcare; no compute dollar figure given",
@@ -1826,8 +1811,8 @@
    "iso2": "KR",
    "name": "South Korea",
    "y2026": {
-    "grade": "B",
-    "gradeWhy": "Korean labs ship the highest-scoring models outside the US and China (Motif 3 at 47 on Artificial Analysis) and the state has secured about 35,000 B200-class GPUs, but no Korean model is best in the world.",
+    "grade": "C",
+    "gradeWhy": "Best home lab Upstage scores 24 vs 65 for the world's best on the Artificial Analysis Intelligence Index v5.",
     "labs": [
      {
       "name": "Motif Technologies, Upstage, SK Telecom, LG AI Research",
@@ -1879,8 +1864,8 @@
     }
    },
    "y2031": {
-    "grade": "B",
-    "gradeWhy": "Announced plans (260,000 Nvidia GPUs over the decade, 50,000 state GPUs by 2028, two national frontier models) keep Korea near the frontier, but none commits to a 100k-GPU training cluster or a best-in-world model.",
+    "grade": "C",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Nvidia reaffirmed on 13 Nov 2026 its plan to supply over 260,000 GPUs to Korea; the government has secured about 21,000 of ~35,000 direct GPUs, the rest due early 2027, plus 15,000 via the National AI Computing Center",
@@ -1919,7 +1904,7 @@
    "name": "Spain",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "Spain trains its own public models (ALIA-40B, Salamandra) on MareNostrum 5, but ALIA is missing from major leaderboards and scored like a 2023 open model.",
+    "gradeWhy": "No home lab on the Intelligence Index. Spain trains its own public models (ALIA-40B, Salamandra) on MareNostrum 5, but ALIA is missing from major leaderboards and scored like a 2023 open model.",
     "labs": [
      {
       "name": "Barcelona Supercomputing Center (ALIA)",
@@ -1958,7 +1943,7 @@
    },
    "y2031": {
     "grade": "C",
-    "gradeWhy": "The announced gigafactory bid (up to EUR 5 billion) and the MareNostrum 5 AI upgrade add compute, but no plan names a frontier model, so Spain stays at C.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Spain's AI gigafactory bid (Mora la Nova and San Fernando de Henares; SETT, Telefonica, ACS, Santander, Multiverse) has EUR 720M public funds and aims to mobilise up to EUR 5 billion (1 July 2026).",
@@ -1993,7 +1978,7 @@
    "name": "Sweden",
    "y2026": {
     "grade": "D",
-    "gradeWhy": "Sweden's new national model builds on existing models, trained on the Berzelius supercomputer, and industry compute is about 1,000 GPUs.",
+    "gradeWhy": "No home lab on the Intelligence Index. Sweden's new national model builds on existing models, trained on the Berzelius supercomputer, and industry compute is about 1,000 GPUs.",
     "labs": [
      {
       "name": "WASP / WARA AI-TRICS (8 Swedish universities)",
@@ -2045,7 +2030,7 @@
    },
    "y2031": {
     "grade": "D",
-    "gradeWhy": "Announced plans (Brookfield's SEK 95bn campus, Sferical, a gigafactory bid with an unnamed Swedish site) add capacity but no home lab with a frontier roadmap.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Brookfield announced up to SEK 95 billion for Swedish AI infrastructure (4 June 2025).",
@@ -2084,7 +2069,7 @@
    "name": "Switzerland",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "ETH, EPFL and CSCS train a fully open national model (Apertus) on a large domestic GPU machine, but the model sits at Llama 3.1 70B level, well below frontier.",
+    "gradeWhy": "No home lab on the Intelligence Index. ETH, EPFL and CSCS train a fully open national model (Apertus) on a large domestic GPU machine, but the model sits at Llama 3.1 70B level, well below frontier.",
     "labs": [
      {
       "name": "Swiss AI Initiative (ETH Zurich, EPFL, CSCS)",
@@ -2123,7 +2108,7 @@
    },
    "y2031": {
     "grade": "C",
-    "gradeWhy": "Only a roadmap of regular Apertus updates and AI services on Alps is public; no new frontier-scale compute or frontier lab is announced.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Swiss AI team plans regular Apertus updates with growing capabilities over the coming years; CSCS launches an Apertus inference API (July 2026).",
@@ -2162,7 +2147,7 @@
    "name": "Taiwan",
    "y2026": {
     "grade": "D",
-    "gradeWhy": "Taiwan makes nearly all frontier AI chips (TSMC), but its national model TAIDE adapts Google's Gemma 3 and FoxBrain is small, on about 10,000 home GPUs.",
+    "gradeWhy": "No home lab on the Intelligence Index. Taiwan makes nearly all frontier AI chips (TSMC), but its national model TAIDE adapts Google's Gemma 3 and FoxBrain is small, on about 10,000 home GPUs.",
     "labs": [
      {
       "name": "TAIDE (NSTC national project)",
@@ -2205,7 +2190,7 @@
    },
    "y2031": {
     "grade": "D",
-    "gradeWhy": "Announced plans (2 GW of compute over ten years, NT$40B+ a year for AI projects) grow domestic compute, but no announced lab or roadmap targets a near-frontier model.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "President Lai announced on 11 Dec 2026 a plan for at least 2 GW of advanced computing over about a decade, attracting US$100B public-private investment, plus sovereign AI models",
@@ -2244,7 +2229,7 @@
    "name": "Turkey",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "Turkey has small home-trained Turkish models (BILGE 1B and 9B from scratch, Kumru 7.4B, HAVELSAN 9B), far below frontier, with modest public compute.",
+    "gradeWhy": "No home lab on the Intelligence Index. Turkey has small home-trained Turkish models (BILGE 1B and 9B from scratch, Kumru 7.4B, HAVELSAN 9B), far below frontier, with modest public compute.",
     "labs": [
      {
       "name": "Turkish government (BILGE)",
@@ -2288,7 +2273,7 @@
    },
    "y2031": {
     "grade": "C",
-    "gradeWhy": "The 2026 to 2030 AI Action Plan targets 1 GW of data centres and USD 10 billion of AI infrastructure, but sets no frontier model or GPU target.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "AI Vision and Action Plan 2026 to 2030 (June 2026): at least 1 GW data centre capacity by 2030, at least USD 10 billion mostly private AI infrastructure investment, Turkish LLM work by TUBITAK, T3 with Baykar, and HAVELSAN's 9B model.",
@@ -2323,7 +2308,7 @@
    "name": "United Arab Emirates",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "The UAE hosts frontier-scale compute (about 253k H100-equivalents at Stargate UAE), but its home labs (MBZUAI, TII) ship open models clearly below the top of leaderboards.",
+    "gradeWhy": "Best home lab MBZUAI scores 18 vs 65 for the world's best on the Artificial Analysis Intelligence Index v5.",
     "labs": [
      {
       "name": "MBZUAI Institute of Foundation Models",
@@ -2372,7 +2357,7 @@
    },
    "y2031": {
     "grade": "C",
-    "gradeWhy": "Compute plans are frontier-class (5 GW campus, 1 GW Stargate by about 2028), but no announced model roadmap puts a UAE lab at or near the top, so the grade holds.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "UAE-US AI Campus: 5 GW target, over $30B, Stargate UAE 1 GW cluster on a three-year timeline (status Dec 8, 2026)",
@@ -2411,7 +2396,7 @@
    "name": "United Kingdom",
    "y2026": {
     "grade": "C",
-    "gradeWhy": "UK-controlled labs (Cosine, Locai) are building sovereign models well below the frontier on modest public compute (Isambard-AI); Google DeepMind works from London but is a US-owned lab training on Google infrastructure.",
+    "gradeWhy": "No home lab on the Intelligence Index. UK-controlled labs (Cosine, Locai) are building sovereign models well below the frontier on modest public compute (Isambard-AI); Google DeepMind works from London but is a US-owned lab training on Google infrastructure.",
     "labs": [
      {
       "name": "Cosine",
@@ -2460,7 +2445,7 @@
    },
    "y2031": {
     "grade": "C",
-    "gradeWhy": "Announced plans (AIRR 20x by 2030, Stargate UK, Nscale's GB300 campus) add tens of thousands of GPUs, mostly run by or for US firms, and no UK-owned lab has an announced path to the frontier.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "Government aims to expand AI Research Resource capacity at least 20x by 2030, with an extra £1bn (announced Jan 2025)",
@@ -2491,7 +2476,7 @@
    "name": "United States",
    "y2026": {
     "grade": "A",
-    "gradeWhy": "US labs (Anthropic, OpenAI, Google) hold the top spots on the Artificial Analysis Intelligence Index, and the US hosts several clusters of 1 million H100-equivalents.",
+    "gradeWhy": "Best home lab Anthropic scores 65 vs 65 for the world's best on the Artificial Analysis Intelligence Index v5.",
     "labs": [
      {
       "name": "Anthropic",
@@ -2644,7 +2629,7 @@
    },
    "y2031": {
     "grade": "A",
-    "gradeWhy": "Announced builds such as OpenAI's Stargate (near 7 GW of planned sites, toward a 10 GW, $500B goal) keep the US at the frontier.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "OpenAI, Oracle and SoftBank named five new Stargate sites, bringing planned capacity to nearly 7 GW and over $400B, toward a $500B, 10 GW goal (announced Sep 23 2025)",
@@ -2675,7 +2660,7 @@
    "name": "Vietnam",
    "y2026": {
     "grade": "D",
-    "gradeWhy": "Viettel and FPT build Vietnamese models on Nvidia Nemotron, on a few thousand domestic GPUs.",
+    "gradeWhy": "No home lab on the Intelligence Index. Viettel and FPT build Vietnamese models on Nvidia Nemotron, on a few thousand domestic GPUs.",
     "labs": [
      {
       "name": "Viettel AI",
@@ -2714,7 +2699,7 @@
    },
    "y2031": {
     "grade": "D",
-    "gradeWhy": "The AI law, a national HPC centre and Viettel's 350MW of AI data centres by 2030 grow sovereign capacity, but nothing announced reaches near-frontier scale.",
+    "gradeWhy": "Today's grade: the rule measures today and never forecasts.",
     "plans": [
      {
       "fact": "AI law passed Dec 2025, in force March 1, 2026, authorises state investment in a national AI computing centre",

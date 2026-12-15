@@ -441,8 +441,8 @@
     "y2026": "A",
     "y2031": "A"
    },
-   "gradeWhy": "US labs hold the top spots on the Artificial Analysis Intelligence Index.",
-   "gradeUrl": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5",
+   "gradeWhy": "Best member United States: grade A. Best home lab Anthropic scores 65 vs 65 for the world's best on the Artificial Analysis Intelligence Index v5.",
+   "gradeUrl": "https://artificialanalysis.ai/leaderboards/models",
    "hasLabs": true,
    "index": "sp500",
    "membersText": "The United States and the places it controls. The owner sees no allies in this world: only the USA and its vassals, such as Venezuela. Guam, the US Virgin Islands, American Samoa and the Northern Marianas have no UN output figures, so they are on the map but not in the GDP sums.",
@@ -554,11 +554,11 @@
     "446"
    ],
    "grade": {
-    "y2026": "A",
-    "y2031": "A"
+    "y2026": "C",
+    "y2031": "C"
    },
-   "gradeWhy": "Stanford's AI Index puts the best Chinese model 2.7% behind the best US model.",
-   "gradeUrl": "https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report",
+   "gradeWhy": "Best member China: grade C. Best home lab Moonshot AI scores 47 vs 65 for the world's best on the Artificial Analysis Intelligence Index v5.",
+   "gradeUrl": "https://artificialanalysis.ai/leaderboards/models",
    "hasLabs": true,
    "index": "csi300",
    "membersText": "Mainland China, Hong Kong and Macao.",
@@ -623,8 +623,8 @@
     "y2026": "C",
     "y2031": "C"
    },
-   "gradeWhy": "Sber and Yandex train their own models from scratch, far behind the leaders, and sanctions starve them of chips.",
-   "gradeUrl": "https://officechai.com/ai/russias-sber-releases-gigachat-4-matches-deepseek-v4-flash-glm-5-3-on-some-benchmarks/",
+   "gradeWhy": "Best member Russia: grade C. No home lab on the Intelligence Index. Sber and Yandex train large models from scratch (GigaChat 4 at 708B open weights), but independent tests put Russian models far behind the leaders and sanctions starve them of GPUs.",
+   "gradeUrl": "https://artificialanalysis.ai/leaderboards/models",
    "hasLabs": true,
    "index": "imoex",
    "membersText": "The Russian Federation.",
@@ -681,8 +681,8 @@
     "y2026": "D",
     "y2031": "D"
    },
-   "gradeWhy": "North Korea has an AI research institute and applied AI work, but sanctions limit its chips and no frontier lab or large home model is reported.",
-   "gradeUrl": "https://english.aawsat.com/technology/4809001-north-koreas-ai-development-raises-sanctions-concerns-report-says",
+   "gradeWhy": "No member country has a home lab or a model of its own on record: D.",
+   "gradeUrl": "https://artificialanalysis.ai/leaderboards/models",
    "hasLabs": false,
    "index": null,
    "membersText": "North Korea. No stock market.",
@@ -735,11 +735,11 @@
    "mapIds": [],
    "isRest": true,
    "grade": {
-    "y2026": "B",
-    "y2031": "B"
+    "y2026": "C",
+    "y2031": "C"
    },
-   "gradeWhy": "Its best member, South Korea, ships the highest-scoring models outside the US and China.",
-   "gradeUrl": "https://en.edaily.co.kr/news/eda202608265488/",
+   "gradeWhy": "Best member France: grade C. Best home lab Mistral AI scores 26 vs 65 for the world's best on the Artificial Analysis Intelligence Index v5.",
+   "gradeUrl": "https://artificialanalysis.ai/leaderboards/models",
    "hasLabs": true,
    "index": "row",
    "membersText": "Every other country, as one bloc: Europe, Japan, South Korea, Taiwan, India, the Gulf, Africa, Latin America and the rest. GDP = the world minus the four other blocs (UN).",
