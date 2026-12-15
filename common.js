@@ -10,6 +10,7 @@
   // Every report, in reading order. layer: script that registers its map layer.
   const REPORTS = [
     { id: "intelligence", view: "intelligence", href: "intelligence.html", title: "Intelligence of Frontier AI Labs", theme: "Every lab and country ranked by its best intelligence score.", status: "live", color: "#ffd36b" },
+    { id: "labs-count", view: "labs", href: "labs-count.html", title: "Number of Frontier AI Labs", theme: "How many frontier AI labs each country has, and which ones.", status: "live", color: "#c9a0ff" },
   ];
 
   const ICON = {
