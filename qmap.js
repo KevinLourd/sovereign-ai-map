@@ -27,11 +27,12 @@
       <section class="qm-stage" aria-label="World map">
         <div class="qm-views" role="tablist" aria-label="What the map shows">${VIEWS.map((v) => `<button type="button" role="tab" data-view="${v.id}">${v.name}</button>`).join("")}</div>
         <header class="qm-mast">
-          <h1>Which countries have a frontier AI lab, and how advanced is it?</h1>
+          <h1>Map of Frontier AI Labs</h1>
         </header>
         <div class="qm-box"><svg class="qm-map" role="img" aria-label="World map coloured by the grade of each country's best AI lab"></svg>
         <div class="qm-ctl"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><button type="button" data-z="reset" aria-label="Reset map">&#8634;</button></div></div>
-        <ol class="qm-legend" aria-label="Grades"></ol>
+        <ol class="qm-legend" aria-label="Legend"></ol>
+        <details class="qm-method"></details>
         <div class="qm-tip" hidden></div>
       </section>
       <aside class="qm-card" hidden aria-live="polite">
@@ -61,10 +62,10 @@
     const features = topojson.feature(world, world.objects.countries).features.filter((f) => f.properties.name !== "Antarctica");
     features.forEach((f) => { f.iso2 = NUM_TO_ISO2[f.id] || null; });
     const isMobile = W < 760;
-    // Desktop: the land starts right of the H1 (measured after fonts load), so the question never touches the map.
+    // Desktop: the land starts below the H1 (measured after fonts load), so the question never touches the map.
     const mr = $(".qm-mast h1").getBoundingClientRect(), nr = node.getBoundingClientRect();
-    const x0 = Math.max(W * 0.2, (mr.right - nr.left) * W / nr.width + 24);
-    const projection = d3.geoNaturalEarth1().fitExtent(isMobile ? [[4, 4], [W - 4, H - 4]] : [[x0, 150], [W - 20, H - 16]], { type: "FeatureCollection", features });
+    const y0 = Math.max(150, (mr.bottom - nr.top) * H / nr.height + 16);
+    const projection = d3.geoNaturalEarth1().fitExtent(isMobile ? [[4, 4], [W - 4, H - 4]] : [[W * 0.2, y0], [W - 20, H - 16]], { type: "FeatureCollection", features });
     const path = d3.geoPath(projection);
     const g = svg.append("g");
     g.append("path").datum(d3.geoGraticule10()).attr("class", "qm-grat").attr("d", path);
@@ -152,22 +153,29 @@
         new Set(features.map((f) => f.iso2 || "n" + f.id)).forEach((i) => { const k = cls(i, by); count[k] = (count[k] || 0) + 1; });
         h = [...GRADES, "u", "none"].filter((k) => GRADES.includes(k) || count[k]).map((k) =>
           `<li>${chip(k)}<span>${esc(labels[k])}</span><span class="n">${count[k] || 0}</span></li>`).join("") +
-          `<li class="qm-sc"><span class="qm-numkey">65</span><span>Number = intelligence score of the country's best lab (${link(d.index.url, d.index.name)})</span><span></span></li>`;
+          `<li class="qm-sc"><span class="qm-numkey">65</span><span>Best intelligence score</span><span></span></li>`;
       } else {
         const vals = isos.map((i) => VAL[view](i)).filter((x) => x != null), max = Math.max(...vals);
         const lo = view === "labs" ? "1" : "0%", hi = TXT[view](max);
-        const n = { labs: d.labs.length, share: M.share.labsWith, valuation: M.valuation.labsWith }[view];
-        const line = {
-          labs: `Number = frontier AI labs in the country. ${d.labs.length} labs in ${vals.length} countries.`,
-          share: `Number = the country's share of ${esc(M.share.name)} (${link(M.share.url, M.share.source)}), labs' shares added up. Covers the ${n} of ${d.labs.length} labs with a figure, measured on the most-used models (${Math.round(M.share.coverageOfSpend * 100)}% of all spend).`,
-          valuation: `Number = the country's share of the total valuation of independent labs (${money(valTotal)}): market cap if listed, last priced round if private. ${n} of ${d.labs.length} labs valued. Labs inside bigger companies (Google DeepMind, Meta, Alibaba...) are not valued alone and not counted.`,
-        }[view];
+        const line = { labs: "Frontier AI labs", share: "Share of market", valuation: "Share of total valuation" }[view];
         h = `<li class="qm-grad"><span class="qm-gbar" style="background:linear-gradient(90deg, ${SEQ(0.15)}, ${SEQ(1)})"></span><span class="qm-gl2"><span>${lo}</span><span>${hi}</span></span></li>` +
           (view === "labs" ? "" : `<li>${chip("u")}<span>Has labs, no figure</span><span class="n">${isos.filter((i) => labsOf[i] && VAL[view](i) == null).length}</span></li>`) +
           `<li>${chip("none")}<span>No frontier AI lab</span><span class="n"></span></li>` +
           `<li class="qm-sc"><span class="qm-numkey">${view === "labs" ? "24" : "%"}</span><span>${line}</span><span></span></li>`;
       }
       $(".qm-legend").innerHTML = h;
+      method();
+    }
+    // Method, per view: a small collapsed note under the map, for the few who want it.
+    function method() {
+      const n = { intelligence: d.labs.filter((l) => l.score != null).length, labs: d.labs.length, share: M.share.labsWith, valuation: M.valuation.labsWith }[view];
+      const txt = {
+        intelligence: `Score: ${link(d.index.url, d.index.name)}, best in the world ${d.top.score} (${esc(d.top.model)}). Grade: A within 5% of the best, B within 20%, C own model further back, D built on another lab's model. A country shows its best lab. ${n} of ${d.labs.length} labs scored. Checked ${esc(d.asOf)}.`,
+        labs: `${d.labs.length} labs that train their own frontier models, in ${isos.filter((i) => labsOf[i]).length} countries. Every lab and its source is in the report below.`,
+        share: `Share of ${esc(M.share.name)} (${link(M.share.url, M.share.source)}), summed over each country's labs. Measured on the most-used models, ${Math.round(M.share.coverageOfSpend * 100)}% of all spend. ${n} of ${d.labs.length} labs have a figure.`,
+        valuation: `Share of the total valuation of independent labs, ${money(valTotal)}. Market cap if listed, last priced round if private. Labs inside bigger companies (Google DeepMind, Meta, Alibaba...) are not valued alone and not counted. ${n} of ${d.labs.length} labs valued.`,
+      }[view];
+      $(".qm-method").innerHTML = `<summary>Method</summary><p>${txt}</p>`;
     }
     function setView(v, push) {
       view = VIEWS.some((x) => x.id === v) ? v : "intelligence";
@@ -269,14 +277,13 @@
         const nLabs = fig(ls.length, ls.length === 1 ? "frontier AI lab" : "frontier AI labs", "", view === "intelligence" || view === "labs" ? "lead" : "");
         const bestSc = VAL.intelligence(iso), grade = GRADES.includes(k) ? fig(chip(k), "grade of its best lab", esc(labels[k])) : fig(chip("u"), "no lab ranked yet");
         const sh = VAL.share(iso), va = VAL.valuation(iso);
-        const first = view === "share" ? fig(sh != null ? pctTxt(sh) : "None", "of the market", sh != null ? esc(M.share.name) : "no lab with a figure", "lead")
-          : view === "valuation" ? fig(va != null ? pctTxt(va) : "None", "of all lab valuation", va != null ? money(sum(ls, usd)) + " in total" : "no lab valued alone", "lead") : "";
+        const first = view === "share" ? fig(sh != null ? pctTxt(sh) : "None", "share of market", sh != null ? "" : "no lab with a figure", "lead")
+          : view === "valuation" ? fig(va != null ? pctTxt(va) : "None", "share of total valuation", va != null ? money(sum(ls, usd)) : "no lab valued alone", "lead") : "";
         h += `<div class="qm-figs">` + first + nLabs + (bestSc != null ? fig(bestSc, "best intelligence score") : "") + grade + `</div>`;
         h += `<div class="qm-lh"><span>Lab</span><span>${COLHEAD[view]}</span></div>`;
         h += `<ul class="qm-labs">${ls.map((l) => `<li class="qm-lab" tabindex="0" role="button" data-i="${labsOf[iso].indexOf(l)}" aria-label="${esc(l.lab)}: open its sheet">${logo(l, 40)}<div class="qm-ln"><b>${esc(l.lab)}</b><small>${esc(l.model || "")}</small></div>
           <div class="qm-ls">${CELL[view](l)}<span class="qm-chev" aria-hidden="true">&rsaquo;</span></div>
           ${l.url ? `<a class="qm-src" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(host(l.url))}</a>` : ""}</li>`).join("")}</ul>`;
-        h += `<p class="qm-note">${view === "share" ? `Market share: ${link(M.share.url, M.share.source)}, ${esc(M.share.name)}.` : view === "valuation" ? `Valuation: market cap if listed, last priced round if private. Labs inside bigger companies are not valued alone.` : `Intelligence score: ${link(d.index.url, d.index.name)}, best in the world ${d.top.score}. Checked ${esc(d.asOf)}.`}</p>`;
       }
       body.innerHTML = h; fixLogos();
       if (fromLab) { body.scrollTop = cur.scroll; slide(-24); }
