@@ -9,7 +9,7 @@
 
   SC.chrome("labs");
   SC.json("data/labs.json")
-    .then((d) => { build(d); map(); })
+    .then((d) => { build(d); })
     .catch((e) => { root.textContent = "The report failed to load (" + e.message + "). Reload."; throw e; });
 
   // ---------- Pieces
@@ -31,21 +31,9 @@
     const top = d.top;
 
     let h = `
-    <div id="lglobe" class="lr-globe"></div>
-    <section class="lr-hero">
-      <p class="kicker">Report 1</p>
-      <h1 class="reveal">Frontier AI labs</h1>
-      <p class="lr-sub reveal">Who trains the smartest AI, country by country.</p>
-      <div class="stats">
-        <div class="stat reveal"><b data-count="${d.labs.length}">${d.labs.length}</b><span>labs</span></div>
-        <div class="stat reveal"><b data-count="${byCountry.length}">${byCountry.length}</b><span>countries</span></div>
-        <div class="stat reveal"><b data-count="${top.score}">${fmt(top.score)}</b><span>best score</span></div>
-      </div>
-      <ol class="scale">
-        ${["A", "B", "C", "D"].map((g) => `<li class="reveal">${chip(g)}<span>${esc(d.rule[g])}</span></li>`).join("")}
-      </ol>
-      <p class="rule-src">Score: <a href="${esc(d.index.url)}" target="_blank" rel="noopener">${esc(d.index.name)}</a>. Best: ${esc(top.model)}, ${fmt(top.score)}.</p>
-      <div class="cue" aria-hidden="true"><span></span></div>
+    <section class="lr-intro">
+      <h2 class="sec reveal">Every lab, ranked</h2>
+      <p class="sec-sub reveal">${d.labs.length} labs in ${byCountry.length} countries. Score: <a href="${esc(d.index.url)}" target="_blank" rel="noopener">${esc(d.index.name)}</a>. Best: ${esc(top.model)}, ${fmt(top.score)}.</p>
     </section>
 
     <section class="lr-race">
@@ -111,20 +99,6 @@
     animate();
   }
 
-  // ---------- Map: the report's own globe, one bubble per country; a tap jumps to that country.
-  function map() {
-    const g = Globe.create(document.getElementById("lglobe"), {
-      label: "World map of frontier AI labs by country",
-    });
-    SC.layers(["labs"]).then((ls) => {
-      g.setLayers(ls);
-      const lg = document.createElement("ul");
-      lg.className = "legend";
-      lg.innerHTML = ls[0].legend.map((x) => `<li><i style="background:${x.color}"></i>${esc(x.text)}</li>`).join("") + "<li>Tap a country for its labs</li>";
-      document.getElementById("lglobe").after(lg);
-    });
-  }
-
   // ---------- Motion
   function countUp(el, delay) {
     const to = parseFloat(el.dataset.count), dec = to % 1 ? 1 : 0;
@@ -153,14 +127,8 @@
     const hide = (els) => els.forEach((el) => { el.style.opacity = "0"; });
     const show = (el) => { el.style.opacity = ""; };
 
-    // Hero: staggered entrance on load.
-    const hero = [...document.querySelectorAll(".lr-hero .reveal")];
-    hide(hero);
-    hero.forEach((el, i) => { show(el); enter(el, 80 + i * 60); });
-    document.querySelectorAll(".lr-hero [data-count]").forEach((el, i) => countUp(el, 300 + i * 120));
-
     // Section titles and loose reveals.
-    const rev = [...document.querySelectorAll(".reveal")].filter((el) => !el.closest(".lr-hero"));
+    const rev = [...document.querySelectorAll(".reveal")];
     hide(rev);
     onView(rev, (el) => { show(el); enter(el, 0); el.querySelectorAll("[data-count]").forEach((c) => countUp(c, 120)); });
 

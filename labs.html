@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Frontier AI labs: Sovereign AI map (draft)</title>
+<title>Which countries have a frontier AI lab? (draft)</title>
 <meta name="description" content="Every lab that trains its own top AI model, country by country, ranked A to D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,9 +12,11 @@
 <link rel="preconnect" href="https://img.logo.dev">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="labs.css">
+<link rel="stylesheet" href="qmap.css">
 </head>
-<body class="sub labs">
+<body class="sub labs qpage">
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+<div id="qmap"></div>
 <main id="report" class="lr" aria-busy="true"></main>
 <footer class="foot">
   <p>Made by Kevin Lourd. <a href="https://logo.dev" target="_blank" rel="noopener">Logos provided by Logo.dev</a></p>
@@ -23,7 +25,8 @@
 <script src="vendor/topojson-client.min.js"></script>
 <script src="config.js"></script>
 <script src="common.js"></script>
-<script src="globe.js"></script>
+<script src="qmap.js"></script>
 <script src="labs.js"></script>
+<script>QMap.mount(document.getElementById("qmap"));</script>
 </body>
 </html>
