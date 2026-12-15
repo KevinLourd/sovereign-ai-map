@@ -339,6 +339,9 @@
       if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showLab(+row.dataset.i); }
     });
     function closeCard() { card.hidden = true; selected = null; cur = null; paintSel(); }
+    if (opts.view && d.reports && d.reports[opts.view] && window.SC) {
+      const e = document.createElement("p"); e.className = "qm-edition"; e.textContent = SC.month(d.reports[opts.view].asOf); $(".qm-mast").appendChild(e);
+    }
     setView(opts.view || new URLSearchParams(location.search).get("view"), false);
     const openLab = (iso, name) => { openCard(iso, (by[iso] || {}).name || iso); const i = labsOf[iso].findIndex((l) => l.lab === name); if (i >= 0) showLab(i); };
     root.QM = { openCard, openLab, zoom, svg, setView, VAL, TXT, labsOf, by, d, money, methodHtml: () => $(".qm-method p") ? $(".qm-method p").innerHTML : "" };

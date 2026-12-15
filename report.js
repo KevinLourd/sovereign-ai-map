@@ -57,7 +57,8 @@
           <span class="rp-track">${has && !L.byCountry ? `<span class="rp-fill" style="--w:${(v / lMax).toFixed(4)}"></span>` : ""}</span>
           <b class="rp-val">${has ? (L.byCountry ? "" : esc(L.t(l))) : `<span class="rp-nofig">${esc(noFig(l))}</span>`}${L.chip ? chip(l.grade) : ""}</b><span class="rp-chev" aria-hidden="true">&rsaquo;</span></li>`;
       }).join("") + `</ol></section>`;
-    h += `<details class="rp-method"><summary>Method</summary><p>${QM.methodHtml()}</p></details>`;
+    const asOf = (d.reports && d.reports[view] || {}).asOf;
+    h += `<div class="rp-foot"><details class="rp-method"><summary>Method</summary><p>${QM.methodHtml()}</p></details>${asOf ? `<p class="rp-asof">Data as of ${esc(SC.longDate(asOf))}.</p>` : ""}</div>`;
     main.innerHTML = h;
     main.removeAttribute("aria-busy");
     main.querySelectorAll("img.rp-logo").forEach((img) => img.addEventListener("error", () => {

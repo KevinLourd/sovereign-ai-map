@@ -34,3 +34,6 @@
   .rp-bars[data-list="countries"] .rp-row { grid-template-columns: 22px 26px minmax(0, 1fr) 80px auto; }
   .rp-name { font-size: 15px; }
 }
+.rp-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin-top: 40px; }
+.rp-foot .rp-method { margin-top: 0; }
+.rp-asof { margin: 0; font: 400 12.5px/1.5 var(--data); color: var(--ink-2); }

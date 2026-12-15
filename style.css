@@ -99,3 +99,5 @@ a.rcard:active { transform: scale(0.985); }
 .foot { max-width: 1040px; margin: 0 auto; padding: 24px 20px 40px; color: var(--ink-2); font: 400 14px var(--data); }
 .notfound { max-width: 640px; margin: 18vh auto; padding: 0 20px; text-align: center; }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 1ms !important; } }
+.rcard .rc-ed { font: 500 13px var(--data); color: var(--ink-2); }
+.rcard .rc-ed:empty { display: none; }

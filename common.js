@@ -6,6 +6,10 @@
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "source"; } };
   const src = (u) => u ? ` <a class="src" href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>` : "";
   const pct = (x) => Math.round(x * 100) + "%";
+  // Edition dates, read from Gold (YYYY-MM-DD), formatted in UTC so no time zone shifts the day.
+  const dt = (iso) => new Date(iso + "T00:00:00Z");
+  const month = (iso) => iso ? dt(iso).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }) : "";
+  const longDate = (iso) => iso ? dt(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
 
   // Every report, in reading order. layer: script that registers its map layer.
   const REPORTS = [
@@ -78,5 +82,5 @@
   }
   async function json(path) { const r = await fetch(path); if (!r.ok) throw new Error(path + " " + r.status); return r.json(); }
 
-  window.SC = { esc, host, src, pct, REPORTS, chrome, registerLayer, layers, json };
+  window.SC = { esc, host, src, pct, month, longDate, REPORTS, chrome, registerLayer, layers, json };
 })();

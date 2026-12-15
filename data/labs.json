@@ -1,5 +1,19 @@
 {
  "asOf": "2026-12-15",
+ "reports": {
+  "intelligence": {
+   "asOf": "2026-12-15"
+  },
+  "labs": {
+   "asOf": "2026-12-15"
+  },
+  "share": {
+   "asOf": "2026-12-15"
+  },
+  "valuation": {
+   "asOf": "2026-12-15"
+  }
+ },
  "index": {
   "name": "Artificial Analysis Intelligence Index v5",
   "url": "https://artificialanalysis.ai/leaderboards/models"

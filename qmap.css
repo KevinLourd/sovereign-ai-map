@@ -149,3 +149,4 @@
 .qm-legend .qm-open { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font: 600 14px var(--data); }
 .qm-legend .qm-open a { color: var(--A); }
 @media (max-width: 760px) { .qm-fixed .qm-mast { padding-top: 62px; } }
+.qm-edition { margin: 10px 0 0; font: 500 15px var(--data); color: var(--ink-2); letter-spacing: .02em; }
