@@ -17,14 +17,31 @@
   "D": "Built on another lab's model"
  },
  "metrics": {
+  "intelligence": {
+   "fits": {
+    "epoch": {
+     "n": 15,
+     "lo": 147.33,
+     "hi": 172.35
+    },
+    "lmarena": {
+     "n": 22,
+     "lo": 1343.1,
+     "hi": 1526.5
+    }
+   },
+   "labsWith": 35,
+   "labsAA": 33,
+   "labsMapped": 2
+  },
   "share": {
-   "name": "November 2026 spend on OpenRouter",
-   "source": "OpenRouter, State of AI 2026, chart II.6",
-   "url": "https://openrouter.ai/state-of-ai-2026.json",
-   "asOf": "2026-11-30",
-   "coverageOfSpend": 0.568,
-   "rule": "A lab's market share = its share of all money spent on AI models through OpenRouter in November 2026, summed over its models in OpenRouter's State of AI 2026 (chart II.6). Chart II.6 plots the 41 most-used models, 57% of all OpenRouter spend; shares are taken among those models so they add up to 100%. A country's share = the sum of its labs' shares. Labs with no model in the chart have no figure. Chosen because it is the only 2026 revenue-type share (dollars, not tokens) that covers US and Chinese labs; it measures one marketplace, not the whole market.",
-   "labsWith": 19
+   "name": "annualised revenue",
+   "asOf": "2026-12-15",
+   "labsWith": 12,
+   "totalUsd": 136187468290,
+   "orName": "November 2026 spend on OpenRouter",
+   "orSource": "OpenRouter, State of AI 2026, chart II.6",
+   "orUrl": "https://openrouter.ai/state-of-ai-2026.json"
   },
   "valuation": {
    "rule": "A lab's valuation: a listed lab = its market capitalisation at a stated date; a private lab = the post-money valuation of its last priced round. A lab that is a division of a bigger company (Google DeepMind in Alphabet, Meta, Amazon, NVIDIA, Microsoft, Alibaba, Tencent, Baidu...) has no valuation of its own and is left out of the total: putting the parent's market cap in would count phones, ads and clouds as AI lab value. Public and academic labs have no valuation. A country's share = the sum of its labs' valuations over the total of all valued labs.",
@@ -129,11 +146,114 @@
    "model": "Claude Fable 5.2 (Max)",
    "date": "2026-11-09",
    "score": 65,
+   "scoreBasis": "aa",
    "grade": "A",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "World #1 on AA v5.",
-   "share": 40.63207,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Claude Fable 5.2 (Max)",
+     "raw": 65,
+     "mapped": 65,
+     "date": "2026-11-09",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "Claude Fable 5.2",
+     "raw": 172.35,
+     "mapped": 63.0,
+     "date": "2026-11-09",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Claude Opus 5.5 (High)",
+     "raw": 1507.0,
+     "mapped": 49.6,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": {
+    "usd": 81000000000,
+    "basis": "run-rate",
+    "period": "2026-10-31",
+    "date": "2026-11-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+   },
+   "share": 59.47684,
+   "revenues": [
+    {
+     "usd": 81000000000,
+     "basis": "run-rate",
+     "period": "2026-10-31",
+     "date": "2026-11-19",
+     "scope": "Company-wide Run-Rate Revenue (estimated annualized value of revenue-generating activity), as defined in prospectus",
+     "counted": true,
+     "used": true,
+     "original": "Run-Rate Revenue ~$81B as of 2026-10-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    },
+    {
+     "usd": 67824000000,
+     "basis": "quarter",
+     "period": "2026-Q3",
+     "date": "2026-11-19",
+     "scope": "Total GAAP revenue, three months ended 2026-09-30 (unaudited quarterly table); annualised = x4",
+     "counted": true,
+     "used": false,
+     "original": "$16,956M Q3 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    },
+    {
+     "usd": 46220000000,
+     "basis": "quarter",
+     "period": "2026-Q2",
+     "date": "2026-11-19",
+     "scope": "Total GAAP revenue, three months ended 2026-06-30; annualised = x4",
+     "counted": true,
+     "used": false,
+     "original": "$11,555M Q2 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    },
+    {
+     "usd": 18924000000,
+     "basis": "quarter",
+     "period": "2026-Q1",
+     "date": "2026-11-19",
+     "scope": "Total GAAP revenue, three months ended 2026-03-31; annualised = x4",
+     "counted": true,
+     "used": false,
+     "original": "$4,731M Q1 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    },
+    {
+     "usd": 67200000000,
+     "basis": "quarter",
+     "period": "2026-Q3",
+     "date": "2026-10-15",
+     "scope": "Q3 2026 revenue told to prospective investors (pre-filing); annualised = x4",
+     "counted": true,
+     "used": false,
+     "original": "$16.8B Q3 2026",
+     "url": "https://news.bgov.com/us-law-week/anthropic-revenue-hits-16-8-billion-in-quarter-before-ipo"
+    },
+    {
+     "usd": 65000000000,
+     "basis": "run-rate",
+     "period": "2026-07",
+     "date": "2026-08-18",
+     "scope": "Company-wide revenue run rate",
+     "counted": true,
+     "used": false,
+     "original": "$65B run rate, end of July 2026",
+     "url": "https://news.bgov.com/financial-accounting/anthropic-revenue-run-rate-surpasses-65-billion-ahead-of-ipo"
+    }
+   ],
+   "orShare": 40.63207,
    "valuation": {
     "status": "listed",
     "basis": "market cap",
@@ -152,11 +272,103 @@
    "model": "GPT-6.3 Astra (Max)",
    "date": "2026-12-11",
    "score": 64,
+   "scoreBasis": "aa",
    "grade": "A",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Released 4 days before snapshot.",
-   "share": 7.25991,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "GPT-6.3 Astra (Max)",
+     "raw": 64,
+     "mapped": 64,
+     "date": "2026-12-11",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "GPT-6.2 Astra",
+     "raw": 170.77,
+     "mapped": 60.5,
+     "date": "2026-11-17",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "GPT-5.6 Sol (xHigh)",
+     "raw": 1485.2,
+     "mapped": 44.8,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": {
+    "usd": 50000000000,
+    "basis": "run-rate",
+    "period": "2026-11",
+    "date": "2026-12-04",
+    "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
+   },
+   "share": 36.7141,
+   "revenues": [
+    {
+     "usd": 50000000000,
+     "basis": "run-rate",
+     "period": "2026-11",
+     "date": "2026-12-04",
+     "scope": "Company-wide annualized revenue (WSJ sources)",
+     "counted": true,
+     "used": true,
+     "original": "~$50B annualized, end of November 2026",
+     "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
+    },
+    {
+     "usd": 50000000000,
+     "basis": "run-rate",
+     "period": "2026-10",
+     "date": "2026-10-08",
+     "scope": "Company-wide annualized revenue based on current performance (FT via Bloomberg Gov)",
+     "counted": true,
+     "used": false,
+     "original": "~$50B annualized",
+     "url": "https://news.bgov.com/artificial-intelligence/openais-annualized-revenue-nears-50-billion-ft-says"
+    },
+    {
+     "usd": 70000000000,
+     "basis": "run-rate",
+     "period": "2026-09",
+     "date": "2026-09-29",
+     "scope": "Annualized recurring revenue (Axios source); later reported as a different measure than the ~$50B figure",
+     "counted": true,
+     "used": false,
+     "original": "ARR approaching $70B",
+     "url": "https://www.ksl.com/article/51630023/openai-annualized-recurring-revenue-nears-70-billion-source-says"
+    },
+    {
+     "usd": 26800000000,
+     "basis": "quarter",
+     "period": "2026-Q2",
+     "date": "2026-08-18",
+     "scope": "Company revenue Q2 2026 shared with investors (WSJ); annualised = x4",
+     "counted": true,
+     "used": false,
+     "original": "$6.7B Q2 2026",
+     "url": "https://cryptobriefing.com/openai-revenue-6-7-billion-q2-2026/"
+    },
+    {
+     "usd": 22800000000,
+     "basis": "quarter",
+     "period": "2026-Q1",
+     "date": "2026-06-20",
+     "scope": "Company revenue Q1 2026 from shareholder documents (The Information); annualised = x4",
+     "counted": true,
+     "used": false,
+     "original": "$5.7B Q1 2026",
+     "url": "https://the-decoder.com/openai-tripled-revenue-to-5-7-billion-in-q1-but-burned-through-3-7-billion-to-get-there/"
+    }
+   ],
+   "orShare": 7.25991,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -173,11 +385,41 @@
    "model": "Gemini 4 Neon (Xhigh)",
    "date": "2026-11-18",
    "score": 62,
+   "scoreBasis": "aa",
    "grade": "A",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "HQ London, parent Alphabet (US): filed under US. Gemini 4 Carbon High scores 60; Carbon leads Arena (1527).",
-   "share": 16.45049,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Gemini 4 Neon (Xhigh)",
+     "raw": 62,
+     "mapped": 62,
+     "date": "2026-11-18",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "Gemini 4 Neon",
+     "raw": 170.75,
+     "mapped": 60.4,
+     "date": "2026-11-18",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Gemini 4 Carbon (High)",
+     "raw": 1526.5,
+     "mapped": 54.0,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
+   "share": null,
+   "revenues": [],
+   "orShare": 16.45049,
    "valuation": {
     "status": "division",
     "parent": "Alphabet Inc.",
@@ -192,11 +434,41 @@
    "model": "Muse Wonder Full (Max)",
    "date": "2026-10-12",
    "score": 50,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "First Meta frontier model, closed weights.",
-   "share": 0.94941,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Muse Wonder Full (Max)",
+     "raw": 50,
+     "mapped": 50,
+     "date": "2026-10-12",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "Muse Wonder",
+     "raw": 161.59,
+     "mapped": 45.6,
+     "date": "2026-10-12",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Muse Wonder (Max)",
+     "raw": 1511.9,
+     "mapped": 50.7,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
+   "share": null,
+   "revenues": [],
+   "orShare": 0.94941,
    "valuation": {
     "status": "division",
     "parent": "Meta Platforms, Inc.",
@@ -211,11 +483,41 @@
    "model": "Amazon Ergo",
    "date": "2026-12-01",
    "score": 38,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/models/amazon-ergo",
    "status": null,
    "note": "Top US open-weights model on AA (1.1T MoE).",
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Amazon Ergo",
+     "raw": 38,
+     "mapped": 38,
+     "date": "2026-12-01",
+     "url": "https://artificialanalysis.ai/models/amazon-ergo"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "Amazon Ergo",
+     "raw": 157.76,
+     "mapped": 39.4,
+     "date": "2026-12-01",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "amazon-nova-experimental-chat (26-02-10)",
+     "raw": 1426.7,
+     "mapped": 31.7,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "Amazon.com, Inc.",
@@ -230,11 +532,64 @@
    "model": "Grok 4.7 (Xhigh)",
    "date": "2026-09-21",
    "score": 35,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "AA lists creator as SpaceXAI. Grok 5 not released.",
-   "share": 2.04151,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Grok 4.7 (Xhigh)",
+     "raw": 35,
+     "mapped": 35,
+     "date": "2026-09-21",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "Grok 4.6",
+     "raw": 157.75,
+     "mapped": 39.4,
+     "date": "2026-08-12",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Grok 4.20 Beta 1",
+     "raw": 1474.7,
+     "mapped": 42.4,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
+   "share": null,
+   "revenues": [
+    {
+     "usd": 30000000000,
+     "basis": "quarter",
+     "period": "2026-Q3",
+     "date": "2026-10-20",
+     "scope": "SpaceX 'Super Intelligence' segment (xAI): Grok + acquired Cursor + neocloud compute rentals; NOT Grok/model-only; annualised = x4",
+     "counted": false,
+     "used": false,
+     "original": "$7.5B Q3 2026 segment revenue (other outlets: $7.56B)",
+     "url": "https://techcrunch.com/2026/10/20/spacexs-ai-business-is-beating-expectations/"
+    },
+    {
+     "usd": 465000000,
+     "basis": "annual",
+     "period": "FY2025",
+     "date": "2026-05-20",
+     "scope": "'AI solutions and infrastructure revenue' in SpaceX IPO filing (xAI's $3.2B 2025 revenue includes X advertising)",
+     "counted": false,
+     "used": false,
+     "original": "$465M FY2025",
+     "url": "https://techcrunch.com/2026/05/20/xai-burned-6-4b-last-year-spacexs-ipo-filing-shows-why-the-spending-is-far-from-over/"
+    }
+   ],
+   "orShare": 2.04151,
    "valuation": {
     "status": "division",
     "date": "2026-02-02",
@@ -250,11 +605,41 @@
    "model": "Beam 2.0 (Pre-RL Checkpoint)",
    "date": null,
    "score": 31,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Beam 2.0 date not found; Beam 1.0 released 2026-10-05 (AA 18).",
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Beam 2.0 (Pre-RL Checkpoint)",
+     "raw": 31,
+     "mapped": 31,
+     "date": null,
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "Beam 1.0",
+     "raw": 151.17,
+     "mapped": 28.7,
+     "date": "2026-10-05",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Beam 1.0 501B A23B",
+     "raw": 1433.7,
+     "mapped": 33.3,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -271,11 +656,59 @@
    "model": "Inkling 2 Small",
    "date": "2026-11-05",
    "score": 31,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Also covered by labs-new.json sweep.",
-   "share": 0.22732,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Inkling 2 Small",
+     "raw": 31,
+     "mapped": 31,
+     "date": "2026-11-05",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "Inkling 2 Small",
+     "raw": 158.85,
+     "mapped": 41.2,
+     "date": "2026-11-05",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Inkling",
+     "raw": 1443.4,
+     "mapped": 35.5,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": {
+    "usd": 100000000,
+    "basis": "run-rate",
+    "period": "2026-09",
+    "date": "2026-10-22",
+    "url": "https://www.arr.club/signal/thinking-machines-100m-run-rate-tinker-oct-2026"
+   },
+   "share": 0.07343,
+   "revenues": [
+    {
+     "usd": 100000000,
+     "basis": "run-rate",
+     "period": "2026-09",
+     "date": "2026-10-22",
+     "scope": "Annual revenue run-rate on Tinker fine-tuning API (TechCrunch source, Sept 2026); 'over' $100M",
+     "counted": true,
+     "used": true,
+     "original": "> $100M run-rate",
+     "url": "https://www.arr.club/signal/thinking-machines-100m-run-rate-tinker-oct-2026"
+    }
+   ],
+   "orShare": 0.22732,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -292,11 +725,41 @@
    "model": "Nemotron 3.5 Super VL",
    "date": "2026-10-15",
    "score": 14,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Nemotron 3 Ultra 550B scores 12.",
-   "share": 0.34574,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Nemotron 3.5 Super VL",
+     "raw": 14,
+     "mapped": 14,
+     "date": "2026-10-15",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "Nemotron 3 Ultra",
+     "raw": 147.33,
+     "mapped": 22.5,
+     "date": "2026-06-04",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)",
+     "raw": 1426.8,
+     "mapped": 31.8,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
+   "share": null,
+   "revenues": [],
+   "orShare": 0.34574,
    "valuation": {
     "status": "division",
     "parent": "NVIDIA Corporation",
@@ -311,11 +774,25 @@
    "model": "Apodex 1.1",
    "date": "2026-08-24",
    "score": 14,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Directory says US and Singapore.",
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Apodex 1.1",
+     "raw": 14,
+     "mapped": 14,
+     "date": "2026-08-24",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private"
    }
@@ -328,11 +805,25 @@
    "model": "LFM3-1.7B",
    "date": "2026-10-27",
    "score": 6,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Small-model lab (2B class), not near frontier.",
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "LFM3-1.7B",
+     "raw": 6,
+     "mapped": 6,
+     "date": "2026-10-27",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -349,11 +840,45 @@
    "model": "MAI Code 2.1 Max",
    "date": "2026-11-30",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/models/mai-code-2-1",
    "status": "No public score",
    "note": "Listed on AA, no v5 score. MAI-Base-2 (2.8T MoE) pretrained, frontier model not released.",
+   "scores": [
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "phi-3-small 7.4B",
+     "raw": 116.34,
+     "mapped": null,
+     "date": "2024-04-23",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Phi-4",
+     "raw": 1256.3,
+     "mapped": null,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [
+    {
+     "usd": 37000000000,
+     "basis": "run-rate",
+     "period": "2026-03 (FY26 Q3)",
+     "date": "2026-04-29",
+     "scope": "Microsoft company-wide 'AI business' (Azure AI incl. OpenAI-model usage, Copilot, etc.), not the Microsoft AI (MAI) lab alone",
+     "counted": false,
+     "used": false,
+     "original": "AI business annual revenue run rate > $37B",
+     "url": "https://www.microsoft.com/en-us/investor/earnings/FY-2026-Q3/press-release-webcast"
+    }
+   ],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "Microsoft Corporation",
@@ -368,11 +893,25 @@
    "model": "Olmo Hybrid",
    "date": "2026-03",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "AA lists Olmo 3.1 32B Think, no v5 score. Next 72.6B MoE Olmo due early 2027.",
+   "scores": [
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Olmo 3.1 32B Instruct",
+     "raw": 1329.3,
+     "mapped": null,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "public",
     "url": "https://artificialanalysis.ai/leaderboards/models"
@@ -386,11 +925,25 @@
    "model": "Granite 4.2 30B",
    "date": "2026-08-25",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "On AA list, no v5 score. Enterprise small models.",
+   "scores": [
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Granite 4.2 30B",
+     "raw": 1339.4,
+     "mapped": null,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "IBM (International Business Machines)",
@@ -405,11 +958,16 @@
    "model": "Trinity Large Thinking",
    "date": "2026-04-01",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "400B MoE pretrained in-house (17T tokens); on AA list, no v5 score.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -426,11 +984,25 @@
    "model": "Mercury 2.5",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "Diffusion LLM; on AA list, no v5 score; date not checked.",
+   "scores": [
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Mercury 2",
+     "raw": 1343.0,
+     "mapped": null,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private"
    }
@@ -443,11 +1015,16 @@
    "model": "Celeris-1",
    "date": "2026-07-24",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/models/celeris-1",
    "status": "No public score",
    "note": "Diffusion LLM; on AA list, no v5 score.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private"
    }
@@ -460,11 +1037,59 @@
    "model": "Kimi K3.1 Pro",
    "date": "2026-10-23",
    "score": 47,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Top open-weights model on AA v5 (tied with MiniMax-M4).",
-   "share": 9.61232,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Kimi K3.1 Pro",
+     "raw": 47,
+     "mapped": 47,
+     "date": "2026-10-23",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "Kimi K3.1 Pro",
+     "raw": 160.93,
+     "mapped": 44.5,
+     "date": "2026-10-23",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Kimi K3 (Max)",
+     "raw": 1487.9,
+     "mapped": 45.4,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": {
+    "usd": 1000000000,
+    "basis": "run-rate",
+    "period": "2026-08",
+    "date": "2026-09-11",
+    "url": "https://aiweekly.co/alerts/moonshot-ai-tells-investors-arr-topped-1b-in-august-targets-2b-by-end-of-2026"
+   },
+   "share": 0.73428,
+   "revenues": [
+    {
+     "usd": 1000000000,
+     "basis": "run-rate",
+     "period": "2026-08",
+     "date": "2026-09-11",
+     "scope": "Annualized revenue told to investors (Bloomberg)",
+     "counted": true,
+     "used": true,
+     "original": "annualized revenue > $1B, August 2026",
+     "url": "https://aiweekly.co/alerts/moonshot-ai-tells-investors-arr-topped-1b-in-august-targets-2b-by-end-of-2026"
+    }
+   ],
+   "orShare": 9.61232,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -481,11 +1106,70 @@
    "model": "MiniMax-M4 (Max)",
    "date": "2026-12-03",
    "score": 47,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "2.74T MoE; weights promised later.",
-   "share": 0.36702,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "MiniMax-M4 (Max)",
+     "raw": 47,
+     "mapped": 47,
+     "date": "2026-12-03",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "MiniMax-M3",
+     "raw": 148.87,
+     "mapped": 25.0,
+     "date": "2026-06-01",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "MiniMax-M3",
+     "raw": 1434.1,
+     "mapped": 33.4,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": {
+    "usd": 800000000,
+    "basis": "run-rate",
+    "period": "2026-08",
+    "date": "2026-08-27",
+    "url": "https://www.yicaiglobal.com/news/minimaxs-shares-rise-after-chinese-ai-firm-narrows-loss-grows-revenue-in-first-half"
+   },
+   "share": 0.58743,
+   "revenues": [
+    {
+     "usd": 800000000,
+     "basis": "run-rate",
+     "period": "2026-08",
+     "date": "2026-08-27",
+     "scope": "Annual recurring revenue stated by CEO on earnings call",
+     "counted": true,
+     "used": true,
+     "original": "ARR > US$800M, August 2026",
+     "url": "https://www.yicaiglobal.com/news/minimaxs-shares-rise-after-chinese-ai-firm-narrows-loss-grows-revenue-in-first-half"
+    },
+    {
+     "usd": 233200000,
+     "basis": "half-year",
+     "period": "2026-H1",
+     "date": "2026-08-26",
+     "scope": "Total IFRS revenue, six months ended 2026-06-30; annualised = x2",
+     "counted": true,
+     "used": false,
+     "original": "US$116.6M H1 2026",
+     "url": "https://www.minimax.io/news/minimax-announces-first-half-2026-financial-results-1787744160"
+    }
+   ],
+   "orShare": 0.36702,
    "valuation": {
     "status": "listed",
     "basis": "market cap",
@@ -504,11 +1188,64 @@
    "model": "Qwen4-Max",
    "date": "2026-11-16",
    "score": 43,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Closed weights; smaller Qwen4 open.",
-   "share": 1.08647,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Qwen4-Max",
+     "raw": 43,
+     "mapped": 43,
+     "date": "2026-11-16",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "Qwen4-Max",
+     "raw": 159.81,
+     "mapped": 42.7,
+     "date": "2026-11-16",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Qwen3.8-Max",
+     "raw": 1483.5,
+     "mapped": 44.4,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
+   "share": null,
+   "revenues": [
+    {
+     "usd": 10693462400,
+     "basis": "quarter",
+     "period": "2026-Q3 (Sep quarter)",
+     "date": "2026-11-19",
+     "scope": "Alibaba 'AI-related product revenue' (group-wide AI products incl. cloud AI, not Qwen-only), quarter ended 2026-09-30; annualised = x4",
+     "counted": false,
+     "used": false,
+     "original": "RMB 17.918B Sep-2026 quarter",
+     "url": "https://cryptobriefing.com/alibaba-ai-cloud-revenue-rises-53-percent/"
+    },
+    {
+     "usd": 7200000000,
+     "basis": "quarter",
+     "period": "2026-Q2 (Jun quarter)",
+     "date": "2026-08-20",
+     "scope": "Alibaba 'AI-related product revenue' within AI Cloud, quarter ended 2026-06-30; annualised = x4",
+     "counted": false,
+     "used": false,
+     "original": "US$1.8B Jun-2026 quarter",
+     "url": "https://www.alibabagroup.com/document-2027233133950140416"
+    }
+   ],
+   "orShare": 1.08647,
    "valuation": {
     "status": "division",
     "parent": "Alibaba Group Holding Ltd.",
@@ -523,11 +1260,81 @@
    "model": "GLM-5.4 (Max)",
    "date": "2026-11-23",
    "score": 42,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Loop transformer flagship.",
-   "share": 9.68287,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "GLM-5.4 (Max)",
+     "raw": 42,
+     "mapped": 42,
+     "date": "2026-11-23",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "GLM-5.3",
+     "raw": 157.0,
+     "mapped": 38.2,
+     "date": "2026-08-14",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "GLM-5.3 (Max)",
+     "raw": 1481.1,
+     "mapped": 43.9,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": {
+    "usd": 1600000000,
+    "basis": "run-rate",
+    "period": "2026-08",
+    "date": "2026-09-01",
+    "url": "https://www.remio.ai/post/zhipu-ai-arr-hit-1-6-billion-but-the-run-rate-needs-a-reality-check"
+   },
+   "share": 1.17485,
+   "revenues": [
+    {
+     "usd": 284641373,
+     "basis": "half-year",
+     "period": "2026-H1",
+     "date": "2026-09-01",
+     "scope": "Total revenue, six months ended 2026-06-30 (HKEX interim results, RMB 953,892k); annualised = x2",
+     "counted": true,
+     "used": false,
+     "original": "RMB 954M H1 2026",
+     "url": "https://www.caixinglobal.com/2026-09-01/zhipu-revenue-rises-nearly-400-as-cloud-business-gains-ground-102480471.html"
+    },
+    {
+     "usd": 1600000000,
+     "basis": "run-rate",
+     "period": "2026-08",
+     "date": "2026-09-01",
+     "scope": "ARR disclosed with interim results (August revenue x12)",
+     "counted": true,
+     "used": true,
+     "original": "ARR US$1.6B, August 2026",
+     "url": "https://www.remio.ai/post/zhipu-ai-arr-hit-1-6-billion-but-the-run-rate-needs-a-reality-check"
+    },
+    {
+     "usd": 1000000000,
+     "basis": "run-rate",
+     "period": "2026-07",
+     "date": "2026-07-17",
+     "scope": "Annual recurring revenue (36Kr sources)",
+     "counted": true,
+     "used": false,
+     "original": "ARR US$1B, July 2026",
+     "url": "https://kr-asia.com/chinas-z-ai-reaches-usd-1-billion-in-arr-after-15-fold-growth-in-six-months"
+    }
+   ],
+   "orShare": 9.68287,
    "valuation": {
     "status": "listed",
     "basis": "market cap",
@@ -546,11 +1353,33 @@
    "model": "Step 5",
    "date": "2026-11-30",
    "score": 40,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "API only at launch.",
-   "share": 0.03765,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Step 5",
+     "raw": 40,
+     "mapped": 40,
+     "date": "2026-11-30",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Step 5 Preview",
+     "raw": 1449.1,
+     "mapped": 36.7,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
+   "share": null,
+   "revenues": [],
+   "orShare": 0.03765,
    "valuation": {
     "status": "private"
    }
@@ -563,11 +1392,33 @@
    "model": "Tencent Hy4",
    "date": "2026-11-04",
    "score": 35,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "770B open weights released 2026-11-20.",
-   "share": 0.5669,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Tencent Hy4",
+     "raw": 35,
+     "mapped": 35,
+     "date": "2026-11-04",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Hy3",
+     "raw": 1455.5,
+     "mapped": 38.2,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
+   "share": null,
+   "revenues": [],
+   "orShare": 0.5669,
    "valuation": {
     "status": "division",
     "parent": "Tencent Holdings Ltd.",
@@ -582,11 +1433,33 @@
    "model": "Ling 3.2 Flash",
    "date": "2026-11-05",
    "score": 33,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "560B MoE.",
-   "share": 0.01056,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Ling 3.2 Flash",
+     "raw": 33,
+     "mapped": 33,
+     "date": "2026-11-05",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Ling-flash-2.0",
+     "raw": 1343.1,
+     "mapped": 13.1,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
+   "share": null,
+   "revenues": [],
+   "orShare": 0.01056,
    "valuation": {
     "status": "division",
     "parent": "Ant Group (private; Alibaba affiliate)",
@@ -601,11 +1474,59 @@
    "model": "DeepSeek V4.1 Flash 1017 (Max)",
    "date": "2026-10-17",
    "score": 32,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "AA release page shows 39 (older index); v5 leaderboard shows 32.",
-   "share": 9.85935,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "DeepSeek V4.1 Flash 1017 (Max)",
+     "raw": 32,
+     "mapped": 32,
+     "date": "2026-10-17",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "DeepSeek V4.1 Flash 1017",
+     "raw": 158.85,
+     "mapped": 41.2,
+     "date": "2026-10-17",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "DeepSeek-V4.1-Flash-20260910 (Max)",
+     "raw": 1474.4,
+     "mapped": 42.4,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": {
+    "usd": 1000000000,
+    "basis": "run-rate",
+    "period": "2026-09",
+    "date": "2026-09-24",
+    "url": "https://thenextweb.com/news/deepseek-revenue-run-rate-1bn"
+   },
+   "share": 0.73428,
+   "revenues": [
+    {
+     "usd": 1000000000,
+     "basis": "run-rate",
+     "period": "2026-09",
+     "date": "2026-09-24",
+     "scope": "Annualised revenue run rate (The Information); recognized revenue Jan-Jul 2026 was ~RMB 475M",
+     "counted": true,
+     "used": true,
+     "original": "annualised rate $1bn",
+     "url": "https://thenextweb.com/news/deepseek-revenue-run-rate-1bn"
+    }
+   ],
+   "orShare": 9.85935,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -622,11 +1543,45 @@
    "model": "ERNIE 5.5 Flash Preview",
    "date": "2026-11-11",
    "score": 31,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Full ERNIE 5.5 not yet released.",
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "ERNIE 5.5 Flash Preview",
+     "raw": 31,
+     "mapped": 31,
+     "date": "2026-11-11",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "ERNIE 5.1",
+     "raw": 1467.3,
+     "mapped": 40.8,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [
+    {
+     "usd": 4893760000,
+     "basis": "quarter",
+     "period": "2026-Q3",
+     "date": "2026-11-16",
+     "scope": "Baidu 'AI Cloud Infra' revenue (incl. GPU cloud; not ERNIE-API-only), Q3 2026; annualised = x4",
+     "counted": false,
+     "used": false,
+     "original": "RMB 8.2B Q3 2026",
+     "url": "https://thenextweb.com/news/baidu-ai-cloud-q3-2026-earnings-sixth-revenue-drop"
+    }
+   ],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "Baidu, Inc.",
@@ -641,11 +1596,25 @@
    "model": "Nex N3-Flash-Preview (max)",
    "date": null,
    "score": 30,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Nex N3-266B base pretrained from scratch (Dec 2026 press); exact date not found.",
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Nex N3-Flash-Preview (max)",
+     "raw": 30,
+     "mapped": 30,
+     "date": null,
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "public",
     "url": "https://artificialanalysis.ai/leaderboards/models"
@@ -659,11 +1628,33 @@
    "model": "MiMo-V2.6-Pro",
    "date": "2026-09-22",
    "score": 30,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Open weights MIT.",
-   "share": 0.68549,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "MiMo-V2.6-Pro",
+     "raw": 30,
+     "mapped": 30,
+     "date": "2026-09-22",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "MiMo-V2.6-Pro",
+     "raw": 1481.3,
+     "mapped": 43.9,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
+   "share": null,
+   "revenues": [],
+   "orShare": 0.68549,
    "valuation": {
     "status": "division",
     "parent": "Xiaomi Corporation",
@@ -678,11 +1669,25 @@
    "model": "JoyAI-VL-Preview",
    "date": "2026-11-17",
    "score": 28,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "284B MoE, proprietary.",
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "JoyAI-VL-Preview",
+     "raw": 28,
+     "mapped": 28,
+     "date": "2026-11-17",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "JD.com, Inc.",
@@ -697,11 +1702,25 @@
    "model": "Nanbeige4.3-33B",
    "date": "2026-10-25",
    "score": 20,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Dense 33B open weights.",
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Nanbeige4.3-33B",
+     "raw": 20,
+     "mapped": 20,
+     "date": "2026-10-25",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "Kanzhun Ltd. (BOSS Zhipin; listed Nasdaq BZ / HKEX 2076)",
@@ -716,11 +1735,25 @@
    "model": "JT-4.1 Flash 236B A21B",
    "date": "2026-07-09",
    "score": 19,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Proprietary.",
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "JT-4.1 Flash 236B A21B",
+     "raw": 19,
+     "mapped": 19,
+     "date": "2026-07-09",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "China Mobile Ltd.",
@@ -735,11 +1768,25 @@
    "model": "MiniCPM5-15B-A2.5B",
    "date": null,
    "score": 11,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Small on-device models; date not checked.",
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "MiniCPM5-15B-A2.5B",
+     "raw": 11,
+     "mapped": 11,
+     "date": null,
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -755,12 +1802,46 @@
    "domain": "bytedance.com",
    "model": "Doubao Seed Evolving",
    "date": "2026-11-02",
-   "score": null,
-   "grade": null,
+   "score": 38,
+   "scoreBasis": "lmarena",
+   "grade": "C",
    "url": "https://artificialanalysis.ai/models/creators/bytedance-seed",
    "status": "No public score",
    "note": "AA creator page shows no index data; Seed 2.1 Pro 2026-06-23.",
+   "scores": [
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "Doubao Seed 1.8",
+     "raw": 145.62,
+     "mapped": null,
+     "date": "2025-12-18",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Dola Seed 2.0 Pro",
+     "raw": 1456.7,
+     "mapped": 38.4,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [
+    {
+     "usd": 4000000000,
+     "basis": "run-rate",
+     "period": "2026-07",
+     "date": "2026-07-30",
+     "scope": "ByteDance AI revenue per SCMP (scope not specified; not Seed-model-only)",
+     "counted": false,
+     "used": false,
+     "original": "about $4bn a year from AI",
+     "url": "https://dealroom.co/news/142230-bytedance-leads-china-with-4bn-in-ai-revenue-breaks-up-lark/"
+    }
+   ],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "ByteDance Ltd.",
@@ -774,12 +1855,26 @@
    "domain": "meituan.com",
    "model": "LongCat 2.0",
    "date": "2026-06-30",
-   "score": null,
-   "grade": null,
+   "score": 34,
+   "scoreBasis": "lmarena",
+   "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "1.6T open weights trained on Chinese chips; on AA list, no v5 score (older index 19.1 per OpenRouter).",
+   "scores": [
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "LongCat-Flash-Chat Exp (2602)",
+     "raw": 1435.7,
+     "mapped": 33.7,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "Meituan",
@@ -794,11 +1889,16 @@
    "model": "openPangu 2.1 Pro",
    "date": "2026-11-15",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "Not on AA; no third-party benchmark found.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "Huawei Technologies Co., Ltd.",
@@ -813,11 +1913,16 @@
    "model": "Spark X2.6",
    "date": "2026-10-24",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "293B MoE on domestic compute; not on AA.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "iFlytek Co., Ltd. (SZSE 002230)",
@@ -832,11 +1937,59 @@
    "model": "Mistral Large 4 (High)",
    "date": "2026-10-06",
    "score": 26,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "1T open weights.",
-   "share": 0.15853,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Mistral Large 4 (High)",
+     "raw": 26,
+     "mapped": 26,
+     "date": "2026-10-06",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "Mistral Large 4",
+     "raw": 154.93,
+     "mapped": 34.8,
+     "date": "2026-10-29",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Mistral Medium 3.5",
+     "raw": 1426.3,
+     "mapped": 31.7,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": {
+    "usd": 400000000,
+    "basis": "run-rate",
+    "period": "2026-02",
+    "date": "2026-02-11",
+    "url": "https://www.pymnts.com/artificial-intelligence-2/2026/mistral-pushes-eu-ai-freedom-as-revenues-top-400-million/"
+   },
+   "share": 0.29371,
+   "revenues": [
+    {
+     "usd": 400000000,
+     "basis": "run-rate",
+     "period": "2026-02",
+     "date": "2026-02-11",
+     "scope": "Company annualized revenue run rate (CEO to FT)",
+     "counted": true,
+     "used": true,
+     "original": "run rate 'north of $400 million'",
+     "url": "https://www.pymnts.com/artificial-intelligence-2/2026/mistral-pushes-eu-ai-freedom-as-revenues-top-400-million/"
+    }
+   ],
+   "orShare": 0.15853,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -853,11 +2006,51 @@
    "model": "Command A+",
    "date": "2026-05-20",
    "score": 6,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Merging with Aleph Alpha (signed 2026-09-16).",
-   "share": 0.00018,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Command A+",
+     "raw": 6,
+     "mapped": 6,
+     "date": "2026-05-20",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Command A (03-2025)",
+     "raw": 1353.6,
+     "mapped": 15.5,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": {
+    "usd": 240000000,
+    "basis": "run-rate",
+    "period": "2025-12",
+    "date": "2026-02-13",
+    "url": "https://www.techcrunch.com/2026/02/13/coheres-240m-year-sets-stage-for-ipo/"
+   },
+   "share": 0.17623,
+   "revenues": [
+    {
+     "usd": 240000000,
+     "basis": "run-rate",
+     "period": "2025-12",
+     "date": "2026-02-13",
+     "scope": "Company annual recurring revenue at end of 2025 (investor memo)",
+     "counted": true,
+     "used": true,
+     "original": "$240M ARR end-2025",
+     "url": "https://www.techcrunch.com/2026/02/13/coheres-240m-year-sets-stage-for-ipo/"
+    }
+   ],
+   "orShare": 0.00018,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -874,11 +2067,51 @@
    "model": "Solar Mini 4.5",
    "date": "2026-12-08",
    "score": 24,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/models/solar-mini-4-5",
    "status": null,
    "note": "34B MoE; best Korean score.",
-   "share": 0.02622,
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Solar Mini 4.5",
+     "raw": 24,
+     "mapped": 24,
+     "date": "2026-12-08",
+     "url": "https://artificialanalysis.ai/models/solar-mini-4-5"
+    },
+    {
+     "index": "LMArena text, style control (Elo)",
+     "model": "Solar Pro 4",
+     "raw": 1387.6,
+     "mapped": 23.0,
+     "date": "2026-11-22",
+     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+   ],
+   "revenue": {
+    "usd": 18485920,
+    "basis": "annual",
+    "period": "FY2025",
+    "date": "2026-04-18",
+    "url": "https://v.daum.net/v/20260418060408707"
+   },
+   "share": 0.01357,
+   "revenues": [
+    {
+     "usd": 18485920,
+     "basis": "annual",
+     "period": "FY2025",
+     "date": "2026-04-18",
+     "scope": "Company revenue 2025",
+     "counted": true,
+     "used": true,
+     "original": "KRW 24.8B FY2025",
+     "url": "https://v.daum.net/v/20260418060408707"
+    }
+   ],
+   "orShare": 0.02622,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -895,11 +2128,25 @@
    "model": "Mi:dm K 3.0 Pro",
    "date": "2026-11-30",
    "score": 11,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Preview.",
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "Mi:dm K 3.0 Pro",
+     "raw": 11,
+     "mapped": 11,
+     "date": "2026-11-30",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "KT Corporation",
@@ -914,11 +2161,25 @@
    "model": "A.X-K2",
    "date": "2026-07-29",
    "score": 9,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "688B open weights.",
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "A.X-K2",
+     "raw": 9,
+     "mapped": 9,
+     "date": "2026-07-29",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "SK Telecom Co., Ltd.",
@@ -933,11 +2194,25 @@
    "model": "K-EXAONE 2.0",
    "date": "2026-07-31",
    "score": 8,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "750B; K-EXAONE 2.5 API 2026-11-09 not scored.",
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "K-EXAONE 2.0",
+     "raw": 8,
+     "mapped": 8,
+     "date": "2026-07-31",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "LG Corp.",
@@ -952,11 +2227,16 @@
    "model": "Motif 3",
    "date": "2026-08",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/models/motif-3",
    "status": "No public score",
    "note": "314B MoE; AA page shows 47 on an older index, no v5 score.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private"
    }
@@ -969,11 +2249,16 @@
    "model": "Tri-21B-Think",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "From-scratch Tri models (Tri-70B largest); on AA list, no v5 score.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private"
    }
@@ -986,11 +2271,16 @@
    "model": "PLaMo 3.1 Prime",
    "date": "2026-10-27",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "Full-scratch Japanese LLM; not on AA.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private"
    }
@@ -1003,11 +2293,16 @@
    "model": "Sarashina3",
    "date": "2026-06-30",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "Sarashina up to 460B MoE, 1T in development; not on AA.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "SoftBank Corp.",
@@ -1022,11 +2317,16 @@
    "model": "tsuzumi 2",
    "date": "2025-10",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "30B from scratch; no 2026 model found; not on AA.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "NTT, Inc.",
@@ -1041,11 +2341,34 @@
    "model": "Sarvam 105B",
    "date": "2026-03-06",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/models/sarvam-105b",
    "status": "No public score",
    "note": "On AA list, no v5 score (12 on older index per AA page); upgraded checkpoint Nov 2026.",
-   "share": null,
+   "scores": [],
+   "revenue": {
+    "usd": 4902370,
+    "basis": "annual",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "date": "2026-06-15",
+    "url": "https://inc42.com/buzz/sarvam-becomes-indias-130th-unicorn-after-raising-234-mn/"
+   },
+   "share": 0.0036,
+   "revenues": [
+    {
+     "usd": 4902370,
+     "basis": "annual",
+     "period": "FY2026 (Apr 2025-Mar 2026)",
+     "date": "2026-06-15",
+     "scope": "Company revenue FY26, unaudited financials shared by HCLTech",
+     "counted": true,
+     "used": true,
+     "original": "INR 45.1 crore FY26",
+     "url": "https://inc42.com/buzz/sarvam-becomes-indias-130th-unicorn-after-raising-234-mn/"
+    }
+   ],
+   "orShare": null,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -1062,11 +2385,25 @@
    "model": "K2 Horizon 375B A23B",
    "date": "2026-09-03",
    "score": 18,
+   "scoreBasis": "aa",
    "grade": "C",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": null,
    "note": "Fully open (weights, data, code).",
+   "scores": [
+    {
+     "index": "Artificial Analysis Intelligence Index v5",
+     "model": "K2 Horizon 375B A23B",
+     "raw": 18,
+     "mapped": 18,
+     "date": "2026-09-03",
+     "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "public",
     "url": "https://artificialanalysis.ai/leaderboards/models"
@@ -1080,11 +2417,25 @@
    "model": "Falcon-H1R-7B",
    "date": "2026-01-05",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "Small models only in 2026; on AA list, no v5 score.",
+   "scores": [
+    {
+     "index": "Epoch Capabilities Index (ECI)",
+     "model": "Falcon-180B",
+     "raw": 107.33,
+     "mapped": null,
+     "date": "2023-09-06",
+     "url": "https://epoch.ai/data/eci_scores.csv"
+    }
+   ],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "public",
     "parent": "Advanced Technology Research Council (Abu Dhabi government)",
@@ -1099,11 +2450,16 @@
    "model": "GigaChat 3.5 Ultra",
    "date": "2026-07-06",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "432B MoE open weights; not on AA.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "Sberbank (PJSC Sber)",
@@ -1118,11 +2474,34 @@
    "model": "AliceAI-Foundation-80B-A3B-Base",
    "date": "2026-09-21",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "Trained from scratch, base checkpoint; not on AA.",
-   "share": null,
+   "scores": [],
+   "revenue": {
+    "usd": 24080000,
+    "basis": "annual",
+    "period": "FY2025",
+    "date": "2026-03-12",
+    "url": "https://yandex.cloud/en/blog/financial-results-2025"
+   },
+   "share": 0.01768,
+   "revenues": [
+    {
+     "usd": 24080000,
+     "basis": "annual",
+     "period": "FY2025",
+     "date": "2026-03-12",
+     "scope": "Yandex AI Studio revenue (all Yandex Cloud enterprise AI services)",
+     "counted": true,
+     "used": true,
+     "original": "RUB 2B FY2025",
+     "url": "https://yandex.cloud/en/blog/financial-results-2025"
+    }
+   ],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "Yandex (MKPAO Yandex)",
@@ -1137,11 +2516,16 @@
    "model": "Apertus 1.5 70B",
    "date": "2026-07-24",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "status": "No public score",
    "note": "Continued pretraining of own Apertus 1.0; on AA list, no v5 score.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "public",
     "url": "https://artificialanalysis.ai/leaderboards/models"
@@ -1155,11 +2539,16 @@
    "model": "H-JEPA (research, open weights)",
    "date": "2026-10",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://www.techcrunch.com/2026/01/23/whos-behind-ami-labs-yann-lecuns-world-model-startup/",
    "status": "Announced, no model yet",
    "note": "HQ in Paris; offices in Montreal, New York, Singapore; LeCun is exec chair, Alex LeBrun CEO",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -1176,11 +2565,16 @@
    "model": "No model yet",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://en.wikipedia.org/wiki/Safe_Superintelligence_Inc.",
    "status": "Announced, no model yet",
    "note": "Founded June 19, 2024; HQ Palo Alto with Tel Aviv office; valued $30B after Mar 2025 round; Nvidia planned $5B investment (Jul 2026)",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -1197,11 +2591,16 @@
    "model": "No model yet",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://techcrunch.com/2026/04/27/deepminds-david-silver-just-raised-1-1b-to-build-an-ai-that-learns-without-human-data/",
    "status": "Announced, no model yet",
    "note": "Raised $1.1B at $5.1B valuation (Apr 2026), led by Sequoia and Lightspeed; Nvidia, Google, UK Sovereign AI joined; no product yet",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -1218,11 +2617,16 @@
    "model": "No model yet",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://dealroom.co/news/135167-core-automation-eyes-300m-500m-raise-at-4b-valuation-six-weeks-after-lau/",
    "status": "Announced, no model yet",
    "note": "Founded late Mar 2026 by Jerry Tworek; $100M at $1B (Nvidia, Spark, Accel); talks for $300-500M at ~$4B; no model close to release",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -1238,11 +2642,16 @@
    "model": "Laguna S 2.1 (118B, 8B active)",
    "date": "2026-07-21",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://latent.space/wiki/poolside-ai-2ab553b6/",
    "status": "No public score",
    "note": "Founded Apr 2023 in San Francisco by Eiso Kant and Jason Warner; offices Paris and London; Laguna XS.2 trained from scratch",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -1259,11 +2668,16 @@
    "model": "Rnj-1 (8B)",
    "date": "2025-12-05",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://www.essential.ai/research/rnj-1",
    "status": "No public score",
    "note": "Rnj-1 built 'from scratch', 8B dense on Gemma 3 architecture, Dec 5 2025; San Francisco",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private"
    }
@@ -1276,11 +2690,16 @@
    "model": "ZAYA1-8B",
    "date": "2026-05-06",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://www.zyphra.com/post/zaya1",
    "status": "No public score",
    "note": "ZAYA1 is the first model trained end-to-end on AMD's stack; ZAYA1-base trained on 14T tokens (Nov 2025)",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -1297,11 +2716,16 @@
    "model": "Reka Edge (7B)",
    "date": "2026-03-11",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://reka.ai/news/reka-edge-frontier-level-edge-intelligence-for-physical-ai",
    "status": "No public score",
    "note": "Reka Edge 7B: 6.4B transformer backbone trained from scratch, Mar 11 2026",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -1318,11 +2742,16 @@
    "model": "AFM Cloud Pro",
    "date": "2026-06-08",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://www.macrumors.com/2026/06/09/apples-new-ai-contains-no-gemini/",
    "status": "No public score",
    "note": "Five AFM 3 models (Core, Core Advanced, Cloud, Cloud Image, Cloud Pro); trained on proprietary data, refined with Gemini outputs",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "Apple Inc.",
@@ -1337,11 +2766,16 @@
    "model": "Param2 17B",
    "date": "2026-02",
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://www.businesstoday.in/technology/news/story/bharatgen-to-launch-17-billion-parameter-multilingual-ai-model-at-india-ai-impact-summit-515923-2026-02-12",
    "status": "No public score",
    "note": "Param2 17B MoE, 22 Indian languages, built from the ground up; launched at India AI Impact Summit 2026",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "public",
     "url": "https://www.businesstoday.in/technology/news/story/bharatgen-to-launch-17-billion-parameter-multilingual-ai-model-at-india-ai-impact-summit-515923-2026-02-12"
@@ -1355,11 +2789,16 @@
    "model": "No model yet",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://alphasignal.ai/news/sakana-ai-plans-sawara-a-japanese-foundation-model-built-from-scratch",
    "status": "Announced, no model yet",
    "note": "Sawara from randomly initialized weights; development from Nov 2026, smaller model spring 2027, larger later",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private",
     "basis": "post-money",
@@ -1376,11 +2815,16 @@
    "model": "No model yet",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://tech.eu/2026/07/23/kausable-raises-eur12m-to-rethink-how-ai-learns/",
    "status": "Announced, no model yet",
    "note": "EUR 12M seed (Jul 2026); founded 2025, Heidelberg University ties; 'trains a foundation model once'",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private"
    }
@@ -1393,11 +2837,16 @@
    "model": "Domyn Large (260B)",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://en.ilsole24ore.com/art/frontier-grand-challenge-domyn-to-lead-the-ai-sovrana-project-AIgNTNoD",
    "status": "No public score",
    "note": "Its Domyn Large model has 260B parameters; in June 2026 the European Commission picked Domyn to lead the Europa consortium of the Frontier AI Grand Challenge, aiming at a 400B+ parameter model.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private"
    }
@@ -1410,11 +2859,16 @@
    "model": "EngGPT 2 (16B, from scratch)",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://www.eng.it/en/news/press-releases/2026/04/is-ia-sovrana-engineering-lancia-architettura-italiana-per-intelligenza-artificiale-governabile-aperta-sostenibile",
    "status": "No public score",
    "note": "Launched EngGPT 2 in April 2026: 16B parameters, trained from scratch on 2.5 trillion tokens, about 25% Italian.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "Engineering Ingegneria Informatica S.p.A. (private, PE-owned)",
@@ -1429,11 +2883,16 @@
    "model": "FastwebMIIA-7B",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://fastweb.it/grandi-aziende/artificial-intelligence/fastweb-miia/",
    "status": "No public score",
    "note": "Ships MIIA, an Italian language model trained in Italy (FastwebMIIA-7B on Hugging Face), on the first NVIDIA DGX H100 supercomputer in Italy.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "Fastweb S.p.A. (Swisscom group)",
@@ -1448,11 +2907,16 @@
    "model": "GPT-NL 1.0",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://www.tno.nl/en/digital/artificial-intelligence/gpt-nl/",
    "status": "No public score",
    "note": "GPT-NL 1.0 is available for on-premise use by organisations from 14 December 2026; project funded with 13.5 million euros by the Ministry of Economic Affairs.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "public",
     "url": "https://www.tno.nl/en/digital/artificial-intelligence/gpt-nl/"
@@ -1466,11 +2930,16 @@
    "model": "ALIA-40B",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/document/case-study-alia",
    "status": "No public score",
    "note": "ALIA-40B: 40B parameters, 9.37 trillion tokens in 35 European languages, Apache 2.0, trained on MareNostrum 5.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "public",
     "url": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/document/case-study-alia"
@@ -1484,11 +2953,16 @@
    "model": "Kumru-7B",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://www.yuzde100yerli.com/en/turkiyeye-ozel-yapay-zeka-sifirdan-gelistirilen-ilk-milli-dil-modeli-kumru-tanitildi",
    "status": "No public score",
    "note": "Kumru-7B, 7.4B parameters, trained from scratch on about 300 billion Turkish tokens (Oct 2025).",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "division",
     "parent": "BtcTurk",
@@ -1503,11 +2977,16 @@
    "model": "BILGE 9B",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://aa.com.tr/en/turkiye/turkiye-launches-open-weight-turkish-ai-model-bilge/4155645",
    "status": "No public score",
    "note": "Launched open-weight BILGE on 11 December 2026: 1B and 9B models trained from scratch with a Turkish tokenizer, plus a 27B translation model built on an existing base.",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "public",
     "url": "https://aa.com.tr/en/turkiye/turkiye-launches-open-weight-turkish-ai-model-bilge/4155645"
@@ -1521,11 +3000,16 @@
    "model": "Lumen Sovereign (in training)",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://tech.eu/2026/06/08/cosine-secures-industry-backing-for-britain-s-first-sovereign-frontier-model/",
    "status": "Announced, no model yet",
    "note": "Building Lumen Sovereign, billed as Britain's first sovereign frontier model, trained entirely on Isambard-AI via the £500m Sovereign AI programme; deployment targeted end 2026 (announced Jun 8 2026)",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private"
    }
@@ -1538,11 +3022,16 @@
    "model": "Ginan and Australis (in training)",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://itbrief.com.au/story/sovereign-australia-ai-launches-with-nation-s-largest-gpu-cluster",
    "status": "Announced, no model yet",
    "note": "Launched Sept 2025 with an order of 256 Nvidia B200 GPUs to train its Ginan (open research model) and Australis models",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private"
    }
@@ -1555,11 +3044,16 @@
    "model": "Matilda",
    "date": null,
    "score": null,
+   "scoreBasis": null,
    "grade": null,
    "url": "https://ia.acs.org.au/article/2025/maincode-debuts-matilda-ai-after-ditching--sovereign--label.html",
    "status": "No public score",
    "note": "Melbourne firm showed its Matilda model at SXSW Sydney (Oct 2025), trained in Australia; no open weights and no size disclosed",
+   "scores": [],
+   "revenue": null,
    "share": null,
+   "revenues": [],
+   "orShare": null,
    "valuation": {
     "status": "private"
    }

@@ -140,3 +140,5 @@
   .qm-method { position: relative; left: auto; bottom: auto; width: auto; margin: 8px 20px 0; }
   .qm-method p { position: static; margin-top: 6px; }
 }
+.qm-src-rows { list-style: none; margin: 2px 0 0; padding: 0; }
+.qm-src-rows li { margin: 4px 0; font-size: 14px; line-height: 1.4; }

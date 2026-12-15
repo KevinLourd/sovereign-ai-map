@@ -6,7 +6,7 @@
   "C": "Own model, further back",
   "D": "Built on another lab's model"
  },
- "gradeRule": "One index, one rule. A lab's grade = its best model's score on the Artificial Analysis Intelligence Index v5 against the world's best score: A within 5%, B within 20%, C own model further back, D built on another lab's model. A country's grade = the grade of its best home lab. A country with no scored home lab cannot be A or B: it is C if a home lab or the state trains its own model from scratch, D if its best model is built on another lab's model (the facts on its card). A bloc's grade = the grade of its best member country. Grades are measured today; the 2031 grade is today's grade, never a forecast.",
+ "gradeRule": "One intelligence score per lab, on the Artificial Analysis Intelligence Index v5 scale. A lab scored by Artificial Analysis keeps that score. A lab it does not score takes its score on another independent index, mapped onto the same scale: Epoch Capabilities Index first, else LMArena text Elo. The mapping is a straight line fitted on the labs both indexes rate, used only inside the range of scores that fit covers, never extrapolated. Grade from that score: A within 5% of the best, B within 20%, C own model further back, D built on another lab's model. A country's grade = the grade of its best home lab; a country with no scored lab is C or D from its card. A bloc takes its best member. The 2031 grade is today's grade.",
  "indexes": [
   {
    "title": "Sovereign AI Index",
