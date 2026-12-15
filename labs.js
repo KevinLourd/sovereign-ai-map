@@ -114,14 +114,14 @@
   // ---------- Map: the report's own globe, one bubble per country; a tap jumps to that country.
   function map() {
     const g = Globe.create(document.getElementById("lglobe"), {
-      label: "World map of frontier AI labs by country", rotate: [-40, -28],
-      onPick: (b) => { const el = document.getElementById("c-" + b.iso2); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); },
+      label: "World map of frontier AI labs by country",
+      onCountry: (iso2) => { const el = document.getElementById("c-" + iso2); if (el) setTimeout(() => el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }), 900); },
     });
     SC.layers(["labs"]).then((ls) => {
       g.setLayers(ls);
       const lg = document.createElement("ul");
       lg.className = "legend";
-      lg.innerHTML = ls[0].legend.map((x) => `<li><i style="background:${x.color}"></i>${esc(x.text)}</li>`).join("") + "<li>Bubble size = number of labs</li>";
+      lg.innerHTML = ls[0].legend.map((x) => `<li><i style="background:${x.color}"></i>${esc(x.text)}</li>`).join("") + "<li>Tap a country for its labs</li>";
       document.getElementById("lglobe").after(lg);
     });
   }
