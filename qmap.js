@@ -41,7 +41,8 @@
     const $ = (s) => root.querySelector(s);
     return Promise.all([
       fetch("data/labs.json").then((r) => { if (!r.ok) throw new Error("data " + r.status); return r.json(); }),
-      fetch("vendor/countries-50m.json").then((r) => { if (!r.ok) throw new Error("map " + r.status); return r.json(); })
+      fetch("vendor/countries-50m.json").then((r) => { if (!r.ok) throw new Error("map " + r.status); return r.json(); }),
+      document.fonts ? document.fonts.ready : null
     ]).then(([d, world]) => draw(root, $, d, world));
   }
 
@@ -60,7 +61,10 @@
     const features = topojson.feature(world, world.objects.countries).features.filter((f) => f.properties.name !== "Antarctica");
     features.forEach((f) => { f.iso2 = NUM_TO_ISO2[f.id] || null; });
     const isMobile = W < 760;
-    const projection = d3.geoNaturalEarth1().fitExtent(isMobile ? [[4, 4], [W - 4, H - 4]] : [[W * 0.2, 150], [W - 20, H - 16]], { type: "FeatureCollection", features });
+    // Desktop: the land starts right of the H1 (measured after fonts load), so the question never touches the map.
+    const mr = $(".qm-mast h1").getBoundingClientRect(), nr = node.getBoundingClientRect();
+    const x0 = Math.max(W * 0.2, (mr.right - nr.left) * W / nr.width + 24);
+    const projection = d3.geoNaturalEarth1().fitExtent(isMobile ? [[4, 4], [W - 4, H - 4]] : [[x0, 150], [W - 20, H - 16]], { type: "FeatureCollection", features });
     const path = d3.geoPath(projection);
     const g = svg.append("g");
     g.append("path").datum(d3.geoGraticule10()).attr("class", "qm-grat").attr("d", path);

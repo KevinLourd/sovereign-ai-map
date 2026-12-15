@@ -3,7 +3,7 @@
 .qm-stage { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden;
   background: radial-gradient(120% 90% at 55% 45%, var(--sea) 40%, var(--sea-deep) 100%); }
 .qm-mast { position: absolute; z-index: 5; top: 0; left: 0; padding: 116px 32px 0; max-width: 600px; pointer-events: none; }
-.qm-mast h1 { margin: 0; font: 800 clamp(30px, 4.2vw, 54px)/1 var(--body); letter-spacing: -0.025em; }
+.qm-mast h1 { margin: 0; max-width: 13ch; font: 800 clamp(30px, 3.4vw, 50px)/1 var(--body); letter-spacing: -0.025em; }
 .qm-lede { margin: 12px 0 0; color: var(--ink-2); max-width: 40ch; }
 .qm-box { position: absolute; inset: 0; }
 .qm-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
@@ -63,7 +63,7 @@
 
 @media (max-width: 760px) {
   .qm-mast { position: relative; padding: 14px 20px 0; }
-  .qm-mast h1 { font-size: 30px; }
+  .qm-mast h1 { font-size: 30px; max-width: none; }
   .qm-lede { font-size: 15.5px; }
   .qm-stage { height: auto; min-height: 0; display: flex; flex-direction: column; background: var(--sea); }
   .qm-box { position: relative; inset: auto; margin-top: 12px; }
