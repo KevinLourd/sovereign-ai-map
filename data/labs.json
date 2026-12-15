@@ -37,8 +37,31 @@
   "share": {
    "name": "annualised revenue",
    "asOf": "2026-12-15",
-   "labsWith": 12,
-   "totalUsd": 136187468290,
+   "labsWith": 21,
+   "totalUsd": 147598220052,
+   "fit": {
+    "n": 10,
+    "a": 10.0971,
+    "b": 0.4542,
+    "rmseLog10": 0.789,
+    "factor": 6.15,
+    "orLo": 1e-06,
+    "orHi": 0.230934,
+    "labs": [
+     "l_anthropic",
+     "l_cohere",
+     "l_deepseek",
+     "l_minimax",
+     "l_mistral-ai",
+     "l_moonshot-ai",
+     "l_openai",
+     "l_thinking-machines-lab",
+     "l_upstage",
+     "l_z-ai-zhipu-ai"
+    ]
+   },
+   "labsPublished": 12,
+   "labsEstimated": 9,
    "orName": "November 2026 spend on OpenRouter",
    "orSource": "OpenRouter, State of AI 2026, chart II.6",
    "orUrl": "https://openrouter.ai/state-of-ai-2026.json"
@@ -179,12 +202,13 @@
    ],
    "revenue": {
     "usd": 81000000000,
-    "basis": "run-rate",
+    "basis": "published",
+    "kind": "run-rate",
     "period": "2026-10-31",
     "date": "2026-11-19",
     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
    },
-   "share": 59.47684,
+   "share": 54.87871,
    "revenues": [
     {
      "usd": 81000000000,
@@ -305,12 +329,13 @@
    ],
    "revenue": {
     "usd": 50000000000,
-    "basis": "run-rate",
+    "basis": "published",
+    "kind": "run-rate",
     "period": "2026-11",
     "date": "2026-12-04",
     "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
    },
-   "share": 36.7141,
+   "share": 33.87575,
    "revenues": [
     {
      "usd": 50000000000,
@@ -416,8 +441,13 @@
      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     }
    ],
-   "revenue": null,
-   "share": null,
+   "revenue": {
+    "usd": 4262522198,
+    "basis": "estimated",
+    "outsideRange": false,
+    "fromOrShare": 9.3497
+   },
+   "share": 2.88792,
    "revenues": [],
    "orShare": 16.45049,
    "valuation": {
@@ -465,8 +495,13 @@
      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     }
    ],
-   "revenue": null,
-   "share": null,
+   "revenue": {
+    "usd": 1167014290,
+    "basis": "estimated",
+    "outsideRange": false,
+    "fromOrShare": 0.5396
+   },
+   "share": 0.79067,
    "revenues": [],
    "orShare": 0.94941,
    "valuation": {
@@ -563,8 +598,13 @@
      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     }
    ],
-   "revenue": null,
-   "share": null,
+   "revenue": {
+    "usd": 1652290950,
+    "basis": "estimated",
+    "outsideRange": false,
+    "fromOrShare": 1.1603
+   },
+   "share": 1.11945,
    "revenues": [
     {
      "usd": 30000000000,
@@ -689,12 +729,13 @@
    ],
    "revenue": {
     "usd": 100000000,
-    "basis": "run-rate",
+    "basis": "published",
+    "kind": "run-rate",
     "period": "2026-09",
     "date": "2026-10-22",
     "url": "https://www.arr.club/signal/thinking-machines-100m-run-rate-tinker-oct-2026"
    },
-   "share": 0.07343,
+   "share": 0.06775,
    "revenues": [
     {
      "usd": 100000000,
@@ -756,8 +797,13 @@
      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     }
    ],
-   "revenue": null,
-   "share": null,
+   "revenue": {
+    "usd": 737612205,
+    "basis": "estimated",
+    "outsideRange": false,
+    "fromOrShare": 0.1965
+   },
+   "share": 0.49974,
    "revenues": [],
    "orShare": 0.34574,
    "valuation": {
@@ -1070,12 +1116,13 @@
    ],
    "revenue": {
     "usd": 1000000000,
-    "basis": "run-rate",
+    "basis": "published",
+    "kind": "run-rate",
     "period": "2026-08",
     "date": "2026-09-11",
     "url": "https://aiweekly.co/alerts/moonshot-ai-tells-investors-arr-topped-1b-in-august-targets-2b-by-end-of-2026"
    },
-   "share": 0.73428,
+   "share": 0.67751,
    "revenues": [
     {
      "usd": 1000000000,
@@ -1139,12 +1186,13 @@
    ],
    "revenue": {
     "usd": 800000000,
-    "basis": "run-rate",
+    "basis": "published",
+    "kind": "run-rate",
     "period": "2026-08",
     "date": "2026-08-27",
     "url": "https://www.yicaiglobal.com/news/minimaxs-shares-rise-after-chinese-ai-firm-narrows-loss-grows-revenue-in-first-half"
    },
-   "share": 0.58743,
+   "share": 0.54201,
    "revenues": [
     {
      "usd": 800000000,
@@ -1219,8 +1267,13 @@
      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     }
    ],
-   "revenue": null,
-   "share": null,
+   "revenue": {
+    "usd": 1240722261,
+    "basis": "estimated",
+    "outsideRange": false,
+    "fromOrShare": 0.6175
+   },
+   "share": 0.84061,
    "revenues": [
     {
      "usd": 10693462400,
@@ -1293,12 +1346,13 @@
    ],
    "revenue": {
     "usd": 1600000000,
-    "basis": "run-rate",
+    "basis": "published",
+    "kind": "run-rate",
     "period": "2026-08",
     "date": "2026-09-01",
     "url": "https://www.remio.ai/post/zhipu-ai-arr-hit-1-6-billion-but-the-run-rate-needs-a-reality-check"
    },
-   "share": 1.17485,
+   "share": 1.08402,
    "revenues": [
     {
      "usd": 284641373,
@@ -1376,8 +1430,13 @@
      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     }
    ],
-   "revenue": null,
-   "share": null,
+   "revenue": {
+    "usd": 269455393,
+    "basis": "estimated",
+    "outsideRange": false,
+    "fromOrShare": 0.0214
+   },
+   "share": 0.18256,
    "revenues": [],
    "orShare": 0.03765,
    "valuation": {
@@ -1415,8 +1474,13 @@
      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     }
    ],
-   "revenue": null,
-   "share": null,
+   "revenue": {
+    "usd": 923350784,
+    "basis": "estimated",
+    "outsideRange": false,
+    "fromOrShare": 0.3222
+   },
+   "share": 0.62558,
    "revenues": [],
    "orShare": 0.5669,
    "valuation": {
@@ -1456,8 +1520,13 @@
      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     }
    ],
-   "revenue": null,
-   "share": null,
+   "revenue": {
+    "usd": 151239947,
+    "basis": "estimated",
+    "outsideRange": false,
+    "fromOrShare": 0.006
+   },
+   "share": 0.10247,
    "revenues": [],
    "orShare": 0.01056,
    "valuation": {
@@ -1507,12 +1576,13 @@
    ],
    "revenue": {
     "usd": 1000000000,
-    "basis": "run-rate",
+    "basis": "published",
+    "kind": "run-rate",
     "period": "2026-09",
     "date": "2026-09-24",
     "url": "https://thenextweb.com/news/deepseek-revenue-run-rate-1bn"
    },
-   "share": 0.73428,
+   "share": 0.67751,
    "revenues": [
     {
      "usd": 1000000000,
@@ -1651,8 +1721,13 @@
      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     }
    ],
-   "revenue": null,
-   "share": null,
+   "revenue": {
+    "usd": 1006543734,
+    "basis": "estimated",
+    "outsideRange": false,
+    "fromOrShare": 0.3896
+   },
+   "share": 0.68195,
    "revenues": [],
    "orShare": 0.68549,
    "valuation": {
@@ -1970,12 +2045,13 @@
    ],
    "revenue": {
     "usd": 400000000,
-    "basis": "run-rate",
+    "basis": "published",
+    "kind": "run-rate",
     "period": "2026-02",
     "date": "2026-02-11",
     "url": "https://www.pymnts.com/artificial-intelligence-2/2026/mistral-pushes-eu-ai-freedom-as-revenues-top-400-million/"
    },
-   "share": 0.29371,
+   "share": 0.27101,
    "revenues": [
     {
      "usd": 400000000,
@@ -2031,12 +2107,13 @@
    ],
    "revenue": {
     "usd": 240000000,
-    "basis": "run-rate",
+    "basis": "published",
+    "kind": "run-rate",
     "period": "2025-12",
     "date": "2026-02-13",
     "url": "https://www.techcrunch.com/2026/02/13/coheres-240m-year-sets-stage-for-ipo/"
    },
-   "share": 0.17623,
+   "share": 0.1626,
    "revenues": [
     {
      "usd": 240000000,
@@ -2092,12 +2169,13 @@
    ],
    "revenue": {
     "usd": 18485920,
-    "basis": "annual",
+    "basis": "published",
+    "kind": "annual",
     "period": "FY2025",
     "date": "2026-04-18",
     "url": "https://v.daum.net/v/20260418060408707"
    },
-   "share": 0.01357,
+   "share": 0.01252,
    "revenues": [
     {
      "usd": 18485920,
@@ -2349,12 +2427,13 @@
    "scores": [],
    "revenue": {
     "usd": 4902370,
-    "basis": "annual",
+    "basis": "published",
+    "kind": "annual",
     "period": "FY2026 (Apr 2025-Mar 2026)",
     "date": "2026-06-15",
     "url": "https://inc42.com/buzz/sarvam-becomes-indias-130th-unicorn-after-raising-234-mn/"
    },
-   "share": 0.0036,
+   "share": 0.00332,
    "revenues": [
     {
      "usd": 4902370,
@@ -2482,12 +2561,13 @@
    "scores": [],
    "revenue": {
     "usd": 24080000,
-    "basis": "annual",
+    "basis": "published",
+    "kind": "annual",
     "period": "FY2025",
     "date": "2026-03-12",
     "url": "https://yandex.cloud/en/blog/financial-results-2025"
    },
-   "share": 0.01768,
+   "share": 0.01631,
    "revenues": [
     {
      "usd": 24080000,
