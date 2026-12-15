@@ -178,7 +178,7 @@
       const txt = {
         intelligence: `Score: ${link(d.index.url, d.index.name)}, best in the world ${d.top.score} (${esc(d.top.model)}). A lab it does not score takes its Epoch Capabilities Index or LMArena score, mapped onto the same scale by a line fitted on the labs both rate (${d.metrics.intelligence.labsMapped} labs). Grade: A within 5% of the best, B within 20%, C own model further back, D built on another lab's model. A country shows its best lab. ${n} of ${d.labs.length} labs scored. Checked ${esc(d.asOf)}.`,
         labs: `${d.labs.length} labs that train their own frontier models, in ${isos.filter((i) => labsOf[i]).length} countries. Every lab and its source is in the report below.`,
-        share: `Share of the annualised revenue of ${n} of ${d.labs.length} labs (${money(M.share.totalUsd)}): ${M.share.labsPublished} published (latest run-rate, else booked revenue annualised; the lab itself only), ${M.share.labsEstimated} estimated from their ${link(M.share.orUrl, "OpenRouter")} spend share by a fit on the ${M.share.fit.n} labs that have both (typical error: a factor of ${M.share.fit.factor}). Published always wins.`,
+        share: `Share of the annualised revenue of the ${n} of ${d.labs.length} labs with a reliable figure (${money(M.share.totalUsd)}): ${M.share.byBasis.published} published, ${M.share.byBasis.company} company-stated, ${M.share.byBasis.analyst} from analyst estimates, ${M.share.byBasis.signals} from usage signals (each calibrated on labs with published revenue). ${M.share.notCounted} labs with only weak signals are not counted. Wider-business figures and forecasts are shown on sheets, never counted.`,
         valuation: `Share of the total valuation of independent labs, ${money(valTotal)}. Market cap if listed, last priced round if private. Labs inside bigger companies (Google DeepMind, Meta, Alibaba...) are not valued alone and not counted. ${n} of ${d.labs.length} labs valued.`,
       }[view];
       $(".qm-method").innerHTML = `<summary>Method</summary><p>${txt}</p>`;
@@ -302,7 +302,7 @@
       let h = `<div class="qm-lhead">${logo(l, 56)}<div><h2>${esc(l.lab)}</h2><p class="qm-cty">${esc(l.countryName)}</p></div></div>`;
       const fs = [];
       if (view === "share" && l.share != null) fs.push(fig(CELL.share(l).replace(/<\/?b>/g, ""), "market share"));
-      if (view === "share" && l.revenue) fs.push(fig(money(l.revenue.usd) + (l.revenue.basis === "estimated" ? ' <span class="qm-tag">estimated</span>' : ""), "revenue a year"));
+      if (view === "share" && l.revenue && l.revenue.counted) fs.push(fig(money(l.revenue.usd) + (l.revenue.basis !== "published" ? ' <span class="qm-tag">estimated</span>' : ""), "revenue a year"));
       if (view === "valuation" && v.usd) fs.push(fig(money(v.usd), "valuation"));
       if (l.score != null) fs.push(fig(l.score, "intelligence score"));
       fs.push(fig(chip(g2), l.grade ? "grade" : "not ranked", esc(l.grade ? labels[l.grade] : (l.status || "No public score"))));
@@ -314,12 +314,13 @@
       const dim = (t) => ` <span class="qm-dim">${t}</span>`;
       if ((l.scores || []).length) rows.push(["Intelligence scores", `<ul class="qm-src-rows">${l.scores.map((x) => `<li>${esc(x.index)}: <b>${x.raw}</b>${x.index !== d.index.name ? (x.mapped != null ? dim(`= ${Math.round(x.mapped)} on the AA scale`) : dim("outside the mapped range")) : ""}${dim(esc(x.model) + (x.date ? ", " + esc(x.date) : ""))} ${link(x.url, host(x.url))}</li>`).join("")}</ul>${l.scoreBasis && l.scoreBasis !== "aa" ? dim("Score shown comes from the first mapped index.") : ""}`]);
       if (l.share != null) rows.push(["Market share", `${l.share < 0.01 ? "<0.01" : l.share.toFixed(2)}% of the annualised revenue of all labs with a figure`]);
-      if (l.revenue && l.revenue.basis === "estimated") {
-        const F = M.share.fit;
-        rows.push(["Revenue <span class=\"qm-tag\">estimated</span>", `<b>${money(l.revenue.usd)}</b> a year, estimated from its OpenRouter spend share (${orPct(l.revenue.fromOrShare)}, below)${l.revenue.outsideRange ? dim("outside the range the fit covers") : ""}.${dim(`Fit on the ${F.n} labs with both a published revenue and an OpenRouter share; typical error a factor of ${F.factor}.`)}`]);
-      }
-      if ((l.revenues || []).length) rows.push(["Revenue", `<ul class="qm-src-rows">${l.revenues.map((r) => `<li><b>${money(r.usd)}</b> a year${dim(esc(r.basis) + ", " + esc(r.period))}${r.used ? dim("used") : r.counted ? "" : dim("wider than the lab, not counted")}<br>${dim(esc(r.scope))} ${link(r.url, host(r.url) + ", " + r.date)}</li>`).join("")}</ul>`]);
-      if (l.orShare != null) rows.push(["OpenRouter spend", `${orPct(l.orShare)} of ${esc(M.share.orName)} ${link(M.share.orUrl, "OpenRouter")}`]);
+      const R = l.revenue, BASIS = { published: "published by the lab", company: "stated by the company", analyst: "median of independent estimates", signals: "from usage signals" };
+      if (R && R.counted) rows.push([`Revenue${R.basis !== "published" ? ' <span class="qm-tag">estimated</span>' : ""}`, `<b>${money(R.usd)}</b> a year, ${BASIS[R.basis]}${R.n_sources > 1 ? `, ${R.n_sources} sources, range ${money(R.lo)} to ${money(R.hi)}` : ""}${R.factor ? dim(`typical error: a factor of ${R.factor}`) : ""}`]);
+      else if (R) rows.push(["Revenue", `No reliable figure${dim(`only ${R.n_sources} weak signal${R.n_sources > 1 ? "s" : ""}, typical error a factor of ${R.factor}; not counted in the map`)}`]);
+      const VERD = { wider: "wider than the lab, not counted", forecast: "forecast, not counted", unsourced: "no named source, not counted" };
+      if ((l.revenues || []).length) rows.push(["Revenue figures", `<ul class="qm-src-rows">${l.revenues.map((r) => `<li><b>${money(r.usd)}</b> a year${dim(esc(r.basis) + ", " + esc(r.period))}${r.used ? dim("used") : VERD[r.verdict] ? dim(VERD[r.verdict]) : ""}<br>${dim(esc(r.who ? r.who + ": " : "") + esc(r.scope))} ${link(r.url, host(r.url) + ", " + r.date)}</li>`).join("")}</ul>`]);
+      const sval = (x) => x.unit === "pct" ? orPct(x.value) : x.value >= 1e12 ? (x.value / 1e15).toFixed(1) + " quadrillion tokens a month" : x.value >= 1e6 ? Math.round(x.value / 1e6) + "M " + (x.unit === "users/week" ? "weekly" : "monthly") + " users" : String(x.value);
+      if ((l.signals || []).length) rows.push(["Usage signals", `<ul class="qm-src-rows">${l.signals.map((x) => `<li><b>${sval(x)}</b> ${esc(x.measure)}${x.used ? dim(`used, typical error a factor of ${x.factor}`) : x.calibrated ? "" : dim("not calibrated: fewer than 3 labs with published revenue")}<br>${dim(esc(x.who))} ${link(x.url, host(x.url) + ", " + x.date)}</li>`).join("")}</ul>`]);
       if (v.usd) rows.push(["Valuation", `${money(v.usd)}, ${v.basis === "market cap" ? `market cap${v.ticker ? ` (${esc(v.exchange || "")} ${esc(v.ticker)})` : ""}` : v.basis === "talks" ? "reported in funding talks, no closed round" : "last priced round, post-money"}${v.date ? ` <span class="qm-dim">${esc(v.date)}</span>` : ""}${v.url ? ` (${link(v.url, host(v.url))})` : ""}`]);
       else if (v.status === "division") rows.push(["Valuation", `Part of ${esc(v.parent || "a bigger company")}, not valued alone${v.url ? ` (${link(v.url, host(v.url))})` : ""}`]);
       else if (v.status === "public") rows.push(["Valuation", "Public or academic lab, no valuation"]);

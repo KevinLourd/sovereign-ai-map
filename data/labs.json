@@ -37,31 +37,45 @@
   "share": {
    "name": "annualised revenue",
    "asOf": "2026-12-15",
-   "labsWith": 21,
-   "totalUsd": 147598220052,
-   "fit": {
-    "n": 10,
-    "a": 10.0971,
-    "b": 0.4542,
-    "rmseLog10": 0.789,
-    "factor": 6.15,
-    "orLo": 1e-06,
-    "orHi": 0.230934,
-    "labs": [
-     "l_anthropic",
-     "l_cohere",
-     "l_deepseek",
-     "l_minimax",
-     "l_mistral-ai",
-     "l_moonshot-ai",
-     "l_openai",
-     "l_thinking-machines-lab",
-     "l_upstage",
-     "l_z-ai-zhipu-ai"
-    ]
+   "labsWith": 16,
+   "totalUsd": 167459414078.76947,
+   "byBasis": {
+    "published": 12,
+    "company": 0,
+    "analyst": 2,
+    "signals": 2
    },
-   "labsPublished": 12,
-   "labsEstimated": 9,
+   "notCounted": 7,
+   "signals": [
+    {
+     "who": "OpenRouter",
+     "measure": "OpenRouter share of spend, November 2026",
+     "date": "2026-11-30",
+     "n": 10,
+     "factor": 14.24
+    },
+    {
+     "who": "Similarweb (via OfficeChai)",
+     "measure": "share of worldwide gen-AI chatbot website traffic (visits), Nov 2026; Perplexity 0.8% excluded (not a lab)",
+     "date": "2026-12-10",
+     "n": 3,
+     "factor": 3.47
+    },
+    {
+     "who": "Ramp AI Index",
+     "measure": "share of US businesses on Ramp (85,000+ sample) with paid spend on the provider (AI adoption by provider), Nov 2026",
+     "date": "2026-11-30",
+     "n": 4,
+     "factor": 1.68
+    },
+    {
+     "who": "Ramp AI Index",
+     "measure": "share of AI token (API) spend among businesses on Ramp, week ending 2026-12-11",
+     "date": "2026-12-11",
+     "n": 3,
+     "factor": 2.54
+    }
+   ],
    "orName": "all November 2026 spend on OpenRouter",
    "orSource": "OpenRouter, State of AI 2026, chart II.6",
    "orUrl": "https://openrouter.ai/state-of-ai-2026.json"
@@ -203,20 +217,38 @@
    "revenue": {
     "usd": 81000000000,
     "basis": "published",
-    "kind": "run-rate",
-    "period": "2026-10-31",
+    "n_sources": 1,
+    "counted": true,
+    "lo": 81000000000,
+    "hi": 81000000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
     "date": "2026-11-19",
-    "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    "kind": "run-rate"
    },
-   "share": 54.87871,
+   "share": 48.36993,
    "revenues": [
+    {
+     "usd": 81000000000,
+     "basis": "analyst estimate",
+     "period": "Annual run rate at end of October 2026",
+     "date": "2026-12-01",
+     "scope": "Anthropic total annual run rate, as cited by analyst Dan Ives",
+     "who": "Dan Ives (as quoted by TIKR)",
+     "counted": true,
+     "verdict": "lab",
+     "used": false,
+     "original": "$81B annual run rate at end of October",
+     "url": "https://www.tikr.com/blog/anthropic-soars-5-as-dan-ives-calls-it-the-first-pure-play-on-the-price-of-intelligence"
+    },
     {
      "usd": 81000000000,
      "basis": "run-rate",
      "period": "2026-10-31",
      "date": "2026-11-19",
      "scope": "Company-wide Run-Rate Revenue (estimated annualized value of revenue-generating activity), as defined in prospectus",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": true,
      "original": "Run-Rate Revenue ~$81B as of 2026-10-31",
      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
@@ -227,7 +259,9 @@
      "period": "2026-Q3",
      "date": "2026-11-19",
      "scope": "Total GAAP revenue, three months ended 2026-09-30 (unaudited quarterly table); annualised = x4",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": false,
      "original": "$16,956M Q3 2026",
      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
@@ -238,7 +272,9 @@
      "period": "2026-Q2",
      "date": "2026-11-19",
      "scope": "Total GAAP revenue, three months ended 2026-06-30; annualised = x4",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": false,
      "original": "$11,555M Q2 2026",
      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
@@ -249,10 +285,25 @@
      "period": "2026-Q1",
      "date": "2026-11-19",
      "scope": "Total GAAP revenue, three months ended 2026-03-31; annualised = x4",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": false,
      "original": "$4,731M Q1 2026",
      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    },
+    {
+     "usd": 80000000000,
+     "basis": "analyst estimate",
+     "period": "Annualized revenue at end of October 2026",
+     "date": "2026-11-01",
+     "scope": "Anthropic total annualized revenue (Sacra estimate); page date approximated to the estimate month",
+     "who": "Sacra",
+     "counted": true,
+     "verdict": "lab",
+     "used": false,
+     "original": "$80B annualized revenue, end of October 2026",
+     "url": "https://sacra.com/c/anthropic"
     },
     {
      "usd": 67200000000,
@@ -260,7 +311,9 @@
      "period": "2026-Q3",
      "date": "2026-10-15",
      "scope": "Q3 2026 revenue told to prospective investors (pre-filing); annualised = x4",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": false,
      "original": "$16.8B Q3 2026",
      "url": "https://news.bgov.com/us-law-week/anthropic-revenue-hits-16-8-billion-in-quarter-before-ipo"
@@ -271,10 +324,123 @@
      "period": "2026-07",
      "date": "2026-08-18",
      "scope": "Company-wide revenue run rate",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": false,
      "original": "$65B run rate, end of July 2026",
      "url": "https://news.bgov.com/financial-accounting/anthropic-revenue-run-rate-surpasses-65-billion-ahead-of-ipo"
+    },
+    {
+     "usd": 65000000000,
+     "basis": "analyst estimate",
+     "period": "Run rate at end of July 2026",
+     "date": "2026-08-18",
+     "scope": "Anthropic total annualized revenue, per people familiar (investor update)",
+     "who": "Bloomberg News (anonymous sources)",
+     "counted": true,
+     "verdict": "lab",
+     "used": false,
+     "original": "$65B run rate by end of July",
+     "url": "https://news.bgov.com/legal-ops-and-tech/anthropic-revenue-run-rate-surpasses-65-billion-ahead-of-ipo"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 23.0934,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": false
+    },
+    {
+     "kind": "web traffic share",
+     "value": 13.2,
+     "unit": "pct",
+     "measure": "share of worldwide gen-AI chatbot website traffic (visits), Nov 2026; Perplexity 0.8% excluded (not a lab)",
+     "who": "Similarweb (via OfficeChai)",
+     "date": "2026-12-10",
+     "url": "https://officechai.com/ai/claude-takes-share-from-both-chatgpt-and-gemini-in-generative-ai-traffic-in-november-2026-similarweb-data/",
+     "calibrated": true,
+     "factor": 3.47,
+     "used": false
+    },
+    {
+     "kind": "enterprise spend share",
+     "value": 45.6,
+     "unit": "pct",
+     "measure": "share of US businesses on Ramp (85,000+ sample) with paid spend on the provider (AI adoption by provider), Nov 2026",
+     "who": "Ramp AI Index",
+     "date": "2026-11-30",
+     "url": "https://ramp.com/data/ai-index",
+     "calibrated": true,
+     "factor": 1.68,
+     "used": false
+    },
+    {
+     "kind": "enterprise spend share",
+     "value": 58.1,
+     "unit": "pct",
+     "measure": "share of AI token (API) spend among businesses on Ramp, week ending 2026-12-11",
+     "who": "Ramp AI Index",
+     "date": "2026-12-11",
+     "url": "https://ramp.com/data/ai-index",
+     "calibrated": true,
+     "factor": 2.54,
+     "used": false
+    },
+    {
+     "kind": "enterprise spend share",
+     "value": 55,
+     "unit": "pct",
+     "measure": "share of enterprise LLM API spend, 2026 (Menlo Ventures enterprise survey; Menlo is an Anthropic investor)",
+     "who": "Menlo Ventures",
+     "date": "2026-11-03",
+     "url": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "gateway share",
+     "value": 40,
+     "unit": "pct",
+     "measure": "share of paid spend on Vercel AI Gateway, Nov 2026 (Z.ai + Moonshot combined 25%, not split)",
+     "who": "Vercel AI Gateway (State of Production AI 2026)",
+     "date": "2026-12-09",
+     "url": "https://vercel.com/blog/the-state-of-production-ai-in-2026",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "gateway share",
+     "value": 26,
+     "unit": "pct",
+     "measure": "share of token volume on Vercel AI Gateway, Apr 2026",
+     "who": "Vercel AI Gateway Production Index",
+     "date": "2026-05-12",
+     "url": "https://vercel.com/blog/ai-gateway-production-index",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "gateway share",
+     "value": 61,
+     "unit": "pct",
+     "measure": "share of spend (market-rate cost) on Vercel AI Gateway, Apr 2026",
+     "who": "Vercel AI Gateway Production Index",
+     "date": "2026-05-12",
+     "url": "https://vercel.com/blog/ai-gateway-production-index",
+     "calibrated": false,
+     "factor": null,
+     "used": false
     }
    ],
    "orShare": 23.0934,
@@ -330,12 +496,15 @@
    "revenue": {
     "usd": 50000000000,
     "basis": "published",
-    "kind": "run-rate",
-    "period": "2026-11",
+    "n_sources": 1,
+    "counted": true,
+    "lo": 50000000000,
+    "hi": 50000000000,
+    "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
     "date": "2026-12-04",
-    "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
+    "kind": "run-rate"
    },
-   "share": 33.87575,
+   "share": 29.85798,
    "revenues": [
     {
      "usd": 50000000000,
@@ -343,7 +512,9 @@
      "period": "2026-11",
      "date": "2026-12-04",
      "scope": "Company-wide annualized revenue (WSJ sources)",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": true,
      "original": "~$50B annualized, end of November 2026",
      "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
@@ -354,10 +525,38 @@
      "period": "2026-10",
      "date": "2026-10-08",
      "scope": "Company-wide annualized revenue based on current performance (FT via Bloomberg Gov)",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": false,
      "original": "~$50B annualized",
      "url": "https://news.bgov.com/artificial-intelligence/openais-annualized-revenue-nears-50-billion-ft-says"
+    },
+    {
+     "usd": 50000000000,
+     "basis": "analyst estimate",
+     "period": "Current annualized pace, early October 2026",
+     "date": "2026-10-08",
+     "scope": "OpenAI total annualized revenue",
+     "who": "Financial Times (anonymous sources), via Bloomberg Law",
+     "counted": true,
+     "verdict": "lab",
+     "used": false,
+     "original": "roughly $50B annualized",
+     "url": "https://news.bgov.com/artificial-intelligence/openais-annualized-revenue-nears-50-billion-ft-says"
+    },
+    {
+     "usd": 50000000000,
+     "basis": "analyst estimate",
+     "period": "Annualized revenue, September 2026",
+     "date": "2026-09-30",
+     "scope": "OpenAI total annualized revenue (Sacra estimate); page date approximated to estimate month",
+     "who": "Sacra",
+     "counted": true,
+     "verdict": "lab",
+     "used": false,
+     "original": "$50B annualized, September 2026",
+     "url": "https://www.sacra.com/c/openai"
     },
     {
      "usd": 70000000000,
@@ -365,10 +564,25 @@
      "period": "2026-09",
      "date": "2026-09-29",
      "scope": "Annualized recurring revenue (Axios source); later reported as a different measure than the ~$50B figure",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": false,
      "original": "ARR approaching $70B",
      "url": "https://www.ksl.com/article/51630023/openai-annualized-recurring-revenue-nears-70-billion-source-says"
+    },
+    {
+     "usd": 70000000000,
+     "basis": "analyst estimate",
+     "period": "Current annualized pace, late September 2026",
+     "date": "2026-09-29",
+     "scope": "OpenAI total annualized revenue",
+     "who": "Axios (anonymous sources), via Bloomberg Law",
+     "counted": true,
+     "verdict": "lab",
+     "used": false,
+     "original": "nearly $70B annualized",
+     "url": "https://news.bgov.com/artificial-intelligence/openais-annualized-revenue-nears-70-billion-axios-says"
     },
     {
      "usd": 26800000000,
@@ -376,7 +590,9 @@
      "period": "2026-Q2",
      "date": "2026-08-18",
      "scope": "Company revenue Q2 2026 shared with investors (WSJ); annualised = x4",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": false,
      "original": "$6.7B Q2 2026",
      "url": "https://cryptobriefing.com/openai-revenue-6-7-billion-q2-2026/"
@@ -387,10 +603,146 @@
      "period": "2026-Q1",
      "date": "2026-06-20",
      "scope": "Company revenue Q1 2026 from shareholder documents (The Information); annualised = x4",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": false,
      "original": "$5.7B Q1 2026",
      "url": "https://the-decoder.com/openai-tripled-revenue-to-5-7-billion-in-q1-but-burned-through-3-7-billion-to-get-there/"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 4.1262,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": false
+    },
+    {
+     "kind": "web traffic share",
+     "value": 55.6,
+     "unit": "pct",
+     "measure": "share of worldwide gen-AI chatbot website traffic (visits), Nov 2026; Perplexity 0.8% excluded (not a lab)",
+     "who": "Similarweb (via OfficeChai)",
+     "date": "2026-12-10",
+     "url": "https://officechai.com/ai/claude-takes-share-from-both-chatgpt-and-gemini-in-generative-ai-traffic-in-november-2026-similarweb-data/",
+     "calibrated": true,
+     "factor": 3.47,
+     "used": false
+    },
+    {
+     "kind": "enterprise spend share",
+     "value": 40.6,
+     "unit": "pct",
+     "measure": "share of US businesses on Ramp (85,000+ sample) with paid spend on the provider (AI adoption by provider), Nov 2026",
+     "who": "Ramp AI Index",
+     "date": "2026-11-30",
+     "url": "https://ramp.com/data/ai-index",
+     "calibrated": true,
+     "factor": 1.68,
+     "used": false
+    },
+    {
+     "kind": "enterprise spend share",
+     "value": 36.5,
+     "unit": "pct",
+     "measure": "share of AI token (API) spend among businesses on Ramp, week ending 2026-12-11",
+     "who": "Ramp AI Index",
+     "date": "2026-12-11",
+     "url": "https://ramp.com/data/ai-index",
+     "calibrated": true,
+     "factor": 2.54,
+     "used": false
+    },
+    {
+     "kind": "enterprise spend share",
+     "value": 31,
+     "unit": "pct",
+     "measure": "share of enterprise LLM API spend, 2026 (Menlo Ventures enterprise survey; Menlo is an Anthropic investor)",
+     "who": "Menlo Ventures",
+     "date": "2026-11-03",
+     "url": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "consumer mau",
+     "value": 900000000.0,
+     "unit": "users/week",
+     "measure": "ChatGPT weekly active users, worldwide (company-stated)",
+     "who": "OpenAI (via TechCrunch)",
+     "date": "2026-02-27",
+     "url": "https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "consumer mau",
+     "value": 1000000000.0,
+     "unit": "users/week",
+     "measure": "OpenAI 'active users' across ChatGPT, Codex and ChatGPT Work (period not stated by OpenAI; compared by AFP to the weekly figure); company-wide, not ChatGPT-only",
+     "who": "OpenAI blog (via AFP/BNN Bloomberg)",
+     "date": "2026-07-31",
+     "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/07/31/openai-says-has-more-than-1-billion-active-users/",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "consumer mau",
+     "value": 1000000000.0,
+     "unit": "users/month",
+     "measure": "ChatGPT mobile app monthly active users, worldwide (third-party estimate)",
+     "who": "Sensor Tower (State of AI 2026)",
+     "date": "2026-06-16",
+     "url": "https://sensortower.com/press/sensor-tower-state-of-ai-2026-report-global-time-spent-on-generative-ai-apps-projected-to-more-than-double-year-over-year",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "gateway share",
+     "value": 13,
+     "unit": "pct",
+     "measure": "share of paid spend on Vercel AI Gateway, Nov 2026 (Z.ai + Moonshot combined 25%, not split)",
+     "who": "Vercel AI Gateway (State of Production AI 2026)",
+     "date": "2026-12-09",
+     "url": "https://vercel.com/blog/the-state-of-production-ai-in-2026",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "gateway share",
+     "value": 13,
+     "unit": "pct",
+     "measure": "share of token volume on Vercel AI Gateway, Apr 2026",
+     "who": "Vercel AI Gateway Production Index",
+     "date": "2026-05-12",
+     "url": "https://vercel.com/blog/ai-gateway-production-index",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "gateway share",
+     "value": 12,
+     "unit": "pct",
+     "measure": "share of spend (market-rate cost) on Vercel AI Gateway, Apr 2026",
+     "who": "Vercel AI Gateway Production Index",
+     "date": "2026-05-12",
+     "url": "https://vercel.com/blog/ai-gateway-production-index",
+     "calibrated": false,
+     "factor": null,
+     "used": false
     }
    ],
    "orShare": 4.1262,
@@ -442,13 +794,152 @@
     }
    ],
    "revenue": {
-    "usd": 4262522198,
-    "basis": "estimated",
-    "outsideRange": false,
-    "fromOrShare": 9.3497
+    "usd": 24590596359,
+    "basis": "signals",
+    "n_sources": 3,
+    "factor": 2.79,
+    "counted": true,
+    "lo": 6682444351,
+    "hi": 28011914353
    },
-   "share": 2.88792,
-   "revenues": [],
+   "share": 14.68451,
+   "revenues": [
+    {
+     "usd": 12000000000,
+     "basis": "analyst estimate",
+     "period": "Q2 2026 annualized run-rate",
+     "date": "2026-08-15",
+     "scope": "'Gemini' run-rate, scope undefined; figure UNATTRIBUTED on a blog, low confidence (Alphabet discloses no Gemini $ figure, only '+800% YoY' for gen-AI-model products in Q1 2026)",
+     "who": "Monetary Elite (blog, no source named)",
+     "counted": false,
+     "verdict": "unsourced",
+     "used": false,
+     "original": "$12B annualized run-rate in Q2",
+     "url": "https://www.monetaryelite.com/2026/08/15/googles-ai-reshuffle-is-a-tpu-war/"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 9.3497,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": true
+    },
+    {
+     "kind": "web traffic share",
+     "value": 23.6,
+     "unit": "pct",
+     "measure": "share of worldwide gen-AI chatbot website traffic (visits), Nov 2026; Perplexity 0.8% excluded (not a lab)",
+     "who": "Similarweb (via OfficeChai)",
+     "date": "2026-12-10",
+     "url": "https://officechai.com/ai/claude-takes-share-from-both-chatgpt-and-gemini-in-generative-ai-traffic-in-november-2026-similarweb-data/",
+     "calibrated": true,
+     "factor": 3.47,
+     "used": true
+    },
+    {
+     "kind": "enterprise spend share",
+     "value": 2.5,
+     "unit": "pct",
+     "measure": "share of AI token (API) spend among businesses on Ramp, week ending 2026-12-11",
+     "who": "Ramp AI Index",
+     "date": "2026-12-11",
+     "url": "https://ramp.com/data/ai-index",
+     "calibrated": true,
+     "factor": 2.54,
+     "used": true
+    },
+    {
+     "kind": "enterprise spend share",
+     "value": 9,
+     "unit": "pct",
+     "measure": "share of enterprise LLM API spend, 2026 (Menlo Ventures enterprise survey; Menlo is an Anthropic investor)",
+     "who": "Menlo Ventures",
+     "date": "2026-11-03",
+     "url": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "tokens month",
+     "value": 1382400000000000.0,
+     "unit": "tokens/month",
+     "measure": "Google first-party model APIs incl. Gemini direct API, 'nearly 32 billion tokens per minute' x 43,200 min (30 days); API only, not all surfaces",
+     "who": "Alphabet (Sundar Pichai, Q3 2026 earnings)",
+     "date": "2026-10-28",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "tokens month",
+     "value": 3200000000000000.0,
+     "unit": "tokens/month",
+     "measure": "all Google surfaces and products, tokens processed per month (I/O keynote)",
+     "who": "Google (Sundar Pichai, I/O 2026)",
+     "date": "2026-05-20",
+     "url": "https://www.shacknews.com/article/149205/google-3-2-quadrillion-monthly-ai-tokens?amphtml=1",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "consumer mau",
+     "value": 1000000000.0,
+     "unit": "users/month",
+     "measure": "Gemini app monthly active users, worldwide",
+     "who": "Alphabet (Q3 2026 earnings)",
+     "date": "2026-10-28",
+     "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "gateway share",
+     "value": 8,
+     "unit": "pct",
+     "measure": "share of paid spend on Vercel AI Gateway, Nov 2026 (Z.ai + Moonshot combined 25%, not split)",
+     "who": "Vercel AI Gateway (State of Production AI 2026)",
+     "date": "2026-12-09",
+     "url": "https://vercel.com/blog/the-state-of-production-ai-in-2026",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "gateway share",
+     "value": 38,
+     "unit": "pct",
+     "measure": "share of token volume on Vercel AI Gateway, Apr 2026",
+     "who": "Vercel AI Gateway Production Index",
+     "date": "2026-05-12",
+     "url": "https://vercel.com/blog/ai-gateway-production-index",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "gateway share",
+     "value": 21,
+     "unit": "pct",
+     "measure": "share of spend (market-rate cost) on Vercel AI Gateway, Apr 2026",
+     "who": "Vercel AI Gateway Production Index",
+     "date": "2026-05-12",
+     "url": "https://vercel.com/blog/ai-gateway-production-index",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    }
+   ],
    "orShare": 9.3497,
    "valuation": {
     "status": "division",
@@ -496,13 +987,56 @@
     }
    ],
    "revenue": {
-    "usd": 1167014290,
-    "basis": "estimated",
-    "outsideRange": false,
-    "fromOrShare": 0.5396
+    "usd": 1362419586,
+    "basis": "signals",
+    "n_sources": 2,
+    "factor": 4.33,
+    "counted": false,
+    "lo": 1305640076,
+    "hi": 1419199097
    },
-   "share": 0.79067,
-   "revenues": [],
+   "share": null,
+   "revenues": [
+    {
+     "usd": 5000000000,
+     "basis": "analyst estimate",
+     "period": "Calendar year 2027 FORECAST",
+     "date": "2026-09-20",
+     "scope": "Muse (Meta AI agent) subscription revenue forecast; Meta discloses no AI revenue",
+     "who": "Wedbush (via CryptoBriefing)",
+     "counted": false,
+     "verdict": "forecast",
+     "used": false,
+     "original": "about $5B by 2027",
+     "url": "https://cryptobriefing.com/meta-muse-115m-subscribers-28b-revenue/"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 0.5396,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": true
+    },
+    {
+     "kind": "web traffic share",
+     "value": 1.1,
+     "unit": "pct",
+     "measure": "share of worldwide gen-AI chatbot website traffic (visits), Nov 2026; Perplexity 0.8% excluded (not a lab)",
+     "who": "Similarweb (via OfficeChai)",
+     "date": "2026-12-10",
+     "url": "https://officechai.com/ai/claude-takes-share-from-both-chatgpt-and-gemini-in-generative-ai-traffic-in-november-2026-similarweb-data/",
+     "calibrated": true,
+     "factor": 3.47,
+     "used": true
+    }
+   ],
    "orShare": 0.5396,
    "valuation": {
     "status": "division",
@@ -551,7 +1085,22 @@
    ],
    "revenue": null,
    "share": null,
-   "revenues": [],
+   "revenues": [
+    {
+     "usd": 25000000000,
+     "basis": "company ai runrate",
+     "period": "Quarter ended 2026-06-30 (Q2 2026); company-stated run rate",
+     "date": "2026-07-30",
+     "scope": "AWS AI revenue (AI infrastructure, Bedrock incl. third-party models, AI services); not Nova first-party models only",
+     "who": "Amazon (Andy Jassy, CEO)",
+     "counted": false,
+     "verdict": "wider",
+     "used": false,
+     "original": "AI revenue run rate over $25B, triple-digit YoY growth",
+     "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-aws-revenue-growth-q2-2026-earnings"
+    }
+   ],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -599,23 +1148,67 @@
     }
    ],
    "revenue": {
-    "usd": 1652290950,
-    "basis": "estimated",
-    "outsideRange": false,
-    "fromOrShare": 1.1603
+    "usd": 5000720499,
+    "basis": "signals",
+    "n_sources": 4,
+    "factor": 2.18,
+    "counted": true,
+    "lo": 2136501942,
+    "hi": 17733925886
    },
-   "share": 1.11945,
+   "share": 2.98623,
    "revenues": [
+    {
+     "usd": 28088000000,
+     "basis": "company ai runrate",
+     "period": "Quarter ended 2026-09-30 (Q3 2026); quarterly revenue x4",
+     "date": "2026-10-21",
+     "scope": "SpaceX Super Intelligence segment, 'SI solutions and infrastructure' line (excl. X advertising): includes cloud compute contracts (Anthropic, Google, Reflection AI), Cursor (acquired) and Grok; Grok not broken out",
+     "who": "SpaceX (Q3 2026 results, reported by Pulse 2.0)",
+     "counted": false,
+     "verdict": "wider",
+     "used": false,
+     "original": "$7.02B SI solutions and infrastructure in the quarter (SI total $7.56B)",
+     "url": "https://pulse2.com/spacex-q3-revenue-surges-161-to-14-6-billion-as-super-intelligence-and-starlink-growth-accelerate/"
+    },
     {
      "usd": 30000000000,
      "basis": "quarter",
      "period": "2026-Q3",
      "date": "2026-10-20",
      "scope": "SpaceX 'Super Intelligence' segment (xAI): Grok + acquired Cursor + neocloud compute rentals; NOT Grok/model-only; annualised = x4",
+     "who": null,
      "counted": false,
+     "verdict": "wider",
      "used": false,
      "original": "$7.5B Q3 2026 segment revenue (other outlets: $7.56B)",
      "url": "https://techcrunch.com/2026/10/20/spacexs-ai-business-is-beating-expectations/"
+    },
+    {
+     "usd": 3272000000,
+     "basis": "company ai runrate",
+     "period": "Quarter ended 2026-03-31 (Q1 2026); quarterly revenue x4",
+     "date": "2026-05-21",
+     "scope": "xAI segment of SpaceX (S-1): Grok subscriptions, API, data licensing AND X platform advertising",
+     "who": "SpaceX S-1 (reported by PitchBook News)",
+     "counted": false,
+     "verdict": "wider",
+     "used": false,
+     "original": "$818M revenue in Q1 2026",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/financials-look-reckless-lifting-xai-000608351.html"
+    },
+    {
+     "usd": 3200000000,
+     "basis": "company ai runrate",
+     "period": "Calendar year 2025 (reported annual revenue)",
+     "date": "2026-05-21",
+     "scope": "xAI segment of SpaceX (S-1), incl. X platform advertising",
+     "who": "SpaceX S-1 (reported by PitchBook News)",
+     "counted": false,
+     "verdict": "wider",
+     "used": false,
+     "original": "$3.2B revenue in 2025",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/financials-look-reckless-lifting-xai-000608351.html"
     },
     {
      "usd": 465000000,
@@ -623,10 +1216,86 @@
      "period": "FY2025",
      "date": "2026-05-20",
      "scope": "'AI solutions and infrastructure revenue' in SpaceX IPO filing (xAI's $3.2B 2025 revenue includes X advertising)",
+     "who": null,
      "counted": false,
+     "verdict": "wider",
      "used": false,
      "original": "$465M FY2025",
      "url": "https://techcrunch.com/2026/05/20/xai-burned-6-4b-last-year-spacexs-ipo-filing-shows-why-the-spending-is-far-from-over/"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 1.1603,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": true
+    },
+    {
+     "kind": "web traffic share",
+     "value": 1.8,
+     "unit": "pct",
+     "measure": "share of worldwide gen-AI chatbot website traffic (visits), Nov 2026; Perplexity 0.8% excluded (not a lab)",
+     "who": "Similarweb (via OfficeChai)",
+     "date": "2026-12-10",
+     "url": "https://officechai.com/ai/claude-takes-share-from-both-chatgpt-and-gemini-in-generative-ai-traffic-in-november-2026-similarweb-data/",
+     "calibrated": true,
+     "factor": 3.47,
+     "used": true
+    },
+    {
+     "kind": "enterprise spend share",
+     "value": 8.2,
+     "unit": "pct",
+     "measure": "share of US businesses on Ramp (85,000+ sample) with paid spend on the provider (AI adoption by provider), Nov 2026",
+     "who": "Ramp AI Index",
+     "date": "2026-11-30",
+     "url": "https://ramp.com/data/ai-index",
+     "calibrated": true,
+     "factor": 1.68,
+     "used": true
+    },
+    {
+     "kind": "enterprise spend share",
+     "value": 2.6,
+     "unit": "pct",
+     "measure": "share of AI token (API) spend among businesses on Ramp, week ending 2026-12-11",
+     "who": "Ramp AI Index",
+     "date": "2026-12-11",
+     "url": "https://ramp.com/data/ai-index",
+     "calibrated": true,
+     "factor": 2.54,
+     "used": true
+    },
+    {
+     "kind": "consumer mau",
+     "value": 117000000.0,
+     "unit": "users/month",
+     "measure": "Grok monthly active users incl. Grok inside X (SpaceX IPO filing)",
+     "who": "SpaceX IPO filing (via Pulse 2.0)",
+     "date": "2026-05-27",
+     "url": "https://pulse2.com/spacex-grok-reaches-117-million-users-as-ai-push-accelerates/",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "gateway share",
+     "value": 10,
+     "unit": "pct",
+     "measure": "share of token volume on Vercel AI Gateway, Apr 2026",
+     "who": "Vercel AI Gateway Production Index",
+     "date": "2026-05-12",
+     "url": "https://vercel.com/blog/ai-gateway-production-index",
+     "calibrated": false,
+     "factor": null,
+     "used": false
     }
    ],
    "orShare": 1.1603,
@@ -679,6 +1348,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private",
@@ -730,12 +1400,15 @@
    "revenue": {
     "usd": 100000000,
     "basis": "published",
-    "kind": "run-rate",
-    "period": "2026-09",
+    "n_sources": 1,
+    "counted": true,
+    "lo": 100000000,
+    "hi": 100000000,
+    "url": "https://www.arr.club/signal/thinking-machines-100m-run-rate-tinker-oct-2026",
     "date": "2026-10-22",
-    "url": "https://www.arr.club/signal/thinking-machines-100m-run-rate-tinker-oct-2026"
+    "kind": "run-rate"
    },
-   "share": 0.06775,
+   "share": 0.05972,
    "revenues": [
     {
      "usd": 100000000,
@@ -743,10 +1416,26 @@
      "period": "2026-09",
      "date": "2026-10-22",
      "scope": "Annual revenue run-rate on Tinker fine-tuning API (TechCrunch source, Sept 2026); 'over' $100M",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": true,
      "original": "> $100M run-rate",
      "url": "https://www.arr.club/signal/thinking-machines-100m-run-rate-tinker-oct-2026"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 0.1292,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": false
     }
    ],
    "orShare": 0.1292,
@@ -798,13 +1487,30 @@
     }
    ],
    "revenue": {
-    "usd": 737612205,
-    "basis": "estimated",
-    "outsideRange": false,
-    "fromOrShare": 0.1965
+    "usd": 516813607,
+    "basis": "signals",
+    "n_sources": 1,
+    "factor": 14.24,
+    "counted": false,
+    "lo": 516813607,
+    "hi": 516813607
    },
-   "share": 0.49974,
+   "share": null,
    "revenues": [],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 0.1965,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": true
+    }
+   ],
    "orShare": 0.1965,
    "valuation": {
     "status": "division",
@@ -838,6 +1544,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private"
@@ -869,6 +1576,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private",
@@ -909,7 +1617,15 @@
      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     }
    ],
-   "revenue": null,
+   "revenue": {
+    "usd": 118694552,
+    "basis": "signals",
+    "n_sources": 1,
+    "factor": 3.47,
+    "counted": false,
+    "lo": 118694552,
+    "hi": 118694552
+   },
    "share": null,
    "revenues": [
     {
@@ -918,10 +1634,39 @@
      "period": "2026-03 (FY26 Q3)",
      "date": "2026-04-29",
      "scope": "Microsoft company-wide 'AI business' (Azure AI incl. OpenAI-model usage, Copilot, etc.), not the Microsoft AI (MAI) lab alone",
+     "who": null,
      "counted": false,
+     "verdict": "wider",
      "used": false,
      "original": "AI business annual revenue run rate > $37B",
      "url": "https://www.microsoft.com/en-us/investor/earnings/FY-2026-Q3/press-release-webcast"
+    },
+    {
+     "usd": 37000000000,
+     "basis": "company ai runrate",
+     "period": "Quarter ended 2026-03-31 (FY26 Q3); company-stated annual revenue run rate",
+     "date": "2026-04-29",
+     "scope": "Microsoft's whole 'AI business' (Azure AI incl. resold OpenAI models, Copilot, Foundry); not Microsoft AI (MAI) first-party models only",
+     "who": "Microsoft (Satya Nadella, CEO)",
+     "counted": false,
+     "verdict": "wider",
+     "used": false,
+     "original": "$37B annual revenue run rate, +123% YoY",
+     "url": "https://news.microsoft.com/source/2026/04/29/microsoft-cloud-and-ai-strength-fuels-third-quarter-results/"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "web traffic share",
+     "value": 0.1,
+     "unit": "pct",
+     "measure": "share of worldwide gen-AI chatbot website traffic (visits), Nov 2026; Perplexity 0.8% excluded (not a lab)",
+     "who": "Similarweb (via OfficeChai)",
+     "date": "2026-12-10",
+     "url": "https://officechai.com/ai/claude-takes-share-from-both-chatgpt-and-gemini-in-generative-ai-traffic-in-november-2026-similarweb-data/",
+     "calibrated": true,
+     "factor": 3.47,
+     "used": true
     }
    ],
    "orShare": null,
@@ -957,6 +1702,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "public",
@@ -989,6 +1735,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -1013,6 +1760,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private",
@@ -1048,6 +1796,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private"
@@ -1070,6 +1819,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private"
@@ -1117,12 +1867,15 @@
    "revenue": {
     "usd": 1000000000,
     "basis": "published",
-    "kind": "run-rate",
-    "period": "2026-08",
+    "n_sources": 1,
+    "counted": true,
+    "lo": 1000000000,
+    "hi": 1000000000,
+    "url": "https://aiweekly.co/alerts/moonshot-ai-tells-investors-arr-topped-1b-in-august-targets-2b-by-end-of-2026",
     "date": "2026-09-11",
-    "url": "https://aiweekly.co/alerts/moonshot-ai-tells-investors-arr-topped-1b-in-august-targets-2b-by-end-of-2026"
+    "kind": "run-rate"
    },
-   "share": 0.67751,
+   "share": 0.59716,
    "revenues": [
     {
      "usd": 1000000000,
@@ -1130,10 +1883,63 @@
      "period": "2026-08",
      "date": "2026-09-11",
      "scope": "Annualized revenue told to investors (Bloomberg)",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": true,
      "original": "annualized revenue > $1B, August 2026",
      "url": "https://aiweekly.co/alerts/moonshot-ai-tells-investors-arr-topped-1b-in-august-targets-2b-by-end-of-2026"
+    },
+    {
+     "usd": 1000000000,
+     "basis": "analyst estimate",
+     "period": "Annualized revenue, August 2026",
+     "date": "2026-09-01",
+     "scope": "Moonshot AI total annualized revenue (Kimi app + API); page date approximated",
+     "who": "Sacra",
+     "counted": true,
+     "verdict": "lab",
+     "used": false,
+     "original": "$1B annualized, August 2026",
+     "url": "https://sacra.com/c/moonshot-ai/"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 5.4632,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": false
+    },
+    {
+     "kind": "enterprise spend share",
+     "value": 0.1,
+     "unit": "pct",
+     "measure": "share of AI token (API) spend among businesses on Ramp, week ending 2026-12-11",
+     "who": "Ramp AI Index",
+     "date": "2026-12-11",
+     "url": "https://ramp.com/data/ai-index",
+     "calibrated": true,
+     "factor": 2.54,
+     "used": false
+    },
+    {
+     "kind": "consumer mau",
+     "value": 7294600.0,
+     "unit": "users/month",
+     "measure": "Kimi native app MAU, China, Jun 2026",
+     "who": "QuestMobile (H1 2026 AI-native app ranking, via HK01)",
+     "date": "2026-08-06",
+     "url": "https://global.hk01.com/%E7%83%AD%E7%88%86%E8%AF%9D%E9%A2%98/60377351/",
+     "calibrated": false,
+     "factor": null,
+     "used": false
     }
    ],
    "orShare": 5.4632,
@@ -1187,20 +1993,38 @@
    "revenue": {
     "usd": 800000000,
     "basis": "published",
-    "kind": "run-rate",
-    "period": "2026-08",
+    "n_sources": 1,
+    "counted": true,
+    "lo": 800000000,
+    "hi": 800000000,
+    "url": "https://www.yicaiglobal.com/news/minimaxs-shares-rise-after-chinese-ai-firm-narrows-loss-grows-revenue-in-first-half",
     "date": "2026-08-27",
-    "url": "https://www.yicaiglobal.com/news/minimaxs-shares-rise-after-chinese-ai-firm-narrows-loss-grows-revenue-in-first-half"
+    "kind": "run-rate"
    },
-   "share": 0.54201,
+   "share": 0.47773,
    "revenues": [
+    {
+     "usd": 800000000,
+     "basis": "analyst estimate",
+     "period": "Annualized revenue, August 2026",
+     "date": "2026-09-01",
+     "scope": "MiniMax total annualized revenue; page date approximated",
+     "who": "Sacra",
+     "counted": true,
+     "verdict": "lab",
+     "used": false,
+     "original": "$800M annualized, August 2026",
+     "url": "https://sacra.com/c/minimax/"
+    },
     {
      "usd": 800000000,
      "basis": "run-rate",
      "period": "2026-08",
      "date": "2026-08-27",
      "scope": "Annual recurring revenue stated by CEO on earnings call",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": true,
      "original": "ARR > US$800M, August 2026",
      "url": "https://www.yicaiglobal.com/news/minimaxs-shares-rise-after-chinese-ai-firm-narrows-loss-grows-revenue-in-first-half"
@@ -1211,10 +2035,39 @@
      "period": "2026-H1",
      "date": "2026-08-26",
      "scope": "Total IFRS revenue, six months ended 2026-06-30; annualised = x2",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": false,
      "original": "US$116.6M H1 2026",
      "url": "https://www.minimax.io/news/minimax-announces-first-half-2026-financial-results-1787744160"
+    },
+    {
+     "usd": 1000000000,
+     "basis": "analyst estimate",
+     "period": "Year-end 2026 ARR (forecast)",
+     "date": "2026-08-05",
+     "scope": "MiniMax ARR forecast for end-2026 (forward estimate, not realized)",
+     "who": "Goldman Sachs (via IndexBox)",
+     "counted": false,
+     "verdict": "forecast",
+     "used": false,
+     "original": "year-end ARR estimate US$1B",
+     "url": "https://www.indexbox.io/blog/goldman-sachs-raises-china-ai-model-market-forecast-to-13b/"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 0.2086,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": false
     }
    ],
    "orShare": 0.2086,
@@ -1268,20 +2121,38 @@
     }
    ],
    "revenue": {
-    "usd": 1240722261,
-    "basis": "estimated",
-    "outsideRange": false,
-    "fromOrShare": 0.6175
+    "usd": 1624083473,
+    "basis": "signals",
+    "n_sources": 1,
+    "factor": 14.24,
+    "counted": false,
+    "lo": 1624083473,
+    "hi": 1624083473
    },
-   "share": 0.84061,
+   "share": null,
    "revenues": [
+    {
+     "usd": 10684494053,
+     "basis": "company ai runrate",
+     "period": "Quarter ended 2026-09-30; quarterly revenue x4",
+     "date": "2026-11-20",
+     "scope": "Alibaba Cloud 'AI-related product revenue' (external cloud AI products incl. Model Studio/Qwen API and AI compute)",
+     "who": "Alibaba Group (results, reported by Vested Finance)",
+     "counted": false,
+     "verdict": "wider",
+     "used": false,
+     "original": "RMB 17.9B in the quarter",
+     "url": "https://vestedfinance.com/blog/us-stocks/alibaba-q3-2026/"
+    },
     {
      "usd": 10693462400,
      "basis": "quarter",
      "period": "2026-Q3 (Sep quarter)",
      "date": "2026-11-19",
      "scope": "Alibaba 'AI-related product revenue' (group-wide AI products incl. cloud AI, not Qwen-only), quarter ended 2026-09-30; annualised = x4",
+     "who": null,
      "counted": false,
+     "verdict": "wider",
      "used": false,
      "original": "RMB 17.918B Sep-2026 quarter",
      "url": "https://cryptobriefing.com/alibaba-ai-cloud-revenue-rises-53-percent/"
@@ -1292,10 +2163,50 @@
      "period": "2026-Q2 (Jun quarter)",
      "date": "2026-08-20",
      "scope": "Alibaba 'AI-related product revenue' within AI Cloud, quarter ended 2026-06-30; annualised = x4",
+     "who": null,
      "counted": false,
+     "verdict": "wider",
      "used": false,
      "original": "US$1.8B Jun-2026 quarter",
      "url": "https://www.alibabagroup.com/document-2027233133950140416"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 0.6175,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": true
+    },
+    {
+     "kind": "consumer mau",
+     "value": 158000000.0,
+     "unit": "users/month",
+     "measure": "Qwen (Qianwen) native app active users, China, Sep 2026",
+     "who": "QuestMobile (Q3 2026 AI app report, via TMTPost)",
+     "date": "2026-10-21",
+     "url": "https://www.tmtpost.com/8175750.html",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "consumer mau",
+     "value": 300000000.0,
+     "unit": "users/month",
+     "measure": "Qwen consumer app monthly active users across all platforms (company-stated)",
+     "who": "Alibaba Group (Dec-quarter 2025 results)",
+     "date": "2026-03-19",
+     "url": "https://www.alibabagroup.com/document-1971445322303406080",
+     "calibrated": false,
+     "factor": null,
+     "used": false
     }
    ],
    "orShare": 0.6175,
@@ -1347,12 +2258,15 @@
    "revenue": {
     "usd": 1600000000,
     "basis": "published",
-    "kind": "run-rate",
-    "period": "2026-08",
+    "n_sources": 1,
+    "counted": true,
+    "lo": 1600000000,
+    "hi": 1600000000,
+    "url": "https://www.remio.ai/post/zhipu-ai-arr-hit-1-6-billion-but-the-run-rate-needs-a-reality-check",
     "date": "2026-09-01",
-    "url": "https://www.remio.ai/post/zhipu-ai-arr-hit-1-6-billion-but-the-run-rate-needs-a-reality-check"
+    "kind": "run-rate"
    },
-   "share": 1.08402,
+   "share": 0.95546,
    "revenues": [
     {
      "usd": 284641373,
@@ -1360,7 +2274,9 @@
      "period": "2026-H1",
      "date": "2026-09-01",
      "scope": "Total revenue, six months ended 2026-06-30 (HKEX interim results, RMB 953,892k); annualised = x2",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": false,
      "original": "RMB 954M H1 2026",
      "url": "https://www.caixinglobal.com/2026-09-01/zhipu-revenue-rises-nearly-400-as-cloud-business-gains-ground-102480471.html"
@@ -1371,10 +2287,38 @@
      "period": "2026-08",
      "date": "2026-09-01",
      "scope": "ARR disclosed with interim results (August revenue x12)",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": true,
      "original": "ARR US$1.6B, August 2026",
      "url": "https://www.remio.ai/post/zhipu-ai-arr-hit-1-6-billion-but-the-run-rate-needs-a-reality-check"
+    },
+    {
+     "usd": 2500000000,
+     "basis": "analyst estimate",
+     "period": "Year-end 2026 ARR (forecast)",
+     "date": "2026-08-05",
+     "scope": "Zhipu ARR forecast for end-2026 (forward estimate, not realized)",
+     "who": "Goldman Sachs (via IndexBox)",
+     "counted": false,
+     "verdict": "forecast",
+     "used": false,
+     "original": "year-end ARR estimate US$2.5B",
+     "url": "https://www.indexbox.io/blog/goldman-sachs-raises-china-ai-model-market-forecast-to-13b/"
+    },
+    {
+     "usd": 1000000000,
+     "basis": "analyst estimate",
+     "period": "ARR, July 2026 (monthly revenue x12)",
+     "date": "2026-07-20",
+     "scope": "Zhipu / Z.ai total ARR, monthly revenue annualized",
+     "who": "Bloomberg (reported by eWeek)",
+     "counted": true,
+     "verdict": "lab",
+     "used": false,
+     "original": "on track to reach $1B ARR",
+     "url": "https://www.eweek.com/news/china-z-ai-1-billion-arr-ai-startup-apac/"
     },
     {
      "usd": 1000000000,
@@ -1382,10 +2326,26 @@
      "period": "2026-07",
      "date": "2026-07-17",
      "scope": "Annual recurring revenue (36Kr sources)",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": false,
      "original": "ARR US$1B, July 2026",
      "url": "https://kr-asia.com/chinas-z-ai-reaches-usd-1-billion-in-arr-after-15-fold-growth-in-six-months"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 5.5033,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": false
     }
    ],
    "orShare": 5.5033,
@@ -1431,13 +2391,56 @@
     }
    ],
    "revenue": {
-    "usd": 269455393,
-    "basis": "estimated",
-    "outsideRange": false,
-    "fromOrShare": 0.0214
+    "usd": 69000000,
+    "basis": "analyst",
+    "n_sources": 1,
+    "counted": true,
+    "lo": 69000000,
+    "hi": 69000000
    },
-   "share": 0.18256,
-   "revenues": [],
+   "share": 0.0412,
+   "revenues": [
+    {
+     "usd": 165000000,
+     "basis": "analyst estimate",
+     "period": "2026E annual (forecast); ~RMB1.2B",
+     "date": "2026-04-15",
+     "scope": "StepFun 2026 revenue/ARR forecast; tracker's own USD conversion kept",
+     "who": "CMBI citing Caijing (via China AI Map tracker)",
+     "counted": false,
+     "verdict": "forecast",
+     "used": false,
+     "original": "~RMB1.2B 2026E",
+     "url": "https://china-ai-map.vercel.app/labs/stepfun"
+    },
+    {
+     "usd": 69000000,
+     "basis": "analyst estimate",
+     "period": "Reported revenue as of April 2026 (period not stated; likely 2025)",
+     "date": "2026-04-15",
+     "scope": "StepFun revenue, period unclear",
+     "who": "CMBI citing Caijing (via China AI Map tracker)",
+     "counted": true,
+     "verdict": "lab",
+     "used": true,
+     "original": "~RMB500M",
+     "url": "https://china-ai-map.vercel.app/labs/stepfun"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 0.0214,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": false
+    }
+   ],
    "orShare": 0.0214,
    "valuation": {
     "status": "private"
@@ -1475,13 +2478,42 @@
     }
    ],
    "revenue": {
-    "usd": 923350784,
-    "basis": "estimated",
-    "outsideRange": false,
-    "fromOrShare": 0.3222
+    "usd": 847416510,
+    "basis": "signals",
+    "n_sources": 1,
+    "factor": 14.24,
+    "counted": false,
+    "lo": 847416510,
+    "hi": 847416510
    },
-   "share": 0.62558,
+   "share": null,
    "revenues": [],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 0.3222,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": true
+    },
+    {
+     "kind": "consumer mau",
+     "value": 49841100.0,
+     "unit": "users/month",
+     "measure": "Yuanbao native app MAU, China, Jun 2026",
+     "who": "QuestMobile (H1 2026 AI-native app ranking, via HK01)",
+     "date": "2026-08-06",
+     "url": "https://global.hk01.com/%E7%83%AD%E7%88%86%E8%AF%9D%E9%A2%98/60377351/",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    }
+   ],
    "orShare": 0.3222,
    "valuation": {
     "status": "division",
@@ -1521,13 +2553,30 @@
     }
    ],
    "revenue": {
-    "usd": 151239947,
-    "basis": "estimated",
-    "outsideRange": false,
-    "fromOrShare": 0.006
+    "usd": 15780568,
+    "basis": "signals",
+    "n_sources": 1,
+    "factor": 14.24,
+    "counted": false,
+    "lo": 15780568,
+    "hi": 15780568
    },
-   "share": 0.10247,
+   "share": null,
    "revenues": [],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 0.006,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": true
+    }
+   ],
    "orShare": 0.006,
    "valuation": {
     "status": "division",
@@ -1577,12 +2626,15 @@
    "revenue": {
     "usd": 1000000000,
     "basis": "published",
-    "kind": "run-rate",
-    "period": "2026-09",
+    "n_sources": 1,
+    "counted": true,
+    "lo": 1000000000,
+    "hi": 1000000000,
+    "url": "https://thenextweb.com/news/deepseek-revenue-run-rate-1bn",
     "date": "2026-09-24",
-    "url": "https://thenextweb.com/news/deepseek-revenue-run-rate-1bn"
+    "kind": "run-rate"
    },
-   "share": 0.67751,
+   "share": 0.59716,
    "revenues": [
     {
      "usd": 1000000000,
@@ -1590,10 +2642,75 @@
      "period": "2026-09",
      "date": "2026-09-24",
      "scope": "Annualised revenue run rate (The Information); recognized revenue Jan-Jul 2026 was ~RMB 475M",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": true,
      "original": "annualised rate $1bn",
      "url": "https://thenextweb.com/news/deepseek-revenue-run-rate-1bn"
+    },
+    {
+     "usd": 1000000000,
+     "basis": "analyst estimate",
+     "period": "Annualized rate, September 2026",
+     "date": "2026-09-24",
+     "scope": "DeepSeek total revenue run rate (API + other)",
+     "who": "The Information (two people with direct knowledge), via TNW",
+     "counted": true,
+     "verdict": "lab",
+     "used": false,
+     "original": "$1B annualised rate",
+     "url": "https://thenextweb.com/news/deepseek-revenue-run-rate-1bn"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 5.6036,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": false
+    },
+    {
+     "kind": "web traffic share",
+     "value": 3.3,
+     "unit": "pct",
+     "measure": "share of worldwide gen-AI chatbot website traffic (visits), Nov 2026; Perplexity 0.8% excluded (not a lab)",
+     "who": "Similarweb (via OfficeChai)",
+     "date": "2026-12-10",
+     "url": "https://officechai.com/ai/claude-takes-share-from-both-chatgpt-and-gemini-in-generative-ai-traffic-in-november-2026-similarweb-data/",
+     "calibrated": true,
+     "factor": 3.47,
+     "used": false
+    },
+    {
+     "kind": "enterprise spend share",
+     "value": 0.2,
+     "unit": "pct",
+     "measure": "share of US businesses on Ramp (85,000+ sample) with paid spend on the provider (AI adoption by provider), Nov 2026",
+     "who": "Ramp AI Index",
+     "date": "2026-11-30",
+     "url": "https://ramp.com/data/ai-index",
+     "calibrated": true,
+     "factor": 1.68,
+     "used": false
+    },
+    {
+     "kind": "consumer mau",
+     "value": 123000000.0,
+     "unit": "users/month",
+     "measure": "DeepSeek native app active users, China, Sep 2026",
+     "who": "QuestMobile (Q3 2026 AI app report, via TMTPost)",
+     "date": "2026-10-21",
+     "url": "https://www.tmtpost.com/8175750.html",
+     "calibrated": false,
+     "factor": null,
+     "used": false
     }
    ],
    "orShare": 5.6036,
@@ -1645,12 +2762,54 @@
      "period": "2026-Q3",
      "date": "2026-11-16",
      "scope": "Baidu 'AI Cloud Infra' revenue (incl. GPU cloud; not ERNIE-API-only), Q3 2026; annualised = x4",
+     "who": null,
      "counted": false,
+     "verdict": "wider",
      "used": false,
      "original": "RMB 8.2B Q3 2026",
      "url": "https://thenextweb.com/news/baidu-ai-cloud-q3-2026-earnings-sixth-revenue-drop"
+    },
+    {
+     "usd": 7879068240,
+     "basis": "company ai runrate",
+     "period": "Quarter ended 2026-09-30 (Q3 2026); quarterly revenue x4",
+     "date": "2026-11-16",
+     "scope": "Baidu Core 'AI-powered Business' (AI Cloud Infra + AI Applications + AI-native marketing); unaudited management accounts",
+     "who": "Baidu (Q3 2026 results, Robin Li)",
+     "counted": false,
+     "verdict": "wider",
+     "used": false,
+     "original": "RMB 13.2B in the quarter, +37% YoY, 53% of General Business revenue",
+     "url": "https://finviz.com/news/422901/baidu-announces-third-quarter-2026-results"
+    },
+    {
+     "usd": 4894572695,
+     "basis": "company ai runrate",
+     "period": "Quarter ended 2026-09-30 (Q3 2026); quarterly revenue x4",
+     "date": "2026-11-16",
+     "scope": "Baidu AI Cloud Infra only (compute + model platform)",
+     "who": "Baidu (Q3 2026 results)",
+     "counted": false,
+     "verdict": "wider",
+     "used": false,
+     "original": "RMB 8.2B in the quarter, +94% YoY",
+     "url": "https://finviz.com/news/422901/baidu-announces-third-quarter-2026-results"
+    },
+    {
+     "usd": 1551937684,
+     "basis": "company ai runrate",
+     "period": "Quarter ended 2026-09-30 (Q3 2026); quarterly revenue x4",
+     "date": "2026-11-16",
+     "scope": "Baidu AI Applications only (ERNIE-based apps)",
+     "who": "Baidu (Q3 2026 results)",
+     "counted": false,
+     "verdict": "wider",
+     "used": false,
+     "original": "RMB 2.6B in the quarter, ~flat YoY",
+     "url": "https://finviz.com/news/422901/baidu-announces-third-quarter-2026-results"
     }
    ],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -1684,6 +2843,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "public",
@@ -1722,13 +2882,30 @@
     }
    ],
    "revenue": {
-    "usd": 1006543734,
-    "basis": "estimated",
-    "outsideRange": false,
-    "fromOrShare": 0.3896
+    "usd": 1024684893,
+    "basis": "signals",
+    "n_sources": 1,
+    "factor": 14.24,
+    "counted": false,
+    "lo": 1024684893,
+    "hi": 1024684893
    },
-   "share": 0.68195,
+   "share": null,
    "revenues": [],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 0.3896,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": true
+    }
+   ],
    "orShare": 0.3896,
    "valuation": {
     "status": "division",
@@ -1762,6 +2939,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -1795,6 +2973,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -1828,6 +3007,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -1861,6 +3041,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private",
@@ -1901,19 +3082,106 @@
      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     }
    ],
-   "revenue": null,
-   "share": null,
+   "revenue": {
+    "usd": 1611628931,
+    "basis": "analyst",
+    "n_sources": 2,
+    "counted": true,
+    "lo": 1432557862,
+    "hi": 1790700000
+   },
+   "share": 0.9624,
    "revenues": [
+    {
+     "usd": 1432557862,
+     "basis": "analyst estimate",
+     "period": "H1 2026 (Jan-Jun); half-year revenue x2",
+     "date": "2026-10-28",
+     "scope": "Volcano Engine MaaS (model-as-a-service) revenue: Doubao + Seedance + third-party models served via Volcano; publication date approximated (LatePost piece cites IDC report of 2026-10-28)",
+     "who": "LatePost (晚点 LatePost), via PicX aggregation",
+     "counted": true,
+     "verdict": "lab",
+     "used": true,
+     "original": "RMB 4.8B MaaS revenue, gross margin >55%",
+     "url": "https://picx.dev/news/elT44l"
+    },
     {
      "usd": 4000000000,
      "basis": "run-rate",
      "period": "2026-07",
      "date": "2026-07-30",
      "scope": "ByteDance AI revenue per SCMP (scope not specified; not Seed-model-only)",
+     "who": null,
      "counted": false,
+     "verdict": "wider",
      "used": false,
      "original": "about $4bn a year from AI",
      "url": "https://dealroom.co/news/142230-bytedance-leads-china-with-4bn-in-ai-revenue-breaks-up-lark/"
+    },
+    {
+     "usd": 1790700000,
+     "basis": "analyst estimate",
+     "period": "Single month, ~May 2026; monthly revenue x12 (lower bound, 'over' RMB1B)",
+     "date": "2026-06-03",
+     "scope": "Seedance 2.0 video model revenue only (sold via Volcano Engine MaaS)",
+     "who": "36Kr (36氪Pro), via Sina Finance",
+     "counted": true,
+     "verdict": "lab",
+     "used": true,
+     "original": "over RMB 1B in a single month",
+     "url": "https://finance.sina.com.cn/roll/2026-06-03/doc-iniacnus0922435.shtml"
+    },
+    {
+     "usd": 223840000,
+     "basis": "analyst estimate",
+     "period": "Calendar year 2025 (full-year revenue)",
+     "date": "2026-06-03",
+     "scope": "Volcano Engine MaaS revenue (Doubao, Seedance and third-party models)",
+     "who": "36Kr (36氪Pro), via Sina Finance",
+     "counted": true,
+     "verdict": "lab",
+     "used": false,
+     "original": "about RMB 1.5B in 2025",
+     "url": "https://finance.sina.com.cn/roll/2026-06-03/doc-iniacnus0922435.shtml"
+    },
+    {
+     "usd": 2238400000,
+     "basis": "analyst estimate",
+     "period": "Calendar year 2026 internal TARGET (not realized)",
+     "date": "2026-06-03",
+     "scope": "Volcano Engine MaaS revenue target, raised in April 2026",
+     "who": "36Kr (36氪Pro), via Sina Finance",
+     "counted": false,
+     "verdict": "forecast",
+     "used": false,
+     "original": "RMB 15B full-year 2026 target",
+     "url": "https://finance.sina.com.cn/roll/2026-06-03/doc-iniacnus0922435.shtml"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "tokens month",
+     "value": 5400000000000000.0,
+     "unit": "tokens/month",
+     "measure": "Doubao model family daily average tokens (internal + external + Doubao app) x 30",
+     "who": "Volcano Engine (Tan Dai, FORCE conference)",
+     "date": "2026-06-23",
+     "url": "https://www.kucoin.com/news/flash/volcanic-engine-launches-doubao-2-1-with-daily-token-usage-exceeding-180-trillion",
+     "calibrated": false,
+     "factor": null,
+     "used": false
+    },
+    {
+     "kind": "consumer mau",
+     "value": 419000000.0,
+     "unit": "users/month",
+     "measure": "Doubao native app active users, China, Sep 2026",
+     "who": "QuestMobile (Q3 2026 AI app report, via TMTPost)",
+     "date": "2026-10-21",
+     "url": "https://www.tmtpost.com/8175750.html",
+     "calibrated": false,
+     "factor": null,
+     "used": false
     }
    ],
    "orShare": null,
@@ -1949,6 +3217,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -1973,6 +3242,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -1997,6 +3267,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -2046,12 +3317,15 @@
    "revenue": {
     "usd": 400000000,
     "basis": "published",
-    "kind": "run-rate",
-    "period": "2026-02",
+    "n_sources": 1,
+    "counted": true,
+    "lo": 400000000,
+    "hi": 400000000,
+    "url": "https://www.pymnts.com/artificial-intelligence-2/2026/mistral-pushes-eu-ai-freedom-as-revenues-top-400-million/",
     "date": "2026-02-11",
-    "url": "https://www.pymnts.com/artificial-intelligence-2/2026/mistral-pushes-eu-ai-freedom-as-revenues-top-400-million/"
+    "kind": "run-rate"
    },
-   "share": 0.27101,
+   "share": 0.23886,
    "revenues": [
     {
      "usd": 400000000,
@@ -2059,10 +3333,51 @@
      "period": "2026-02",
      "date": "2026-02-11",
      "scope": "Company annualized revenue run rate (CEO to FT)",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": true,
      "original": "run rate 'north of $400 million'",
      "url": "https://www.pymnts.com/artificial-intelligence-2/2026/mistral-pushes-eu-ai-freedom-as-revenues-top-400-million/"
+    },
+    {
+     "usd": 400000000,
+     "basis": "analyst estimate",
+     "period": "ARR, January 2026",
+     "date": "2026-01-31",
+     "scope": "Mistral total ARR (Sacra estimate); no newer 2026 estimate found",
+     "who": "Sacra",
+     "counted": true,
+     "verdict": "lab",
+     "used": false,
+     "original": "$400M ARR, January 2026",
+     "url": "https://sacra.com/research/mistral"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 0.0901,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": false
+    },
+    {
+     "kind": "enterprise spend share",
+     "value": 0.2,
+     "unit": "pct",
+     "measure": "share of US businesses on Ramp (85,000+ sample) with paid spend on the provider (AI adoption by provider), Nov 2026",
+     "who": "Ramp AI Index",
+     "date": "2026-11-30",
+     "url": "https://ramp.com/data/ai-index",
+     "calibrated": true,
+     "factor": 1.68,
+     "used": false
     }
    ],
    "orShare": 0.0901,
@@ -2108,12 +3423,15 @@
    "revenue": {
     "usd": 240000000,
     "basis": "published",
-    "kind": "run-rate",
-    "period": "2025-12",
+    "n_sources": 1,
+    "counted": true,
+    "lo": 240000000,
+    "hi": 240000000,
+    "url": "https://www.techcrunch.com/2026/02/13/coheres-240m-year-sets-stage-for-ipo/",
     "date": "2026-02-13",
-    "url": "https://www.techcrunch.com/2026/02/13/coheres-240m-year-sets-stage-for-ipo/"
+    "kind": "run-rate"
    },
-   "share": 0.1626,
+   "share": 0.14332,
    "revenues": [
     {
      "usd": 240000000,
@@ -2121,10 +3439,39 @@
      "period": "2025-12",
      "date": "2026-02-13",
      "scope": "Company annual recurring revenue at end of 2025 (investor memo)",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": true,
      "original": "$240M ARR end-2025",
      "url": "https://www.techcrunch.com/2026/02/13/coheres-240m-year-sets-stage-for-ipo/"
+    },
+    {
+     "usd": 240000000,
+     "basis": "analyst estimate",
+     "period": "ARR, end of 2025",
+     "date": "2026-02-13",
+     "scope": "Cohere total ARR (Sacra estimate, matches company investor memo); no 2026 dollar figure found",
+     "who": "Sacra",
+     "counted": true,
+     "verdict": "lab",
+     "used": false,
+     "original": "$240M ARR in 2025",
+     "url": "https://sacra.com/c/cohere/"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 0.0001,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": false
     }
    ],
    "orShare": 0.0001,
@@ -2170,12 +3517,15 @@
    "revenue": {
     "usd": 18485920,
     "basis": "published",
-    "kind": "annual",
-    "period": "FY2025",
+    "n_sources": 1,
+    "counted": true,
+    "lo": 18485920,
+    "hi": 18485920,
+    "url": "https://v.daum.net/v/20260418060408707",
     "date": "2026-04-18",
-    "url": "https://v.daum.net/v/20260418060408707"
+    "kind": "annual"
    },
-   "share": 0.01252,
+   "share": 0.01104,
    "revenues": [
     {
      "usd": 18485920,
@@ -2183,10 +3533,26 @@
      "period": "FY2025",
      "date": "2026-04-18",
      "scope": "Company revenue 2025",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": true,
      "original": "KRW 24.8B FY2025",
      "url": "https://v.daum.net/v/20260418060408707"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "openrouter share",
+     "value": 0.0149,
+     "unit": "pct",
+     "measure": "OpenRouter share of spend, November 2026",
+     "who": "OpenRouter",
+     "date": "2026-11-30",
+     "url": "https://openrouter.ai/state-of-ai-2026.json",
+     "calibrated": true,
+     "factor": 14.24,
+     "used": false
     }
    ],
    "orShare": 0.0149,
@@ -2224,6 +3590,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -2257,6 +3624,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -2290,6 +3658,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -2314,6 +3683,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private"
@@ -2336,6 +3706,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private"
@@ -2358,6 +3729,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private"
@@ -2380,6 +3752,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -2404,6 +3777,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -2428,12 +3802,15 @@
    "revenue": {
     "usd": 4902370,
     "basis": "published",
-    "kind": "annual",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "n_sources": 1,
+    "counted": true,
+    "lo": 4902370,
+    "hi": 4902370,
+    "url": "https://inc42.com/buzz/sarvam-becomes-indias-130th-unicorn-after-raising-234-mn/",
     "date": "2026-06-15",
-    "url": "https://inc42.com/buzz/sarvam-becomes-indias-130th-unicorn-after-raising-234-mn/"
+    "kind": "annual"
    },
-   "share": 0.00332,
+   "share": 0.00293,
    "revenues": [
     {
      "usd": 4902370,
@@ -2441,12 +3818,15 @@
      "period": "FY2026 (Apr 2025-Mar 2026)",
      "date": "2026-06-15",
      "scope": "Company revenue FY26, unaudited financials shared by HCLTech",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": true,
      "original": "INR 45.1 crore FY26",
      "url": "https://inc42.com/buzz/sarvam-becomes-indias-130th-unicorn-after-raising-234-mn/"
     }
    ],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private",
@@ -2482,6 +3862,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "public",
@@ -2514,6 +3895,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "public",
@@ -2538,6 +3920,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -2562,12 +3945,15 @@
    "revenue": {
     "usd": 24080000,
     "basis": "published",
-    "kind": "annual",
-    "period": "FY2025",
+    "n_sources": 1,
+    "counted": true,
+    "lo": 24080000,
+    "hi": 24080000,
+    "url": "https://yandex.cloud/en/blog/financial-results-2025",
     "date": "2026-03-12",
-    "url": "https://yandex.cloud/en/blog/financial-results-2025"
+    "kind": "annual"
    },
-   "share": 0.01631,
+   "share": 0.01438,
    "revenues": [
     {
      "usd": 24080000,
@@ -2575,10 +3961,26 @@
      "period": "FY2025",
      "date": "2026-03-12",
      "scope": "Yandex AI Studio revenue (all Yandex Cloud enterprise AI services)",
+     "who": null,
      "counted": true,
+     "verdict": "lab",
      "used": true,
      "original": "RUB 2B FY2025",
      "url": "https://yandex.cloud/en/blog/financial-results-2025"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "consumer mau",
+     "value": 30500000.0,
+     "unit": "users/month",
+     "measure": "Alice AI monthly authorized users (Russia; company-stated)",
+     "who": "Yandex",
+     "date": "2026-03-06",
+     "url": "https://www.yandex.ru/company/news/06-03-2026-01",
+     "calibrated": false,
+     "factor": null,
+     "used": false
     }
    ],
    "orShare": null,
@@ -2605,6 +4007,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "public",
@@ -2628,6 +4031,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private",
@@ -2654,6 +4058,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private",
@@ -2680,6 +4085,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private",
@@ -2706,6 +4112,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private",
@@ -2731,6 +4138,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private",
@@ -2757,6 +4165,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private"
@@ -2779,6 +4188,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private",
@@ -2805,6 +4215,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private",
@@ -2831,6 +4242,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -2855,6 +4267,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "public",
@@ -2878,6 +4291,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private",
@@ -2904,6 +4318,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private"
@@ -2926,6 +4341,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private"
@@ -2948,6 +4364,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -2972,6 +4389,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -2996,6 +4414,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "public",
@@ -3019,6 +4438,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "public",
@@ -3042,6 +4462,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "division",
@@ -3066,6 +4487,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "public",
@@ -3089,6 +4511,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private"
@@ -3111,6 +4534,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private"
@@ -3133,6 +4557,7 @@
    "revenue": null,
    "share": null,
    "revenues": [],
+   "signals": [],
    "orShare": null,
    "valuation": {
     "status": "private"
