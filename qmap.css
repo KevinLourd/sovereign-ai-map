@@ -144,3 +144,8 @@
 .qm-src-rows li { margin: 4px 0; font-size: 14px; line-height: 1.4; }
 .qm-tag { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: #e8dcc0; color: #5a4310; font: 600 11.5px/1.4 var(--data); letter-spacing: .02em; }
 .qm-fig .qm-tag { font-size: 11px; }
+/* Report pages: map on one view, no selector */
+.qm-fixed .qm-mast { padding-top: 72px; }
+.qm-legend .qm-open { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font: 600 14px var(--data); }
+.qm-legend .qm-open a { color: var(--A); }
+@media (max-width: 760px) { .qm-fixed .qm-mast { padding-top: 62px; } }

@@ -1,0 +1,36 @@
+/* Report pages under the map: rankings of countries and labs on one metric */
+.rp { max-width: 860px; margin: 0 auto; padding: 24px 20px 40px; }
+.rp-sec { margin-top: 48px; }
+.rp-h { margin: 0; font: 800 clamp(28px, 4vw, 40px)/1.05 var(--body); letter-spacing: -0.02em; }
+.rp-sub { margin: 4px 0 14px; font: 500 14px var(--data); color: var(--ink-2); }
+.rp-bars { list-style: none; margin: 0; padding: 0; }
+.rp-row { display: grid; grid-template-columns: 26px 28px minmax(0, 1.2fr) minmax(0, 2fr) auto 14px; gap: 10px; align-items: center; padding: 9px 6px; border-top: 1px solid rgba(61, 82, 99, .55); border-radius: 8px; }
+.rp-bars[data-list="countries"] .rp-row { grid-template-columns: 26px 28px minmax(0, 1.2fr) minmax(0, 2fr) auto; }
+.rp-rk { font: 600 13px var(--data); color: var(--ink-2); text-align: right; }
+.rp-flag { font-size: 20px; line-height: 1; text-align: center; }
+.rp-name { min-width: 0; font: 600 16px/1.25 var(--body); overflow: hidden; text-overflow: ellipsis; }
+.rp-name b { display: block; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-name small { display: block; font: 400 13px var(--data); color: var(--ink-2); }
+.rp-track { height: 10px; border-radius: 5px; background: rgba(61, 82, 99, .35); overflow: hidden; }
+.rp-fill { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--w)); background: var(--A); border-radius: 5px; }
+.rp-val { display: flex; align-items: center; gap: 8px; justify-content: flex-end; font: 700 17px var(--data); white-space: nowrap; }
+.rp-val .qm-chip { width: 24px; height: 24px; font-size: 12px; }
+.rp-nofig { font: 500 13px var(--data); color: var(--ink-2); }
+.rp-row.nofig .rp-name { color: var(--ink-2); }
+.rp-logo { width: 28px; height: 28px; border-radius: 7px; background: #fff; object-fit: contain; }
+.rp-logo.ph { display: grid; place-items: center; font: 700 11px var(--data); color: #5b6a74; background: #ebe5d8; }
+.rp-lab { cursor: pointer; transition: background-color 160ms ease; }
+.rp-lab:active { background: var(--panel); }
+@media (hover: hover) and (pointer: fine) { .rp-lab:hover { background: var(--panel); } }
+.rp-chev { color: var(--ink-2); font-size: 20px; }
+.rp-method { margin-top: 40px; font: 400 12.5px/1.5 var(--data); color: var(--ink-2); }
+.rp-method summary { cursor: pointer; list-style: none; width: max-content; }
+.rp-method summary::-webkit-details-marker { display: none; }
+.rp-method summary::after { content: " +"; }
+.rp-method[open] summary::after { content: " \2212"; }
+.rp-method a { color: var(--ink-2); }
+@media (max-width: 640px) {
+  .rp-row { grid-template-columns: 22px 26px minmax(0, 1fr) 70px auto 10px; gap: 8px; }
+  .rp-bars[data-list="countries"] .rp-row { grid-template-columns: 22px 26px minmax(0, 1fr) 80px auto; }
+  .rp-name { font-size: 15px; }
+}

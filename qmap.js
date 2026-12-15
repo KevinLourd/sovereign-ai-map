@@ -22,13 +22,16 @@
   const initials = (n) => n.replace(/[^A-Za-z0-9 ]/g, "").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
   const cls = (iso, by) => !by[iso] ? "none" : (by[iso].grade || "u");
 
-  function mount(root) {
+  // opts.view: open on one view with no selector (a report page); opts.title: its H1.
+  function mount(root, opts) {
+    opts = opts || {};
     root.classList.add("qm");
+    if (opts.view) root.classList.add("qm-fixed");
     root.innerHTML = `
       <section class="qm-stage" aria-label="World map">
-        <div class="qm-views" role="tablist" aria-label="What the map shows">${VIEWS.map((v) => `<button type="button" role="tab" data-view="${v.id}">${v.name}</button>`).join("")}</div>
+        ${opts.view ? "" : `<div class="qm-views" role="tablist" aria-label="What the map shows">${VIEWS.map((v) => `<button type="button" role="tab" data-view="${v.id}">${v.name}</button>`).join("")}</div>`}
         <header class="qm-mast">
-          <h1>Map of Frontier AI Labs</h1>
+          <h1>${esc(opts.title || "Map of Frontier AI Labs")}</h1>
         </header>
         <div class="qm-box"><svg class="qm-map" role="img" aria-label="World map coloured by the grade of each country's best AI lab"></svg>
         <div class="qm-ctl"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><button type="button" data-z="reset" aria-label="Reset map">&#8634;</button></div></div>
@@ -45,10 +48,10 @@
       fetch("data/labs.json").then((r) => { if (!r.ok) throw new Error("data " + r.status); return r.json(); }),
       fetch("vendor/countries-50m.json").then((r) => { if (!r.ok) throw new Error("map " + r.status); return r.json(); }),
       document.fonts ? document.fonts.ready : null
-    ]).then(([d, world]) => draw(root, $, d, world));
+    ]).then(([d, world]) => draw(root, $, d, world, opts));
   }
 
-  function draw(root, $, d, world) {
+  function draw(root, $, d, world, opts) {
     const by = {}, labsOf = {};
     d.countries.forEach((c) => { by[c.iso2] = c; });
     d.labs.forEach((l) => { (labsOf[l.country] = labsOf[l.country] || []).push(l); });
@@ -164,6 +167,8 @@
           `<li>${chip("none")}<span>No frontier AI lab</span><span class="n"></span></li>` +
           `<li class="qm-sc"><span class="qm-numkey">${view === "labs" ? "24" : "%"}</span><span>${line}</span><span></span></li>`;
       }
+      const rep = !opts.view && window.SC && SC.REPORTS.find((r) => r.view === view && r.status === "live");
+      if (rep) h += `<li class="qm-open"><a href="${esc(rep.href)}">Open the report</a></li>`;
       $(".qm-legend").innerHTML = h;
       method();
     }
@@ -184,7 +189,7 @@
       paintView();
       if (!card.hidden && cur) { cur.lab ? showLab(cur.labIndex) : showList(false); }
     }
-    root.querySelector(".qm-views").addEventListener("click", (e) => { const b = e.target.closest("button[data-view]"); if (b) setView(b.dataset.view, true); });
+    if (!opts.view) root.querySelector(".qm-views").addEventListener("click", (e) => { const b = e.target.closest("button[data-view]"); if (b) setView(b.dataset.view, true); });
 
     // Move and zoom. Mouse: drag, ctrl / cmd + wheel (a trackpad pinch sends ctrl + wheel). Touch: two-finger pinch;
     // one finger is left to the page so a phone still scrolls past the map.
@@ -333,8 +338,9 @@
       if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showLab(+row.dataset.i); }
     });
     function closeCard() { card.hidden = true; selected = null; cur = null; paintSel(); }
-    setView(new URLSearchParams(location.search).get("view"), false);
-    root.QM = { openCard, zoom, svg, setView, VAL };
+    setView(opts.view || new URLSearchParams(location.search).get("view"), false);
+    const openLab = (iso, name) => { openCard(iso, (by[iso] || {}).name || iso); const i = labsOf[iso].findIndex((l) => l.lab === name); if (i >= 0) showLab(i); };
+    root.QM = { openCard, openLab, zoom, svg, setView, VAL, TXT, labsOf, by, d, money, methodHtml: () => $(".qm-method p") ? $(".qm-method p").innerHTML : "" };
   }
 
   window.QMap = { mount, NUM_TO_ISO2 };
