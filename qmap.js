@@ -24,7 +24,6 @@
       <section class="qm-stage" aria-label="World map">
         <header class="qm-mast">
           <h1>Which countries have a frontier AI lab, and how advanced is it?</h1>
-          <p class="qm-lede">Colour = the grade of the country's best lab. Click a country to see its labs.</p>
         </header>
         <div class="qm-box"><svg class="qm-map" role="img" aria-label="World map coloured by the grade of each country's best AI lab"></svg>
         <div class="qm-ctl"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><button type="button" data-z="reset" aria-label="Reset map">&#8634;</button></div></div>
@@ -32,7 +31,7 @@
         <div class="qm-tip" hidden></div>
       </section>
       <aside class="qm-card" hidden aria-live="polite">
-        <button type="button" class="qm-close" aria-label="Close country panel">Close</button>
+        <div class="qm-top"><button type="button" class="qm-back" aria-label="Back to the country's labs" hidden>&larr; Back</button><button type="button" class="qm-close" aria-label="Close panel">Close</button></div>
         <div class="qm-body"></div>
       </aside>`;
     const $ = (s) => root.querySelector(s);
@@ -74,18 +73,49 @@
       .attr("cx", (f) => path.centroid(f)[0]).attr("cy", (f) => path.centroid(f)[1])
       .on("click", (ev, f) => open(f)).on("mousemove", (ev, f) => showTip(ev, f)).on("mouseleave", hideTip);
 
+    // The intelligence score of each country's best ranked lab, as a plain number on the country.
+    // Too small to hold it: the number sits beside it on the sea with a thin leader line, never over another number.
+    const best = {};
+    Object.entries(labsOf).forEach(([iso, ls]) => { const sc = ls.map((l) => l.score).filter((x) => x != null); if (sc.length) best[iso] = Math.max(...sc); });
+    const bigPoly = (f) => f.geometry.type !== "MultiPolygon" ? f : { type: "Feature", geometry: { type: "Polygon", coordinates: f.geometry.coordinates.reduce((a, c) => path.area({ type: "Polygon", coordinates: c }) > path.area({ type: "Polygon", coordinates: a }) ? c : a) } };
+    const anchors = features.filter((f) => best[f.iso2] != null && true).map((f) => { const bp = bigPoly(f); return { iso: f.iso2, v: best[f.iso2], g: cls(f.iso2, by), p: path.centroid(bp), b: path.bounds(bp) }; })
+      .filter((a, i, arr) => arr.findIndex((x) => x.iso === a.iso) === i).sort((a, b) => (b.b[1][0] - b.b[0][0]) - (a.b[1][0] - a.b[0][0]));
+    const FS = isMobile ? 11 : 15;
+    const gl = svg.append("g").attr("class", "qm-nums").attr("aria-hidden", "true");
+    const lab = gl.selectAll("g").data(anchors).join("g").attr("data-iso", (a) => a.iso);
+    lab.append("line").attr("class", "qm-lead");
+    lab.append("text").attr("class", (a) => "qm-num g" + a.g).attr("data-iso", (a) => a.iso).style("font-size", FS + "px").text((a) => a.v);
+    function placeNums(t) {
+      const placed = [];
+      lab.each(function (a) {
+        const [x, y] = t.apply(a.p), w = String(a.v).length * FS * 0.62 + 6, h = FS + 2;
+        const fits = (a.b[1][0] - a.b[0][0]) * t.k > w + 8 && (a.b[1][1] - a.b[0][1]) * t.k > h + 6;
+        let tx = x, ty = y;
+        if (!fits) {
+          const offs = [[26, 22], [-26, 22], [26, -22], [-26, -22], [40, 0], [-40, 0]];
+          for (const [dx, dy] of offs) { tx = x + dx; ty = y + dy; if (!placed.some((r) => Math.abs(r[0] - tx) < (r[2] + w) / 2 && Math.abs(r[1] - ty) < h)) break; }
+        }
+        placed.push([tx, ty, w]);
+        const el = d3.select(this);
+        el.select("text").attr("x", tx).attr("y", ty).classed("out", !fits);
+        el.select("line").attr("x1", x).attr("y1", y).attr("x2", tx + (tx < x ? w / 2 - 2 : -w / 2 + 2)).attr("y2", ty).style("display", fits ? "none" : null);
+      });
+    }
+    placeNums(d3.zoomIdentity);
+
     // Legend with the count of countries in each class.
     const isos = new Set(features.map((f) => f.iso2 || "n" + f.id));
     const count = { none: 0 };
     isos.forEach((i) => { const k = cls(i, by); count[k] = (count[k] || 0) + 1; });
     $(".qm-legend").innerHTML = [...GRADES, "u", "none"].filter((k) => GRADES.includes(k) || count[k]).map((k) =>
-      `<li>${chip(k)}<span>${esc(labels[k])}</span><span class="n">${count[k] || 0}</span></li>`).join("");
+      `<li>${chip(k)}<span>${esc(labels[k])}</span><span class="n">${count[k] || 0}</span></li>`).join("") +
+      `<li class="qm-sc"><span class="qm-numkey">65</span><span>Number = intelligence score of the country's best lab (<a href="${esc(d.index.url)}" target="_blank" rel="noopener">${esc(d.index.name)}</a>)</span><span></span></li>`;
 
     // Move and zoom. Mouse: drag, ctrl / cmd + wheel (a trackpad pinch sends ctrl + wheel). Touch: two-finger pinch;
     // one finger is left to the page so a phone still scrolls past the map.
     const zoom = d3.zoom().scaleExtent([1, 8]).translateExtent([[0, 0], [W, H]])
       .filter((ev) => !ev.button && !ev.touches && (ev.type !== "wheel" || ev.ctrlKey || ev.metaKey))
-      .on("zoom", (ev) => { g.attr("transform", ev.transform); dots.attr("r", (isMobile ? 4 : 5) / Math.sqrt(ev.transform.k)); });
+      .on("zoom", (ev) => { g.attr("transform", ev.transform); dots.attr("r", (isMobile ? 4 : 5) / Math.sqrt(ev.transform.k)); placeNums(ev.transform); });
     svg.call(zoom).on("dblclick.zoom", null).style("touch-action", "pan-y");
     let pinch = null;
     const pt = (t) => { const r = node.getBoundingClientRect(); return [(t.clientX - r.left) * W / r.width, (t.clientY - r.top) * H / r.height]; };
@@ -120,36 +150,74 @@
     }
     function hideTip() { tip.hidden = true; }
 
-    const card = $(".qm-card"), body = $(".qm-body");
-    let selected = null;
+    const card = $(".qm-card"), body = $(".qm-body"), back = $(".qm-back");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let selected = null, view = null;
     $(".qm-close").addEventListener("click", closeCard);
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !card.hidden) closeCard(); });
+    back.addEventListener("click", () => showList(true));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !card.hidden) { if (view && view.lab) showList(true); else closeCard(); } });
     function paintSel() { paths.classed("sel", (f) => !!selected && (f.iso2 || f.properties.name) === selected); dots.classed("sel", (f) => f.iso2 === selected); }
-    function logo(l) {
-      const ph = `<span class="qm-logo ph" aria-hidden="true">${esc(initials(l.lab))}</span>`;
+    function logo(l, size) {
+      const ph = `<span class="qm-logo ph" style="--s:${size}px" aria-hidden="true">${esc(initials(l.lab))}</span>`;
       if (!l.domain || !TOKEN) return ph;
-      return `<img class="qm-logo" src="https://img.logo.dev/${encodeURIComponent(l.domain)}?token=${TOKEN}&size=80&format=png&retina=true&fallback=404" alt="" width="40" height="40" loading="lazy" data-ph="${esc(initials(l.lab))}">`;
+      return `<img class="qm-logo" style="--s:${size}px" src="https://img.logo.dev/${encodeURIComponent(l.domain)}?token=${TOKEN}&size=${size * 2}&format=png&retina=true&fallback=404" alt="" width="${size}" height="${size}" loading="lazy" data-ph="${esc(initials(l.lab))}">`;
     }
+    const fig = (big, label, cap, cls2) => `<div class="qm-fig${cls2 ? " " + cls2 : ""}"><b>${big}</b><span>${esc(label)}</span>${cap ? `<small>${esc(cap)}</small>` : ""}</div>`;
+    function fixLogos() {
+      body.querySelectorAll("img.qm-logo").forEach((img) => img.addEventListener("error", () => {
+        const s2 = document.createElement("span"); s2.className = "qm-logo ph"; s2.style.cssText = img.style.cssText; s2.textContent = img.dataset.ph; img.replaceWith(s2);
+      }, { once: true }));
+    }
+    function slide(from) { if (!reduce) body.animate([{ opacity: 0, transform: `translateX(${from}px)` }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }); }
     function openCard(iso, name) {
       selected = iso || name; paintSel(); hideTip();
-      const c = iso && by[iso], ls = (iso && labsOf[iso]) || [], k = cls(iso, by);
+      view = { iso, name, lab: null, scroll: 0 };
+      showList(false); card.hidden = false; body.scrollTop = 0;
+      $(".qm-close").focus({ preventScroll: true });
+    }
+    function showList(fromLab) {
+      const { iso, name } = view, c = iso && by[iso], ls = (iso && labsOf[iso]) || [], k = cls(iso, by);
+      view.lab = null; back.hidden = true;
       let h = `<h2>${esc(c ? c.name : name)}</h2>`;
       if (!ls.length) h += `<p class="qm-none">No frontier AI lab found in this country.</p>`;
       else {
-        h += `<div class="qm-gl">${chip(k)}<p>${GRADES.includes(k) ? `Best lab: grade ${k}. ${esc(labels[k])}.` : "Has labs, none ranked yet: no public score."} ${ls.length} ${ls.length === 1 ? "lab" : "labs"}.</p></div>`;
-        h += `<ul class="qm-labs">${ls.map((l) => `<li class="qm-lab">${logo(l)}<div class="qm-ln"><b>${esc(l.lab)}</b><small>${esc(l.model || "")}</small></div>
-          <div class="qm-ls">${l.score != null ? `<b>${l.score}</b>` : `<b class="na">${l.status && l.status.startsWith("Announced") ? "Announced" : "No score"}</b>`}${chip(l.grade || "u")}</div>
+        h += `<div class="qm-figs">` + fig(ls.length, ls.length === 1 ? "frontier AI lab" : "frontier AI labs", "", "lead") +
+          (best[iso] != null ? fig(best[iso], "best intelligence score") : "") +
+          (GRADES.includes(k) ? fig(chip(k), "grade of its best lab", labels[k]) : fig(chip("u"), "no lab ranked yet")) + `</div>`;
+        h += `<div class="qm-lh"><span>Lab</span><span>Intelligence score</span></div>`;
+        h += `<ul class="qm-labs">${ls.map((l, i) => `<li class="qm-lab" tabindex="0" role="button" data-i="${i}" aria-label="${esc(l.lab)}: open its sheet">${logo(l, 40)}<div class="qm-ln"><b>${esc(l.lab)}</b><small>${esc(l.model || "")}</small></div>
+          <div class="qm-ls">${l.score != null ? `<b>${l.score}</b>` : `<b class="na">${l.status && l.status.startsWith("Announced") ? "Announced" : "No score"}</b>`}${chip(l.grade || "u")}<span class="qm-chev" aria-hidden="true">&rsaquo;</span></div>
           ${l.url ? `<a class="qm-src" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(host(l.url))}</a>` : ""}</li>`).join("")}</ul>`;
-        h += `<p class="qm-note">Score: <a href="${esc(d.index.url)}" target="_blank" rel="noopener">${esc(d.index.name)}</a>, best in the world ${d.top.score}. Checked ${esc(d.asOf)}.</p>`;
+        h += `<p class="qm-note">Intelligence score: <a href="${esc(d.index.url)}" target="_blank" rel="noopener">${esc(d.index.name)}</a>, best in the world ${d.top.score}. Checked ${esc(d.asOf)}.</p>`;
       }
-      body.innerHTML = h;
-      body.querySelectorAll("img.qm-logo").forEach((img) => img.addEventListener("error", () => {
-        const s = document.createElement("span"); s.className = "qm-logo ph"; s.textContent = img.dataset.ph; img.replaceWith(s);
-      }, { once: true }));
-      card.hidden = false; body.scrollTop = 0;
-      $(".qm-close").focus({ preventScroll: true });
+      body.innerHTML = h; fixLogos();
+      if (fromLab) { body.scrollTop = view.scroll; slide(-24); }
     }
-    function closeCard() { card.hidden = true; selected = null; paintSel(); }
+    function showLab(i) {
+      const l = labsOf[view.iso][i];
+      view.scroll = body.scrollTop; view.lab = l; back.hidden = false;
+      const g2 = l.grade || "u";
+      let h = `<div class="qm-lhead">${logo(l, 56)}<div><h2>${esc(l.lab)}</h2><p class="qm-cty">${esc(l.countryName)}</p></div></div>`;
+      h += `<div class="qm-figs">` + (l.score != null ? fig(l.score, "intelligence score") : "") +
+        fig(chip(g2), l.grade ? "grade" : "not ranked", l.grade ? labels[l.grade] : (l.status || "No public score")) + `</div>`;
+      const rows = [];
+      if (l.model) rows.push(["Best model", esc(l.model) + (l.date ? ` <span class="qm-dim">released ${esc(l.date)}</span>` : "")]);
+      if (l.note) rows.push(["Note", esc(l.note)]);
+      if (rows.length) h += `<dl class="qm-dl">${rows.map(([k2, v]) => `<div><dt>${k2}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+      h += `<p class="qm-links">${l.domain ? `<a href="https://${esc(l.domain)}" target="_blank" rel="noopener">${esc(l.domain)}</a>` : ""}${l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">Source: ${esc(host(l.url))}</a>` : ""}</p>`;
+      if (l.score != null) h += `<p class="qm-note">Intelligence score: <a href="${esc(d.index.url)}" target="_blank" rel="noopener">${esc(d.index.name)}</a>, best in the world ${d.top.score}.</p>`;
+      body.innerHTML = h; fixLogos(); body.scrollTop = 0; slide(24);
+      back.focus({ preventScroll: true });
+    }
+    body.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const row = e.target.closest(".qm-lab"); if (row) showLab(+row.dataset.i);
+    });
+    body.addEventListener("keydown", (e) => {
+      const row = e.target.closest(".qm-lab");
+      if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showLab(+row.dataset.i); }
+    });
+    function closeCard() { card.hidden = true; selected = null; view = null; paintSel(); }
     root.QM = { openCard, zoom, svg };
   }
 

@@ -28,11 +28,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .src { font: 500 12.5px var(--data); white-space: nowrap; }
 
 /* Top bar */
-.topbar { position: relative; z-index: 20; display: flex; align-items: center; gap: 4px; padding: 10px 16px; font: 500 14.5px var(--data); }
+.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 35; display: flex; align-items: center; gap: 4px; height: 46px; padding: 0 16px; font: 500 14.5px var(--data);
+  background: rgba(10, 26, 38, .86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid rgba(61, 82, 99, .6); }
+body:not(.qpage) { padding-top: 46px; }
 .topbar a { color: var(--ink-2); text-decoration: none; padding: 6px 10px; border-radius: 6px; transition: color 160ms ease, background-color 160ms ease; }
 .topbar a[aria-current="page"] { color: var(--ink); }
 .topbar .brand { color: var(--ink); font: 800 16px var(--body); padding-left: 0; margin-right: 6px; }
-.draft-tag { margin-left: auto; font: 600 11px/1 var(--data); letter-spacing: .08em; text-transform: uppercase; color: #3a2a0c; background: #ffe9b0; padding: 4px 7px; border-radius: 4px; }
+.draft-tag { margin-left: 8px; font: 600 11px/1 var(--data); letter-spacing: .08em; text-transform: uppercase; color: #3a2a0c; background: #ffe9b0; padding: 4px 7px; border-radius: 4px; }
 @media (hover: hover) and (pointer: fine) { .topbar a:hover { color: var(--ink); background: var(--panel); } }
 
 /* Dock: always visible, small, bottom left on desktop, thin bottom strip on phones */
