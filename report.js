@@ -55,7 +55,7 @@
         return `<li class="rp-row rp-lab${has ? "" : " nofig"}" tabindex="0" role="button" data-lab="${esc(l.lab)}" data-iso="${l.country}" data-v="${has ? v : ""}" aria-label="${esc(l.lab)}: open its sheet">
           <span class="rp-rk">${has && !L.byCountry ? rank : ""}</span>${logo(l)}<span class="rp-name"><b>${esc(l.lab)}</b><small>${flag(l.country)} ${esc(l.countryName)}</small></span>
           <span class="rp-track">${has && !L.byCountry ? `<span class="rp-fill" style="--w:${(v / lMax).toFixed(4)}"></span>` : ""}</span>
-          <b class="rp-val">${has ? (L.byCountry ? "" : esc(L.t(l))) : '<span class="rp-nofig">No figure</span>'}${L.chip ? chip(l.grade) : ""}</b><span class="rp-chev" aria-hidden="true">&rsaquo;</span></li>`;
+          <b class="rp-val">${has ? (L.byCountry ? "" : esc(L.t(l))) : `<span class="rp-nofig">${esc(noFig(l))}</span>`}${L.chip ? chip(l.grade) : ""}</b><span class="rp-chev" aria-hidden="true">&rsaquo;</span></li>`;
       }).join("") + `</ol></section>`;
     h += `<details class="rp-method"><summary>Method</summary><p>${QM.methodHtml()}</p></details>`;
     main.innerHTML = h;
@@ -69,6 +69,13 @@
     animate();
   }
 
+  // Why a lab has no figure, when Gold says so (valuation: inside a bigger company, or a public lab).
+  function noFig(l) {
+    const v = l.valuation || {};
+    if (view === "valuation" && v.status === "division") return "Part of " + (v.parent || "a bigger company");
+    if (view === "valuation" && v.status === "public") return "Public lab";
+    return "No figure";
+  }
   function flag(iso) { return iso && iso.length === 2 ? String.fromCodePoint(...[...iso.toUpperCase()].map((c) => 127397 + c.charCodeAt(0))) : ""; }
 
   // Bars grow as they scroll in, in short cascades.
