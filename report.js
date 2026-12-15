@@ -74,6 +74,7 @@
     const v = l.valuation || {};
     if (view === "valuation" && v.status === "division") return "Part of " + (v.parent || "a bigger company");
     if (view === "valuation" && v.status === "public") return "Public lab";
+    if (view === "share" && l.revenue && !l.revenue.counted) return "No reliable figure";
     return "No figure";
   }
   function flag(iso) { return iso && iso.length === 2 ? String.fromCodePoint(...[...iso.toUpperCase()].map((c) => 127397 + c.charCodeAt(0))) : ""; }
