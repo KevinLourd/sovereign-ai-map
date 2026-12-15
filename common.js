@@ -74,7 +74,7 @@
 
   // ---- Chrome: nav + trail, injected at the top of <body>.
   function chrome(data, state, current) {
-    const pages = [["index.html", "Map"], ["blocs.html", "Blocs"], ["industries.html", "Industries"], ["method.html", "Method"], ["countries.html", "Countries"], ["alliances.html", "Alliances"], ["reports.html", "Reports"]];
+    const pages = [["index.html", "Map"], ["blocs.html", "Blocs"], ["industries.html", "Industries"], ["method.html", "Method"], ["countries.html", "Countries"], ["alliances.html", "Alliances"], ["labs.html", "Labs"], ["reports.html", "Reports"]];
     const nav = document.createElement("nav");
     nav.className = "topnav";
     nav.setAttribute("aria-label", "Pages");

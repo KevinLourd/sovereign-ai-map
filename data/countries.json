@@ -336,6 +336,91 @@
       "name": "Zhipu (GLM) and DeepSeek",
       "fact": "GLM-5.3 and DeepSeek V4.1 Flash are the top released-weights models on Intelligence Index v5 (score 32 each, Oct 2026)",
       "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5"
+     },
+     {
+      "name": "MiniMax",
+      "fact": "Best model MiniMax-M4 (Max) scores 47 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Alibaba (Qwen)",
+      "fact": "Best model Qwen4-Max scores 43 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Z.ai (Zhipu AI)",
+      "fact": "Best model GLM-5.4 (Max) scores 42 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "StepFun",
+      "fact": "Best model Step 5 scores 40 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Tencent (Hunyuan)",
+      "fact": "Best model Tencent Hy4 scores 35 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Ant Group (InclusionAI)",
+      "fact": "Best model Ling 3.2 Flash scores 33 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Baidu (ERNIE)",
+      "fact": "Best model ERNIE 5.5 Flash Preview scores 31 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Shanghai Innovation Institute",
+      "fact": "Best model Nex N3-Flash-Preview (max) scores 30 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Xiaomi (MiMo)",
+      "fact": "Best model MiMo-V2.6-Pro scores 30 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "JD (JoyAI)",
+      "fact": "Best model JoyAI-VL-Preview scores 28 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Kanzhun (Nanbeige)",
+      "fact": "Best model Nanbeige4.3-33B scores 20 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "China Mobile (Jiutian)",
+      "fact": "Best model JT-4.1 Flash 236B A21B scores 19 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "OpenBMB (ModelBest)",
+      "fact": "Best model MiniCPM5-15B-A2.5B scores 11 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "ByteDance Seed",
+      "fact": "AA creator page shows no index data; Seed 2.1 Pro 2026-06-23.",
+      "url": "https://artificialanalysis.ai/models/creators/bytedance-seed"
+     },
+     {
+      "name": "Meituan (LongCat)",
+      "fact": "1.6T open weights trained on Chinese chips; on AA list, no v5 score (older index 19.1 per OpenRouter).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Huawei (Pangu)",
+      "fact": "Not on AA; no third-party benchmark found.",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "iFlytek (Spark)",
+      "fact": "293B MoE on domestic compute; not on AA.",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
      }
     ],
     "hardware": {
@@ -496,6 +581,11 @@
       "name": "Mistral AI",
       "fact": "Mistral Large 4 is open-weights, trained on Nvidia GB200 (1.2e25 FLOP), ranked 53rd of 253 models on Epoch's ECI",
       "url": "https://epoch.ai/models/mistral-large-4"
+     },
+     {
+      "name": "AMI Labs",
+      "fact": "HQ in Paris; offices in Montreal, New York, Singapore; LeCun is exec chair, Alex LeBrun CEO.",
+      "url": "https://www.techcrunch.com/2026/01/23/whos-behind-ami-labs-yann-lecuns-world-model-startup/"
      }
     ],
     "hardware": {
@@ -579,6 +669,11 @@
       "name": "Black Forest Labs",
       "fact": "FLUX.2 [max] image model ranks #34 of 89 on the Arena text-to-image leaderboard",
       "url": "https://arena.ai/leaderboard/image/text-to-image/models/flux.2-max-bqko"
+     },
+     {
+      "name": "kausable",
+      "fact": "EUR 12M seed (Jul 2026); founded 2025, Heidelberg University ties; 'trains a foundation model once'.",
+      "url": "https://tech.eu/2026/07/23/kausable-raises-eur12m-to-rethink-how-ai-learns/"
      }
     ],
     "hardware": {
@@ -1010,6 +1105,11 @@
       "name": "Rakuten / PFN (survey)",
       "fact": "Rakuten AI 3.0 (~700B MoE, Mistral-based, Mar 2026) and scratch-built PLaMo 2.2 Prime (31B, Jan 2026); GPT-5.2 led the best domestic model by ~0.13 on Nejumi Leaderboard 4 (Dec 2025)",
       "url": "https://codenote.net/en/posts/japanese-local-llm-development-case-studies/"
+     },
+     {
+      "name": "Sakana AI",
+      "fact": "Sawara from randomly initialized weights; development from Nov 2026, smaller model spring 2027, larger later.",
+      "url": "https://alphasignal.ai/news/sakana-ai-plans-sawara-a-japanese-foundation-model-built-from-scratch"
      }
     ],
     "hardware": {
@@ -1743,6 +1843,11 @@
       "name": "National AI Foundation Model project",
       "fact": "Upstage, SK Telecom and LG AI Research advanced to the final stage on 18 Aug 2026; two will be picked by year end; Motif was cut despite the top Artificial Analysis score",
       "url": "https://www.mt.co.kr/en/tech/2026/08/18/2026081812375747016"
+     },
+     {
+      "name": "Trillion Labs",
+      "fact": "From-scratch Tri models (Tri-70B largest); on AA list, no v5 score.",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
      }
     ],
     "hardware": {
@@ -2234,6 +2339,11 @@
       "name": "Technology Innovation Institute (TII)",
       "fact": "Falcon-H1 Arabic (3B/7B/34B, Jan 5, 2026) leads the Open Arabic LLM Leaderboard per TII",
       "url": "https://itbrief.com.au/story/uae-s-falcon-h1-arabic-tops-open-arabic-llm-rankings"
+     },
+     {
+      "name": "TII (Falcon)",
+      "fact": "Small models only in 2026; on AA list, no v5 score.",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
      }
     ],
     "hardware": {
@@ -2317,6 +2427,11 @@
       "name": "Google DeepMind (part of US Google)",
       "fact": "DeepMind teams began moving into Google's new London building Platform 37 in summer 2026; the lab is part of Google",
       "url": "https://blog.google/company-news/inside-google/around-the-globe/google-europe/united-kingdom/platform-37-the-ai-exchange/"
+     },
+     {
+      "name": "Ineffable Intelligence",
+      "fact": "Raised $1.1B at $5.1B valuation (Apr 2026), led by Sequoia and Lightspeed; Nvidia, Google, UK Sovereign AI joined; no product yet.",
+      "url": "https://techcrunch.com/2026/04/27/deepminds-david-silver-just-raised-1-1b-to-build-an-ai-that-learns-without-human-data/"
      }
     ],
     "hardware": {
@@ -2392,6 +2507,111 @@
       "name": "Google DeepMind",
       "fact": "Gemini 4 Carbon (late Oct 2026) reported by Google at 59 on Intelligence Index v5, the top score",
       "url": "https://itbrief.co.uk/story/google-unveils-gemini-4-carbon-with-cyber-focus"
+     },
+     {
+      "name": "Meta",
+      "fact": "Best model Muse Wonder Full (Max) scores 50 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Amazon",
+      "fact": "Best model Amazon Ergo scores 38 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/models/amazon-ergo"
+     },
+     {
+      "name": "xAI",
+      "fact": "Best model Grok 4.7 (Xhigh) scores 35 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Reflection AI",
+      "fact": "Best model Beam 2.0 (Pre-RL Checkpoint) scores 31 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Thinking Machines Lab",
+      "fact": "Best model Inkling 2 Small scores 31 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "NVIDIA",
+      "fact": "Best model Nemotron 3.5 Super VL scores 14 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Apodex",
+      "fact": "Best model Apodex 1.1 scores 14 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Liquid AI",
+      "fact": "Best model LFM3-1.7B scores 6 on the Artificial Analysis Intelligence Index v5 (Dec 2026).",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Microsoft AI",
+      "fact": "Listed on AA, no v5 score. MAI-Base-2 (2.8T MoE) pretrained, frontier model not released.",
+      "url": "https://artificialanalysis.ai/models/mai-code-2-1"
+     },
+     {
+      "name": "Ai2",
+      "fact": "AA lists Olmo 3.1 32B Think, no v5 score. Next 72.6B MoE Olmo due early 2027.",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "IBM",
+      "fact": "On AA list, no v5 score. Enterprise small models.",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Arcee AI",
+      "fact": "400B MoE pretrained in-house (17T tokens); on AA list, no v5 score.",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Inception",
+      "fact": "Diffusion LLM; on AA list, no v5 score; date not checked.",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+     },
+     {
+      "name": "Celeris Labs",
+      "fact": "Diffusion LLM; on AA list, no v5 score.",
+      "url": "https://artificialanalysis.ai/models/celeris-1"
+     },
+     {
+      "name": "Safe Superintelligence",
+      "fact": "Founded June 19, 2024; HQ Palo Alto with Tel Aviv office; valued $30B after Mar 2025 round; Nvidia planned $5B investment (Jul 2026).",
+      "url": "https://en.wikipedia.org/wiki/Safe_Superintelligence_Inc."
+     },
+     {
+      "name": "Core Automation",
+      "fact": "Founded late Mar 2026 by Jerry Tworek; $100M at $1B (Nvidia, Spark, Accel); talks for $300-500M at ~$4B; no model close to release.",
+      "url": "https://dealroom.co/news/135167-core-automation-eyes-300m-500m-raise-at-4b-valuation-six-weeks-after-lau/"
+     },
+     {
+      "name": "Poolside",
+      "fact": "Founded Apr 2023 in San Francisco by Eiso Kant and Jason Warner; offices Paris and London; Laguna XS.2 trained from scratch.",
+      "url": "https://latent.space/wiki/poolside-ai-2ab553b6/"
+     },
+     {
+      "name": "Essential AI",
+      "fact": "Rnj-1 built 'from scratch', 8B dense on Gemma 3 architecture, Dec 5 2025; San Francisco.",
+      "url": "https://www.essential.ai/research/rnj-1"
+     },
+     {
+      "name": "Zyphra",
+      "fact": "ZAYA1 is the first model trained end-to-end on AMD's stack; ZAYA1-base trained on 14T tokens (Nov 2025).",
+      "url": "https://www.zyphra.com/post/zaya1"
+     },
+     {
+      "name": "Reka AI",
+      "fact": "Reka Edge 7B: 6.4B transformer backbone trained from scratch, Mar 11 2026.",
+      "url": "https://reka.ai/news/reka-edge-frontier-level-edge-intelligence-for-physical-ai"
+     },
+     {
+      "name": "Apple",
+      "fact": "Five AFM 3 models (Core, Core Advanced, Cloud, Cloud Image, Cloud Pro); trained on proprietary data, refined with Gemini outputs.",
+      "url": "https://www.macrumors.com/2026/06/09/apples-new-ai-contains-no-gemini/"
      }
     ],
     "hardware": {

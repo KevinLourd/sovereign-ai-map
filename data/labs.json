@@ -1,0 +1,1417 @@
+{
+ "asOf": "2026-12-15",
+ "index": {
+  "name": "Artificial Analysis Intelligence Index v5",
+  "url": "https://artificialanalysis.ai/leaderboards/models"
+ },
+ "top": {
+  "lab": "Anthropic",
+  "model": "Claude Fable 5.2 (max)",
+  "score": 65,
+  "url": "https://artificialanalysis.ai/leaderboards/models"
+ },
+ "rule": {
+  "A": "Within 5% of the best",
+  "B": "Within 20%",
+  "C": "Own model, further back",
+  "D": "Built on another lab's model"
+ },
+ "countries": [
+  {
+   "iso2": "AE",
+   "name": "United Arab Emirates",
+   "grade": "C",
+   "note": null
+  },
+  {
+   "iso2": "AU",
+   "name": "Australia",
+   "grade": "D",
+   "note": null
+  },
+  {
+   "iso2": "CA",
+   "name": "Canada",
+   "grade": "C",
+   "note": null
+  },
+  {
+   "iso2": "CH",
+   "name": "Switzerland",
+   "grade": "C",
+   "note": null
+  },
+  {
+   "iso2": "CN",
+   "name": "China",
+   "grade": "A",
+   "note": "Country grade A rests on Stanford's AI Index (2.7% behind the US). On this index its best lab is C."
+  },
+  {
+   "iso2": "DE",
+   "name": "Germany",
+   "grade": "C",
+   "note": null
+  },
+  {
+   "iso2": "ES",
+   "name": "Spain",
+   "grade": "C",
+   "note": null
+  },
+  {
+   "iso2": "FR",
+   "name": "France",
+   "grade": "C",
+   "note": null
+  },
+  {
+   "iso2": "GB",
+   "name": "United Kingdom",
+   "grade": "C",
+   "note": null
+  },
+  {
+   "iso2": "IN",
+   "name": "India",
+   "grade": "C",
+   "note": null
+  },
+  {
+   "iso2": "IT",
+   "name": "Italy",
+   "grade": "C",
+   "note": null
+  },
+  {
+   "iso2": "JP",
+   "name": "Japan",
+   "grade": "C",
+   "note": null
+  },
+  {
+   "iso2": "KR",
+   "name": "South Korea",
+   "grade": "B",
+   "note": "Country grade B rests on an older index (Motif 3 at 47). On this index its best lab is C."
+  },
+  {
+   "iso2": "NL",
+   "name": "Netherlands",
+   "grade": "C",
+   "note": null
+  },
+  {
+   "iso2": "RU",
+   "name": "Russia",
+   "grade": "C",
+   "note": null
+  },
+  {
+   "iso2": "TR",
+   "name": "Turkey",
+   "grade": "C",
+   "note": null
+  },
+  {
+   "iso2": "US",
+   "name": "United States",
+   "grade": "A",
+   "note": null
+  }
+ ],
+ "labs": [
+  {
+   "lab": "Anthropic",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "anthropic.com",
+   "model": "Claude Fable 5.2 (Max)",
+   "date": "2026-11-09",
+   "score": 65,
+   "grade": "A",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "World #1 on AA v5."
+  },
+  {
+   "lab": "OpenAI",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "openai.com",
+   "model": "GPT-6.3 Astra (Max)",
+   "date": "2026-12-11",
+   "score": 64,
+   "grade": "A",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Released 4 days before snapshot."
+  },
+  {
+   "lab": "Google DeepMind",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "deepmind.google",
+   "model": "Gemini 4 Neon (Xhigh)",
+   "date": "2026-11-18",
+   "score": 62,
+   "grade": "A",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "HQ London, parent Alphabet (US): filed under US. Gemini 4 Carbon High scores 60; Carbon leads Arena (1527)."
+  },
+  {
+   "lab": "Meta",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "meta.com",
+   "model": "Muse Wonder Full (Max)",
+   "date": "2026-10-12",
+   "score": 50,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "First Meta frontier model, closed weights."
+  },
+  {
+   "lab": "Amazon",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "amazon.com",
+   "model": "Amazon Ergo",
+   "date": "2026-12-01",
+   "score": 38,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/models/amazon-ergo",
+   "status": null,
+   "note": "Top US open-weights model on AA (1.1T MoE)."
+  },
+  {
+   "lab": "xAI",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "x.ai",
+   "model": "Grok 4.7 (Xhigh)",
+   "date": "2026-09-21",
+   "score": 35,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "AA lists creator as SpaceXAI. Grok 5 not released."
+  },
+  {
+   "lab": "Reflection AI",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "reflection.ai",
+   "model": "Beam 2.0 (Pre-RL Checkpoint)",
+   "date": null,
+   "score": 31,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Beam 2.0 date not found; Beam 1.0 released 2026-10-05 (AA 18)."
+  },
+  {
+   "lab": "Thinking Machines Lab",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "thinkingmachines.ai",
+   "model": "Inkling 2 Small",
+   "date": "2026-11-05",
+   "score": 31,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Also covered by labs-new.json sweep."
+  },
+  {
+   "lab": "NVIDIA",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "nvidia.com",
+   "model": "Nemotron 3.5 Super VL",
+   "date": "2026-10-15",
+   "score": 14,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Nemotron 3 Ultra 550B scores 12."
+  },
+  {
+   "lab": "Apodex",
+   "country": "US",
+   "countryName": "United States",
+   "domain": null,
+   "model": "Apodex 1.1",
+   "date": "2026-08-24",
+   "score": 14,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Directory says US and Singapore; domain unverified."
+  },
+  {
+   "lab": "Liquid AI",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "liquid.ai",
+   "model": "LFM3-1.7B",
+   "date": "2026-10-27",
+   "score": 6,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Small-model lab (2B class), not near frontier."
+  },
+  {
+   "lab": "Microsoft AI",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "microsoft.ai",
+   "model": "MAI Code 2.1 Max",
+   "date": "2026-11-30",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/models/mai-code-2-1",
+   "status": "No public score",
+   "note": "Listed on AA, no v5 score. MAI-Base-2 (2.8T MoE) pretrained, frontier model not released."
+  },
+  {
+   "lab": "Ai2",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "allenai.org",
+   "model": "Olmo Hybrid",
+   "date": "2026-03",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "AA lists Olmo 3.1 32B Think, no v5 score. Next 72.6B MoE Olmo due early 2027."
+  },
+  {
+   "lab": "IBM",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "ibm.com",
+   "model": "Granite 4.2 30B",
+   "date": "2026-08-25",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "On AA list, no v5 score. Enterprise small models."
+  },
+  {
+   "lab": "Arcee AI",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "arcee.ai",
+   "model": "Trinity Large Thinking",
+   "date": "2026-04-01",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "400B MoE pretrained in-house (17T tokens); on AA list, no v5 score."
+  },
+  {
+   "lab": "Inception",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "inceptionlabs.ai",
+   "model": "Mercury 2.5",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "Diffusion LLM; on AA list, no v5 score; date not checked."
+  },
+  {
+   "lab": "Celeris Labs",
+   "country": "US",
+   "countryName": "United States",
+   "domain": null,
+   "model": "Celeris-1",
+   "date": "2026-07-24",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/models/celeris-1",
+   "status": "No public score",
+   "note": "Diffusion LLM; on AA list, no v5 score."
+  },
+  {
+   "lab": "Moonshot AI",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "moonshot.ai",
+   "model": "Kimi K3.1 Pro",
+   "date": "2026-10-23",
+   "score": 47,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Top open-weights model on AA v5 (tied with MiniMax-M4)."
+  },
+  {
+   "lab": "MiniMax",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "minimax.io",
+   "model": "MiniMax-M4 (Max)",
+   "date": "2026-12-03",
+   "score": 47,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "2.74T MoE; weights promised later."
+  },
+  {
+   "lab": "Alibaba (Qwen)",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "qwen.ai",
+   "model": "Qwen4-Max",
+   "date": "2026-11-16",
+   "score": 43,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Closed weights; smaller Qwen4 open."
+  },
+  {
+   "lab": "Z.ai (Zhipu AI)",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "z.ai",
+   "model": "GLM-5.4 (Max)",
+   "date": "2026-11-23",
+   "score": 42,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Loop transformer flagship."
+  },
+  {
+   "lab": "StepFun",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "stepfun.com",
+   "model": "Step 5",
+   "date": "2026-11-30",
+   "score": 40,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "API only at launch."
+  },
+  {
+   "lab": "Tencent (Hunyuan)",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "tencent.com",
+   "model": "Tencent Hy4",
+   "date": "2026-11-04",
+   "score": 35,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "770B open weights released 2026-11-20."
+  },
+  {
+   "lab": "Ant Group (InclusionAI)",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "antgroup.com",
+   "model": "Ling 3.2 Flash",
+   "date": "2026-11-05",
+   "score": 33,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "560B MoE."
+  },
+  {
+   "lab": "DeepSeek",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "deepseek.com",
+   "model": "DeepSeek V4.1 Flash 1017 (Max)",
+   "date": "2026-10-17",
+   "score": 32,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "AA release page shows 39 (older index); v5 leaderboard shows 32."
+  },
+  {
+   "lab": "Baidu (ERNIE)",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "baidu.com",
+   "model": "ERNIE 5.5 Flash Preview",
+   "date": "2026-11-11",
+   "score": 31,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Full ERNIE 5.5 not yet released."
+  },
+  {
+   "lab": "Shanghai Innovation Institute",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "sii.edu.cn",
+   "model": "Nex N3-Flash-Preview (max)",
+   "date": null,
+   "score": 30,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Nex N3-266B base pretrained from scratch (Dec 2026 press); exact date not found."
+  },
+  {
+   "lab": "Xiaomi (MiMo)",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "mi.com",
+   "model": "MiMo-V2.6-Pro",
+   "date": "2026-09-22",
+   "score": 30,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Open weights MIT."
+  },
+  {
+   "lab": "JD (JoyAI)",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "jd.com",
+   "model": "JoyAI-VL-Preview",
+   "date": "2026-11-17",
+   "score": 28,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "284B MoE, proprietary."
+  },
+  {
+   "lab": "Kanzhun (Nanbeige)",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "zhipin.com",
+   "model": "Nanbeige4.3-33B",
+   "date": "2026-10-25",
+   "score": 20,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Dense 33B open weights."
+  },
+  {
+   "lab": "China Mobile (Jiutian)",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "chinamobileltd.com",
+   "model": "JT-4.1 Flash 236B A21B",
+   "date": "2026-07-09",
+   "score": 19,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Proprietary."
+  },
+  {
+   "lab": "OpenBMB (ModelBest)",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "openbmb.cn",
+   "model": "MiniCPM5-15B-A2.5B",
+   "date": null,
+   "score": 11,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Small on-device models; date not checked."
+  },
+  {
+   "lab": "ByteDance Seed",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "bytedance.com",
+   "model": "Doubao Seed Evolving",
+   "date": "2026-11-02",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/models/creators/bytedance-seed",
+   "status": "No public score",
+   "note": "AA creator page shows no index data; Seed 2.1 Pro 2026-06-23."
+  },
+  {
+   "lab": "Meituan (LongCat)",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "meituan.com",
+   "model": "LongCat 2.0",
+   "date": "2026-06-30",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "1.6T open weights trained on Chinese chips; on AA list, no v5 score (older index 19.1 per OpenRouter)."
+  },
+  {
+   "lab": "Huawei (Pangu)",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "huawei.com",
+   "model": "openPangu 2.1 Pro",
+   "date": "2026-11-15",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "Not on AA; no third-party benchmark found."
+  },
+  {
+   "lab": "iFlytek (Spark)",
+   "country": "CN",
+   "countryName": "China",
+   "domain": "iflytek.com",
+   "model": "Spark X2.6",
+   "date": "2026-10-24",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "293B MoE on domestic compute; not on AA."
+  },
+  {
+   "lab": "Mistral AI",
+   "country": "FR",
+   "countryName": "France",
+   "domain": "mistral.ai",
+   "model": "Mistral Large 4 (High)",
+   "date": "2026-10-06",
+   "score": 26,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "1T open weights."
+  },
+  {
+   "lab": "Cohere",
+   "country": "CA",
+   "countryName": "Canada",
+   "domain": "cohere.com",
+   "model": "Command A+",
+   "date": "2026-05-20",
+   "score": 6,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Merging with Aleph Alpha (signed 2026-09-16)."
+  },
+  {
+   "lab": "Upstage",
+   "country": "KR",
+   "countryName": "South Korea",
+   "domain": "upstage.ai",
+   "model": "Solar Mini 4.5",
+   "date": "2026-12-08",
+   "score": 24,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/models/solar-mini-4-5",
+   "status": null,
+   "note": "34B MoE; best Korean score."
+  },
+  {
+   "lab": "KT (Korea Telecom)",
+   "country": "KR",
+   "countryName": "South Korea",
+   "domain": "kt.com",
+   "model": "Mi:dm K 3.0 Pro",
+   "date": "2026-11-30",
+   "score": 11,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Preview."
+  },
+  {
+   "lab": "SK Telecom",
+   "country": "KR",
+   "countryName": "South Korea",
+   "domain": "sktelecom.com",
+   "model": "A.X-K2",
+   "date": "2026-07-29",
+   "score": 9,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "688B open weights."
+  },
+  {
+   "lab": "LG AI Research",
+   "country": "KR",
+   "countryName": "South Korea",
+   "domain": "lgresearch.ai",
+   "model": "K-EXAONE 2.0",
+   "date": "2026-07-31",
+   "score": 8,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "750B; K-EXAONE 2.5 API 2026-11-09 not scored."
+  },
+  {
+   "lab": "Motif Technologies",
+   "country": "KR",
+   "countryName": "South Korea",
+   "domain": "motiftech.io",
+   "model": "Motif 3",
+   "date": "2026-08",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/models/motif-3",
+   "status": "No public score",
+   "note": "314B MoE; AA page shows 47 on an older index, no v5 score."
+  },
+  {
+   "lab": "Trillion Labs",
+   "country": "KR",
+   "countryName": "South Korea",
+   "domain": "trillionlabs.co",
+   "model": "Tri-21B-Think",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "From-scratch Tri models (Tri-70B largest); on AA list, no v5 score."
+  },
+  {
+   "lab": "Preferred Networks",
+   "country": "JP",
+   "countryName": "Japan",
+   "domain": "preferred.jp",
+   "model": "PLaMo 3.1 Prime",
+   "date": "2026-10-27",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "Full-scratch Japanese LLM; not on AA."
+  },
+  {
+   "lab": "SB Intuitions (SoftBank)",
+   "country": "JP",
+   "countryName": "Japan",
+   "domain": "sbintuitions.co.jp",
+   "model": "Sarashina3",
+   "date": "2026-06-30",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "Sarashina up to 460B MoE, 1T in development; not on AA."
+  },
+  {
+   "lab": "NTT",
+   "country": "JP",
+   "countryName": "Japan",
+   "domain": "ntt.com",
+   "model": "tsuzumi 2",
+   "date": "2025-10",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "30B from scratch; no 2026 model found; not on AA."
+  },
+  {
+   "lab": "Sarvam AI",
+   "country": "IN",
+   "countryName": "India",
+   "domain": "sarvam.ai",
+   "model": "Sarvam 105B",
+   "date": "2026-03-06",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/models/sarvam-105b",
+   "status": "No public score",
+   "note": "On AA list, no v5 score (12 on older index per AA page); upgraded checkpoint Nov 2026."
+  },
+  {
+   "lab": "MBZUAI",
+   "country": "AE",
+   "countryName": "United Arab Emirates",
+   "domain": "mbzuai.ac.ae",
+   "model": "K2 Horizon 375B A23B",
+   "date": "2026-09-03",
+   "score": 18,
+   "grade": "C",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": null,
+   "note": "Fully open (weights, data, code)."
+  },
+  {
+   "lab": "TII (Falcon)",
+   "country": "AE",
+   "countryName": "United Arab Emirates",
+   "domain": "tii.ae",
+   "model": "Falcon-H1R-7B",
+   "date": "2026-01-05",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "Small models only in 2026; on AA list, no v5 score."
+  },
+  {
+   "lab": "Sber (GigaChat)",
+   "country": "RU",
+   "countryName": "Russia",
+   "domain": "sber.ru",
+   "model": "GigaChat 3.5 Ultra",
+   "date": "2026-07-06",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "432B MoE open weights; not on AA."
+  },
+  {
+   "lab": "Yandex",
+   "country": "RU",
+   "countryName": "Russia",
+   "domain": "yandex.com",
+   "model": "AliceAI-Foundation-80B-A3B-Base",
+   "date": "2026-09-21",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "Trained from scratch, base checkpoint; not on AA."
+  },
+  {
+   "lab": "Swiss AI Initiative",
+   "country": "CH",
+   "countryName": "Switzerland",
+   "domain": "swiss-ai.org",
+   "model": "Apertus 1.5 70B",
+   "date": "2026-07-24",
+   "score": null,
+   "grade": null,
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "status": "No public score",
+   "note": "Continued pretraining of own Apertus 1.0; on AA list, no v5 score."
+  },
+  {
+   "lab": "AMI Labs",
+   "country": "FR",
+   "countryName": "France",
+   "domain": "amilabs.xyz",
+   "model": "H-JEPA (research, open weights)",
+   "date": "2026-10",
+   "score": null,
+   "grade": null,
+   "url": "https://www.techcrunch.com/2026/01/23/whos-behind-ami-labs-yann-lecuns-world-model-startup/",
+   "status": "Announced, no model yet",
+   "note": "HQ in Paris; offices in Montreal, New York, Singapore; LeCun is exec chair, Alex LeBrun CEO"
+  },
+  {
+   "lab": "Safe Superintelligence",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "ssi.inc",
+   "model": "No model yet",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://en.wikipedia.org/wiki/Safe_Superintelligence_Inc.",
+   "status": "Announced, no model yet",
+   "note": "Founded June 19, 2024; HQ Palo Alto with Tel Aviv office; valued $30B after Mar 2025 round; Nvidia planned $5B investment (Jul 2026)"
+  },
+  {
+   "lab": "Ineffable Intelligence",
+   "country": "GB",
+   "countryName": "United Kingdom",
+   "domain": null,
+   "model": "No model yet",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://techcrunch.com/2026/04/27/deepminds-david-silver-just-raised-1-1b-to-build-an-ai-that-learns-without-human-data/",
+   "status": "Announced, no model yet",
+   "note": "Raised $1.1B at $5.1B valuation (Apr 2026), led by Sequoia and Lightspeed; Nvidia, Google, UK Sovereign AI joined; no product yet"
+  },
+  {
+   "lab": "Core Automation",
+   "country": "US",
+   "countryName": "United States",
+   "domain": null,
+   "model": "No model yet",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://dealroom.co/news/135167-core-automation-eyes-300m-500m-raise-at-4b-valuation-six-weeks-after-lau/",
+   "status": "Announced, no model yet",
+   "note": "Founded late Mar 2026 by Jerry Tworek; $100M at $1B (Nvidia, Spark, Accel); talks for $300-500M at ~$4B; no model close to release"
+  },
+  {
+   "lab": "Poolside",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "poolside.ai",
+   "model": "Laguna S 2.1 (118B, 8B active)",
+   "date": "2026-07-21",
+   "score": null,
+   "grade": null,
+   "url": "https://latent.space/wiki/poolside-ai-2ab553b6/",
+   "status": "No public score",
+   "note": "Founded Apr 2023 in San Francisco by Eiso Kant and Jason Warner; offices Paris and London; Laguna XS.2 trained from scratch"
+  },
+  {
+   "lab": "Essential AI",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "essential.ai",
+   "model": "Rnj-1 (8B)",
+   "date": "2025-12-05",
+   "score": null,
+   "grade": null,
+   "url": "https://www.essential.ai/research/rnj-1",
+   "status": "No public score",
+   "note": "Rnj-1 built 'from scratch', 8B dense on Gemma 3 architecture, Dec 5 2025; San Francisco"
+  },
+  {
+   "lab": "Zyphra",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "zyphra.com",
+   "model": "ZAYA1-8B",
+   "date": "2026-05-06",
+   "score": null,
+   "grade": null,
+   "url": "https://www.zyphra.com/post/zaya1",
+   "status": "No public score",
+   "note": "ZAYA1 is the first model trained end-to-end on AMD's stack; ZAYA1-base trained on 14T tokens (Nov 2025)"
+  },
+  {
+   "lab": "Reka AI",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "reka.ai",
+   "model": "Reka Edge (7B)",
+   "date": "2026-03-11",
+   "score": null,
+   "grade": null,
+   "url": "https://reka.ai/news/reka-edge-frontier-level-edge-intelligence-for-physical-ai",
+   "status": "No public score",
+   "note": "Reka Edge 7B: 6.4B transformer backbone trained from scratch, Mar 11 2026"
+  },
+  {
+   "lab": "Apple",
+   "country": "US",
+   "countryName": "United States",
+   "domain": "apple.com",
+   "model": "AFM Cloud Pro",
+   "date": "2026-06-08",
+   "score": null,
+   "grade": null,
+   "url": "https://www.macrumors.com/2026/06/09/apples-new-ai-contains-no-gemini/",
+   "status": "No public score",
+   "note": "Five AFM 3 models (Core, Core Advanced, Cloud, Cloud Image, Cloud Pro); trained on proprietary data, refined with Gemini outputs"
+  },
+  {
+   "lab": "BharatGen",
+   "country": "IN",
+   "countryName": "India",
+   "domain": "bharatgen.com",
+   "model": "Param2 17B",
+   "date": "2026-02",
+   "score": null,
+   "grade": null,
+   "url": "https://www.businesstoday.in/technology/news/story/bharatgen-to-launch-17-billion-parameter-multilingual-ai-model-at-india-ai-impact-summit-515923-2026-02-12",
+   "status": "No public score",
+   "note": "Param2 17B MoE, 22 Indian languages, built from the ground up; launched at India AI Impact Summit 2026"
+  },
+  {
+   "lab": "Sakana AI",
+   "country": "JP",
+   "countryName": "Japan",
+   "domain": "sakana.ai",
+   "model": "No model yet",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://alphasignal.ai/news/sakana-ai-plans-sawara-a-japanese-foundation-model-built-from-scratch",
+   "status": "Announced, no model yet",
+   "note": "Sawara from randomly initialized weights; development from Nov 2026, smaller model spring 2027, larger later"
+  },
+  {
+   "lab": "kausable",
+   "country": "DE",
+   "countryName": "Germany",
+   "domain": "kausable.ai",
+   "model": "No model yet",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://tech.eu/2026/07/23/kausable-raises-eur12m-to-rethink-how-ai-learns/",
+   "status": "Announced, no model yet",
+   "note": "EUR 12M seed (Jul 2026); founded 2025, Heidelberg University ties; 'trains a foundation model once'"
+  },
+  {
+   "lab": "Domyn",
+   "country": "IT",
+   "countryName": "Italy",
+   "domain": "domyn.com",
+   "model": "Domyn Large (260B)",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://en.ilsole24ore.com/art/frontier-grand-challenge-domyn-to-lead-the-ai-sovrana-project-AIgNTNoD",
+   "status": "No public score",
+   "note": "Its Domyn Large model has 260B parameters; in June 2026 the European Commission picked Domyn to lead the Europa consortium of the Frontier AI Grand Challenge, aiming at a 400B+ parameter model."
+  },
+  {
+   "lab": "Engineering",
+   "country": "IT",
+   "countryName": "Italy",
+   "domain": "eng.it",
+   "model": "EngGPT 2 (16B, from scratch)",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://www.eng.it/en/news/press-releases/2026/04/is-ia-sovrana-engineering-lancia-architettura-italiana-per-intelligenza-artificiale-governabile-aperta-sostenibile",
+   "status": "No public score",
+   "note": "Launched EngGPT 2 in April 2026: 16B parameters, trained from scratch on 2.5 trillion tokens, about 25% Italian."
+  },
+  {
+   "lab": "Fastweb",
+   "country": "IT",
+   "countryName": "Italy",
+   "domain": "fastweb.it",
+   "model": "FastwebMIIA-7B",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://fastweb.it/grandi-aziende/artificial-intelligence/fastweb-miia/",
+   "status": "No public score",
+   "note": "Ships MIIA, an Italian language model trained in Italy (FastwebMIIA-7B on Hugging Face), on the first NVIDIA DGX H100 supercomputer in Italy."
+  },
+  {
+   "lab": "GPT-NL (TNO, SURF, NFI)",
+   "country": "NL",
+   "countryName": "Netherlands",
+   "domain": null,
+   "model": "GPT-NL 1.0",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://www.tno.nl/en/digital/artificial-intelligence/gpt-nl/",
+   "status": "No public score",
+   "note": "GPT-NL 1.0 is available for on-premise use by organisations from 14 December 2026; project funded with 13.5 million euros by the Ministry of Economic Affairs."
+  },
+  {
+   "lab": "Barcelona Supercomputing Center",
+   "country": "ES",
+   "countryName": "Spain",
+   "domain": "bsc.es",
+   "model": "ALIA-40B",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/document/case-study-alia",
+   "status": "No public score",
+   "note": "ALIA-40B: 40B parameters, 9.37 trillion tokens in 35 European languages, Apache 2.0, trained on MareNostrum 5."
+  },
+  {
+   "lab": "VNGRS",
+   "country": "TR",
+   "countryName": "Turkey",
+   "domain": "vngrs.com",
+   "model": "Kumru-7B",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://www.yuzde100yerli.com/en/turkiyeye-ozel-yapay-zeka-sifirdan-gelistirilen-ilk-milli-dil-modeli-kumru-tanitildi",
+   "status": "No public score",
+   "note": "Kumru-7B, 7.4B parameters, trained from scratch on about 300 billion Turkish tokens (Oct 2025)."
+  },
+  {
+   "lab": "BILGE (Turkish government)",
+   "country": "TR",
+   "countryName": "Turkey",
+   "domain": null,
+   "model": "BILGE 9B",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://aa.com.tr/en/turkiye/turkiye-launches-open-weight-turkish-ai-model-bilge/4155645",
+   "status": "No public score",
+   "note": "Launched open-weight BILGE on 11 December 2026: 1B and 9B models trained from scratch with a Turkish tokenizer, plus a 27B translation model built on an existing base."
+  },
+  {
+   "lab": "Cosine",
+   "country": "GB",
+   "countryName": "United Kingdom",
+   "domain": "cosine.sh",
+   "model": "Lumen Sovereign (in training)",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://tech.eu/2026/06/08/cosine-secures-industry-backing-for-britain-s-first-sovereign-frontier-model/",
+   "status": "Announced, no model yet",
+   "note": "Building Lumen Sovereign, billed as Britain's first sovereign frontier model, trained entirely on Isambard-AI via the £500m Sovereign AI programme; deployment targeted end 2026 (announced Jun 8 2026)"
+  },
+  {
+   "lab": "Sovereign Australia AI",
+   "country": "AU",
+   "countryName": "Australia",
+   "domain": null,
+   "model": "Ginan and Australis (in training)",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://itbrief.com.au/story/sovereign-australia-ai-launches-with-nation-s-largest-gpu-cluster",
+   "status": "Announced, no model yet",
+   "note": "Launched Sept 2025 with an order of 256 Nvidia B200 GPUs to train its Ginan (open research model) and Australis models"
+  },
+  {
+   "lab": "Maincode",
+   "country": "AU",
+   "countryName": "Australia",
+   "domain": "maincode.com",
+   "model": "Matilda",
+   "date": null,
+   "score": null,
+   "grade": null,
+   "url": "https://ia.acs.org.au/article/2025/maincode-debuts-matilda-ai-after-ditching--sovereign--label.html",
+   "status": "No public score",
+   "note": "Melbourne firm showed its Matilda model at SXSW Sydney (Oct 2025), trained in Australia; no open weights and no size disclosed"
+  }
+ ],
+ "leftOut": [
+  {
+   "lab": "Adaption Labs",
+   "domain": null,
+   "why": "Gradient-free adaptation at inference, no base pretraining."
+  },
+  {
+   "lab": "Adept",
+   "domain": null,
+   "why": "Execs and staff hired by Amazon, tech licensed."
+  },
+  {
+   "lab": "Agnes AI / Sapiens AI",
+   "domain": null,
+   "why": "Agnes 2.5 Pro Alpha is a post-trained Qwen3.5-397B derivative."
+  },
+  {
+   "lab": "AI Singapore (SEA-LION)",
+   "domain": null,
+   "why": "Fine-tunes of others' models."
+  },
+  {
+   "lab": "AI21 Labs",
+   "domain": "ai21.com",
+   "why": "Stopped selling its own models in May 2026 to focus on agents."
+  },
+  {
+   "lab": "Aleph Alpha",
+   "domain": null,
+   "why": "Abandoned large LLM development."
+  },
+  {
+   "lab": "AMD Silo AI with TurkuNLP and HPLT",
+   "domain": null,
+   "why": "Poro 2 continues Meta's Llama."
+  },
+  {
+   "lab": "Apex Intelligence",
+   "domain": "apexin.ai",
+   "why": "Guides training via mid-training and post-training."
+  },
+  {
+   "lab": "Black Forest Labs",
+   "domain": null,
+   "why": "Image generation only."
+  },
+  {
+   "lab": "Cerebras",
+   "domain": null,
+   "why": "Chip/inference vendor."
+  },
+  {
+   "lab": "Character.AI",
+   "domain": null,
+   "why": "Abandoned building own LLMs after 2024 Google deal."
+  },
+  {
+   "lab": "Databricks / Snowflake",
+   "domain": null,
+   "why": "Last own pretrains were DBRX and Arctic."
+  },
+  {
+   "lab": "Decart",
+   "domain": null,
+   "why": "Real-time generative video/world models, not an LLM lab."
+  },
+  {
+   "lab": "Deep Cogito",
+   "domain": "deepcogito.com",
+   "why": "Fine-tunes others' bases."
+  },
+  {
+   "lab": "European Future AI Initiative (EFAI)",
+   "domain": null,
+   "why": "Launched Dec 2 2026."
+  },
+  {
+   "lab": "Flapping Airplanes",
+   "domain": null,
+   "why": "Data-efficiency research lab."
+  },
+  {
+   "lab": "FPT",
+   "domain": null,
+   "why": "No model of its own yet."
+  },
+  {
+   "lab": "Fujitsu Takane",
+   "domain": null,
+   "why": "Co-developed model, not a Fujitsu from-scratch base."
+  },
+  {
+   "lab": "Fundamental / Goodfire",
+   "domain": null,
+   "why": "Tabular/data research and interpretability, not general foundation models."
+  },
+  {
+   "lab": "H Company",
+   "domain": null,
+   "why": "Holo models are fine-tunes of Qwen."
+  },
+  {
+   "lab": "Hon Hai Research Institute (Foxconn)",
+   "domain": null,
+   "why": "Base model lineage not stated."
+  },
+  {
+   "lab": "Humain",
+   "domain": null,
+   "why": "HUMAIN M3 built on MiniMax-M3 lineage."
+  },
+  {
+   "lab": "Humans&",
+   "domain": "humansand.ai",
+   "why": "First model Ampersand is RL post-training on Z.ai GLM 5.3."
+  },
+  {
+   "lab": "Imbue",
+   "domain": null,
+   "why": "2026 focus is small open-source agent/dev-tool projects."
+  },
+  {
+   "lab": "Indosat (Sahabat-AI)",
+   "domain": null,
+   "why": "Built on Llama, next on Nemotron."
+  },
+  {
+   "lab": "Inflection AI",
+   "domain": null,
+   "why": "Stopped competing on next-gen models, enterprise tools since Nov 2024."
+  },
+  {
+   "lab": "Krutrim (Ola)",
+   "domain": null,
+   "why": "Only a 7B own model."
+  },
+  {
+   "lab": "Kuaishou KwaiKAT",
+   "domain": null,
+   "why": "KAT-Coder-V2 is continued post-training of KAT-Coder-V1, base lineage likely Qwen."
+  },
+  {
+   "lab": "Kyutai",
+   "domain": null,
+   "why": "Non-profit."
+  },
+  {
+   "lab": "LawZero (Yoshua Bengio)",
+   "domain": null,
+   "why": "Safety non-profit."
+  },
+  {
+   "lab": "Lightricks",
+   "domain": null,
+   "why": "Video model, not a language lab."
+  },
+  {
+   "lab": "Magic (magic.dev)",
+   "domain": null,
+   "why": "Left frontier model development on Dec 9 2026 for alignment research."
+  },
+  {
+   "lab": "Maritaca AI",
+   "domain": null,
+   "why": "Continued training of another lab's base model."
+  },
+  {
+   "lab": "Multiverse Computing",
+   "domain": null,
+   "why": "Quasar 1.2 358B is based on GLM-5.3."
+  },
+  {
+   "lab": "National Library of Norway",
+   "domain": null,
+   "why": "Small national models."
+  },
+  {
+   "lab": "Naver Cloud (HyperCLOVA X)",
+   "domain": "navercorp.com",
+   "why": "Cut from Korea's from-scratch national model project in Jan 2026."
+  },
+  {
+   "lab": "NorwAI (NTNU)",
+   "domain": null,
+   "why": "Built on Mixtral and Magistral."
+  },
+  {
+   "lab": "Nous Research",
+   "domain": "nousresearch.com",
+   "why": "Hermes models post-trained on others' bases."
+  },
+  {
+   "lab": "Periodic Labs",
+   "domain": "periodiclabs.ai",
+   "why": "AI-scientist lab."
+  },
+  {
+   "lab": "Perplexity",
+   "domain": "perplexity.ai",
+   "why": "Post-trains open models."
+  },
+  {
+   "lab": "Physical Intelligence / Skild AI / Generalist",
+   "domain": null,
+   "why": "Robotics foundation models only."
+  },
+  {
+   "lab": "PLLuM (HIVE consortium, Ministry of Digital Affairs)",
+   "domain": null,
+   "why": "Small public models."
+  },
+  {
+   "lab": "Pragmatik Labs (Junyang Lin, ex-Qwen)",
+   "domain": null,
+   "why": "Shanghai, backed by Tencent, HSG, Gaorong."
+  },
+  {
+   "lab": "Prime Intellect",
+   "domain": "primeintellect.ai",
+   "why": "Flagship INTELLECT-3 is post-trained on GLM-4.5-Air."
+  },
+  {
+   "lab": "Project Prometheus (Jeff Bezos, Vik Bajaj)",
+   "domain": null,
+   "why": "Physical/engineering AI for manufacturing, not an LLM lab."
+  },
+  {
+   "lab": "QCRI (HBKU)",
+   "domain": null,
+   "why": "Fanar 2 continues Google's Gemma."
+  },
+  {
+   "lab": "Rakuten / PFN (survey)",
+   "domain": null,
+   "why": "Rakuten AI 3.0 is Mistral-based."
+  },
+  {
+   "lab": "Recursive (Recursive Superintelligence)",
+   "domain": null,
+   "why": "Builds an automated AI-research system."
+  },
+  {
+   "lab": "RNP with Huawei and iFlytek (state programme)",
+   "domain": null,
+   "why": "National model planned for 2027."
+  },
+  {
+   "lab": "Salesforce",
+   "domain": "salesforce.com",
+   "why": "Koa reasoning model is post-trained on Nvidia Nemotron."
+  },
+  {
+   "lab": "SenseTime",
+   "domain": null,
+   "why": "No 2026 SenseNova release found in search."
+  },
+  {
+   "lab": "ServiceNow",
+   "domain": "servicenow.com",
+   "why": "Apriel models are depth-upscaled from Mistral bases, not pretrained from scratch."
+  },
+  {
+   "lab": "Shanghai AI Lab (InternLM)",
+   "domain": "shlab.org.cn",
+   "why": "Science model."
+  },
+  {
+   "lab": "SpeakLeash (Bielik)",
+   "domain": null,
+   "why": "Up-scaled from a Mistral-based model."
+  },
+  {
+   "lab": "T3 Foundation and Baykar (T3 AI)",
+   "domain": null,
+   "why": "Base model lineage not stated."
+  },
+  {
+   "lab": "TAIDE (NSTC national project)",
+   "domain": null,
+   "why": "Adapts Google's Gemma."
+  },
+  {
+   "lab": "Together AI",
+   "domain": "together.ai",
+   "why": "Hosts and fine-tunes open models."
+  },
+  {
+   "lab": "Trellis Data",
+   "domain": null,
+   "why": "Built on DeepSeek, per an ASPI analyst."
+  },
+  {
+   "lab": "UCL (on Isambard-AI)",
+   "domain": null,
+   "why": "Small regional-language research models."
+  },
+  {
+   "lab": "Viettel AI",
+   "domain": null,
+   "why": "Built on Nvidia Nemotron."
+  },
+  {
+   "lab": "WASP / WARA AI-TRICS (8 Swedish universities)",
+   "domain": null,
+   "why": "Builds on existing models."
+  },
+  {
+   "lab": "World Labs",
+   "domain": null,
+   "why": "3D world models, not an LLM/general lab."
+  },
+  {
+   "lab": "YTL AI Labs",
+   "domain": null,
+   "why": "Built on Nemotron and GLM."
+  }
+ ]
+}
