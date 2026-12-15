@@ -34,7 +34,6 @@ body:not(.qpage) { padding-top: 46px; }
 .topbar a { color: var(--ink-2); text-decoration: none; padding: 6px 10px; border-radius: 6px; transition: color 160ms ease, background-color 160ms ease; }
 .topbar a[aria-current="page"] { color: var(--ink); }
 .topbar .brand { color: var(--ink); font: 800 16px var(--body); padding-left: 0; margin-right: 6px; }
-.draft-tag { margin-left: 8px; font: 600 11px/1 var(--data); letter-spacing: .08em; text-transform: uppercase; color: #3a2a0c; background: #ffe9b0; padding: 4px 7px; border-radius: 4px; }
 @media (hover: hover) and (pointer: fine) { .topbar a:hover { color: var(--ink); background: var(--panel); } }
 
 /* Dock: always visible, small, bottom left on desktop, thin bottom strip on phones */

@@ -24,7 +24,7 @@
     const bar = document.createElement("nav");
     bar.className = "topbar";
     bar.setAttribute("aria-label", "Site");
-    bar.innerHTML = `<a class="brand" href="/">Sovereign AI</a><a href="/#reports"${current === "index" ? ' aria-current="page"' : ""}>Reports</a><span class="draft-tag" title="Draft under review">Draft</span>`;
+    bar.innerHTML = `<a class="brand" href="/">Sovereign AI</a><a href="/#reports"${current === "index" ? ' aria-current="page"' : ""}>Reports</a>`;
     document.body.prepend(bar);
 
     const S = window.SOCIAL || {};
