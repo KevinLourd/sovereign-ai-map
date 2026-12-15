@@ -97,7 +97,7 @@ body.labs { overflow-x: hidden; }
 
 @media (max-width: 700px) {
   .lr { padding: 0 14px 32px; }
-  .lr-hero { min-height: calc(100svh - 110px); padding-top: 28px; }
+  .lr-hero { padding-top: 20px; }
   .scale { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bar-row { grid-template-columns: 20px 24px minmax(0, 1fr) 44px 26px; grid-template-areas: "rk lg bn bs ch" ". . tr tr tr"; row-gap: 6px; gap: 8px; }
   .bar-row .rk { grid-area: rk; } .bar-row .logo { grid-area: lg; --s: 24px !important; } .bar-row .bn { grid-area: bn; }

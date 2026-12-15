@@ -10,7 +10,7 @@
   // Every report, in reading order. status: live | coming. layer: script that registers its map layer.
   const REPORTS = [
     { id: "labs", href: "labs.html", title: "Frontier AI labs", theme: "Who trains the smartest AI, country by country.", status: "live", layer: "layers/labs.js", color: "#ffd36b" },
-    { id: "alliances", href: "alliances-report.html", title: "Labs and industry", theme: "Which industrial giants tie themselves to which AI lab.", status: "coming", color: "#7fd1c7" },
+    { id: "alliances", href: "alliances-report.html", title: "Labs and industry", theme: "Which industrial giants tie themselves to which AI lab.", status: "live", layer: "layers/alliances.js", color: "#7fd1c7" },
     { id: "countries", href: "country-grades.html", title: "Country grades", theme: "Which countries can build top AI at home, today and in 2031.", status: "coming", color: "#f0a23a" },
     { id: "blocs", href: "blocs-report.html", title: "Five AI blocs", theme: "If each bloc keeps its AI, what is left of its economy.", status: "coming", color: "#9db7ff" },
     { id: "industries", href: "industries-report.html", title: "Industry by industry", theme: "How far each industry falls, stage by stage.", status: "coming", color: "#c9a0ff" },

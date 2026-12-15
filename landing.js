@@ -23,8 +23,8 @@
 
   function legend() {
     document.getElementById("legend").innerHTML = layers.filter((l) => on.has(l.id)).map((l) =>
-      (l.legend || []).map((x) => `<li><i style="background:${x.color}"></i>${esc(x.text)}</li>`).join("") +
-      `<li><a href="${esc(l.href)}">Open ${esc(l.name)}</a></li>`).join("");
+      `<li class="lg-row"><b>${esc(l.name)}</b>` + (l.legend || []).map((x) => `<span><i style="background:${x.color}"></i>${esc(x.text)}</span>`).join("") +
+      `<a href="${esc(l.href)}">Open</a></li>`).join("");
   }
 
   SC.layers(live.map((r) => r.id)).then((ls) => { layers = ls; globe.setLayers(ls, [...on]); legend(); })
