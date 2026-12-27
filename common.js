@@ -30,6 +30,8 @@
   // ?embed=1: the page is shown inside another site (kevinlourd.com/ai), without this site's top bar and dock.
   const EMBED = new URLSearchParams(location.search).has("embed");
   if (EMBED) document.documentElement.classList.add("embed");
+  // ?embed=1&title=0: also hide the map's own title and date, for a host page that already shows them.
+  if (EMBED && new URLSearchParams(location.search).get("title") === "0") document.documentElement.classList.add("notitle");
 
   function chrome(current) {
     if (EMBED) return;
