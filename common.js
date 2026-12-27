@@ -27,7 +27,12 @@
   };
   const NAMES = { x: "X", instagram: "Instagram", whatsapp: "WhatsApp", substack: "Substack" };
 
+  // ?embed=1: the page is shown inside another site (kevinlourd.com/ai), without this site's top bar and dock.
+  const EMBED = new URLSearchParams(location.search).has("embed");
+  if (EMBED) document.documentElement.classList.add("embed");
+
   function chrome(current) {
+    if (EMBED) return;
     const bar = document.createElement("nav");
     bar.className = "topbar";
     bar.setAttribute("aria-label", "Site");

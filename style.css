@@ -101,3 +101,7 @@ a.rcard:active { transform: scale(0.985); }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 1ms !important; } }
 .rcard .rc-ed { font: 500 13px var(--data); color: var(--ink-2); }
 .rcard .rc-ed:empty { display: none; }
+
+/* Embedded in another page (?embed=1): no top bar, no dock, no footer */
+html.embed .foot { display: none; }
+html.embed .qm-fixed .qm-mast { padding-top: 20px; }
