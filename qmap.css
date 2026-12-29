@@ -159,3 +159,10 @@
 .qm-sources[open] summary::after { content: " \2212"; }
 .qm-sources .qm-src-rows li { margin: 7px 0; }
 .qm-tag.qm-off { background: #e6e2da; color: #5b6a74; }
+.qm-fig.lead b.qm-long { font-size: 26px; line-height: 1.15; }
+.qm-fig.lead:has(.qm-long) { max-width: 100%; }
+/* A map of levels: no rank and no bar, the name has their place. */
+.rp-bars.qm-levels[data-list="countries"] .rp-row { grid-template-columns: 28px minmax(0, 1fr) auto; }
+.qm-levels .rp-rk, .qm-levels .rp-track { display: none; }
+.qm-levels .rp-val { white-space: normal; text-align: right; max-width: 48vw; }
+.rp-h { scroll-margin-top: 20px; }
