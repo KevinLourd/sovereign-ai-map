@@ -82,10 +82,20 @@
     const zoom = d3.zoom().scaleExtent([1, 8]).translateExtent([[0, 0], [W, H]]).filter((ev) => !ev.button && (ev.touches ? ev.touches.length === 2 : ev.type !== "wheel" || ev.ctrlKey || ev.metaKey))
       .on("zoom", (ev) => { g.attr("transform", ev.transform); dots.attr("r", (phone ? 4 : 5) / Math.sqrt(ev.transform.k)); place(ev.transform); });
     svg.call(zoom).on("dblclick.zoom", null).style("touch-action", "pan-y");
+    // Countries that sit in one region (the European Union): the map opens on them. The zoom out button shows the world.
+    const HOME = (() => {
+      const bs = whole.filter(row).map((f) => path.bounds(big(f))); if (!bs.length) return d3.zoomIdentity;
+      const x0 = d3.min(bs, (b) => b[0][0]), y0 = d3.min(bs, (b) => b[0][1]), x1 = d3.max(bs, (b) => b[1][0]), y1 = d3.max(bs, (b) => b[1][1]);
+      const [L, T, R, B] = phone ? [8, 8, W - 8, H - 8] : [$(".qm-legend").getBoundingClientRect().right - sb.left + 24, 24, W - 70, H - 24], k = Math.min(8, (R - L) / (x1 - x0), (B - T) / (y1 - y0));
+      if (k < 1.6) return d3.zoomIdentity;
+      const keep = (t, size) => Math.min(0, Math.max(size * (1 - k), t));
+      return d3.zoomIdentity.translate(keep((L + R) / 2 - k * (x0 + x1) / 2, W), keep((T + B) / 2 - k * (y0 + y1) / 2, H)).scale(k);
+    })();
+    if (HOME.k > 1) zoom.transform(svg, HOME);
     $(".qm-ctl").addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
       const t = svg.transition().duration(reduce ? 0 : 280);
-      if (b.dataset.z === "reset") zoom.transform(t, d3.zoomIdentity); else zoom.scaleBy(t, b.dataset.z === "in" ? 1.6 : 1 / 1.6);
+      if (b.dataset.z === "reset") zoom.transform(t, HOME); else zoom.scaleBy(t, b.dataset.z === "in" ? 1.6 : 1 / 1.6);
     });
 
     function tipOn(ev, f) {
