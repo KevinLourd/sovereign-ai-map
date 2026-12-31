@@ -98,7 +98,7 @@
    "rule": "A lab's valuation: a listed lab = its market capitalisation at a stated date; a private lab = the post-money valuation of its last priced round. A lab that is a division of a bigger company (Google DeepMind in Alphabet, Meta, Amazon, NVIDIA, Microsoft, Alibaba, Tencent, Baidu...) has no valuation of its own and is left out of the total: putting the parent's market cap in would count phones, ads and clouds as AI lab value. Public and academic labs have no valuation. A country's share = the sum of its labs' valuations over the total of all valued labs.",
    "asOf": "2026-12-15",
    "labsWith": 23,
-   "totalUsd": 3279046382500
+   "totalUsd": 3158229248645
   }
  },
  "countries": [
@@ -461,11 +461,11 @@
    "valuation": {
     "status": "listed",
     "basis": "market cap",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "ticker": "ANT",
     "exchange": "Nasdaq",
     "url": "https://stockanalysis.com/stocks/ant/market-cap/",
-    "usd": 2100000000000
+    "usd": 1980000000000
    }
   },
   {
@@ -2088,11 +2088,11 @@
    "valuation": {
     "status": "listed",
     "basis": "market cap",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "ticker": "0100",
     "exchange": "HKEX",
     "url": "https://stockanalysis.com/quote/hkg/0100/market-cap/",
-    "usd": 8585027618
+    "usd": 8269610937
    }
   },
   {
@@ -2366,11 +2366,11 @@
    "valuation": {
     "status": "listed",
     "basis": "market cap",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "ticker": "2513",
     "exchange": "HKEX",
     "url": "https://stockanalysis.com/quote/hkg/2513/market-cap/",
-    "usd": 21701042035
+    "usd": 21199324861
    }
   },
   {
